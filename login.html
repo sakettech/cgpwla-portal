@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | Chhattisgarh Pradesh Weightlifting Association (CPWLA)</title>
+
+  <!-- Official Logo Favicon -->
+  <link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style id="dynamicPrintPageStyle">
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+  </style>
+
+  <style>
+    :root {
+      --bg-dark: #090b14;
+      --surface: #111526;
+      --surface-elevated: #171c33;
+      --nav-gradient: linear-gradient(90deg, #6e6c96 0%, #3a3276 48%, #241b5e 100%);
+      --crimson: #c62828;
+      --crimson-bright: #ef4444;
+      --paddy-green: #2e7d32;
+      --royal-blue: #0b5ed7;
+      --royal-dark: #083b8a;
+      --indigo-card: #241763;
+      --gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-crisp {
+      background: #ffffff;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* ================= TOP AFFILIATION BAR ================= */
+    .top-strip {
+      background: #06080f;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .top-strip span strong {
+      color: #ffffff;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .top-links a:hover {
+      color: var(--crimson-bright);
+    }
+
+    /* ================= MAIN HEADER & NAVIGATION ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-gradient);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .navbar {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2px solid #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      padding: 10px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #ffd54f;
+    }
+
+    .chevron {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      fill: none;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover .chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: #17143b;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 3px solid var(--crimson-bright);
+      border-radius: 10px;
+      padding: 8px 0;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 1100;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: background 0.2s, padding-left 0.2s, color 0.2s;
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding-left: 24px;
+    }
+
+    .btn-auth-nav {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      background: rgba(20, 16, 60, 0.55);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 8px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-auth-nav:hover {
+      background: #ffffff;
+      color: #241b5e;
+    }
+
+    .btn-auth-nav.logged-in-signout {
+      background: #c62828;
+      border-color: #fca5a5;
+      color: #ffffff;
+    }
+
+    .btn-auth-nav.logged-in-signout:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* ================= SPLIT LOGIN STAGE ================= */
+    .login-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 4%;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(11, 94, 215, 0.22), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(58, 50, 118, 0.28), transparent 45%),
+        var(--bg-dark);
+    }
+
+    .split-auth-card {
+      width: 100%;
+      max-width: 1040px;
+      min-height: 540px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .left-welcome-panel {
+      position: relative;
+      background: linear-gradient(145deg, #0b63e5 0%, #094bb0 55%, #07337a 100%);
+      color: #ffffff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .sphere {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #3b82f6, #094bb0 72%, #05255c 100%);
+      box-shadow: 0 18px 38px rgba(3, 21, 56, 0.55);
+      z-index: -1;
+    }
+
+    .sphere-big-right {
+      width: 390px;
+      height: 390px;
+      right: -135px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: radial-gradient(circle at 25% 25%, #1d70eb, #083d8f 78%);
+    }
+
+    .sphere-bottom-left {
+      width: 210px;
+      height: 210px;
+      left: -55px;
+      bottom: -65px;
+    }
+
+    .sphere-mid-float {
+      width: 145px;
+      height: 145px;
+      right: 68px;
+      bottom: 36px;
+    }
+
+    .panel-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .panel-logo-row img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+    }
+
+    .left-welcome-panel h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .left-welcome-panel h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #dbeafe;
+      margin-bottom: 16px;
+    }
+
+    .left-welcome-panel p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #e0f2fe;
+      max-width: 340px;
+    }
+
+    .right-form-panel {
+      background: #ffffff;
+      padding: 44px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right-form-panel h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .right-form-sub {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .soft-input-box {
+      display: flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      padding: 0 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .soft-input-box:focus-within {
+      background: #ffffff;
+      border-color: var(--royal-blue);
+      box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12);
+    }
+
+    .soft-input-icon {
+      color: #64748b;
+      font-size: 0.92rem;
+      margin-right: 10px;
+      user-select: none;
+    }
+
+    .soft-input-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 13px 4px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .soft-input-box input::placeholder {
+      color: #64748b;
+    }
+
+    .btn-show-text {
+      background: transparent;
+      border: none;
+      color: var(--royal-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin: 8px 0 18px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .options-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .forgot-link-blue {
+      color: var(--royal-blue);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .forgot-link-blue:hover {
+      text-decoration: underline;
+    }
+
+    .btn-royal-signin {
+      width: 100%;
+      background: var(--royal-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-royal-signin:hover {
+      background: var(--royal-blue);
+      transform: translateY(-1px);
+    }
+
+    .or-line-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0;
+      color: #94a3b8;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .or-line-divider::before,
+    .or-line-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .btn-outline-other {
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline-other:hover {
+      border-color: var(--royal-blue);
+      background: #f8fafc;
+    }
+
+    .bottom-signup-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .bottom-signup-note a {
+      color: var(--royal-blue);
+      font-weight: 700;
+    }
+
+    .bottom-signup-note a:hover {
+      text-decoration: underline;
+    }
+
+    .login-err-banner {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* ================= ATHLETE DASHBOARD ================= */
+    .athlete-dash-sheet {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      background: #f4f6fb;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.7);
+      border: 1px solid #e2e8f0;
+    }
+
+    .ad-top-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ad-top-title-row h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #241763;
+      letter-spacing: -0.3px;
+    }
+
+    .saved-creds-strip {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #1e1b4b;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .ad-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .ad-kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .ad-kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .ad-kpi-head strong {
+      font-size: 0.98rem;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .ad-pill-green {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .ad-kpi-sub {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .ad-two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 22px;
+      align-items: start;
+    }
+
+    .ad-section-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .ad-sec-header {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #241763;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-download-pdf {
+      background: var(--crimson);
+      color: #ffffff;
+      border: 1px solid var(--crimson-bright);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .btn-download-pdf:hover {
+      background: var(--crimson-bright);
+    }
+
+    .ad-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .ad-info-table tr {
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .ad-info-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .ad-info-table td {
+      padding: 8px 6px;
+      vertical-align: top;
+    }
+
+    .ad-info-table td.lbl {
+      color: #64748b;
+      width: 145px;
+      font-weight: 500;
+    }
+
+    .ad-info-table td.val {
+      color: #0f172a;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .ad-photo-box {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .ad-photo-box img {
+      width: 155px;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .ad-event-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .ad-sub-box-navy {
+      border: 1.5px solid #241763;
+      border-radius: 12px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .ad-sub-box-navy h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #241763;
+      margin-bottom: 14px;
+    }
+
+    .ad-sub-box-green {
+      border: 1.5px solid #16a34a;
+      border-radius: 12px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .ad-sub-box-green h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #15803d;
+      margin-bottom: 14px;
+    }
+
+    .ad-btn-invoice {
+      width: 100%;
+      margin-top: 14px;
+      background: #241763;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ad-btn-invoice:hover {
+      background: #35258c;
+    }
+
+    .ad-btn-admit {
+      width: 100%;
+      margin-top: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ad-btn-admit:hover {
+      background: #15803d;
+    }
+
+    .ad-docs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .ad-doc-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .ad-doc-card h5 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .ad-doc-card small {
+      display: block;
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .ad-doc-card img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    /* ================= COACH / TEAM MANAGER / TECHNICAL OFFICIAL WORKSPACE ================= */
+    .official-hub-sheet {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.7);
+    }
+
+    .off-top-banner {
+      background: linear-gradient(120deg, #241b5e 0%, #3a3276 55%, #7f1d1d 100%);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .off-role-chip {
+      background: #ffd54f;
+      color: #111827;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .off-top-banner h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.85rem;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .off-grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .off-panel {
+      background: #0c1020;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .off-panel h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      color: #ffd54f;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 8px;
+    }
+
+    .off-kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .off-kv-table tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .off-kv-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .off-kv-table td {
+      padding: 8px 4px;
+      vertical-align: top;
+    }
+
+    .off-kv-table td.ok {
+      color: var(--text-muted);
+      width: 155px;
+    }
+
+    .off-kv-table td.ov {
+      color: #ffffff;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .duty-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .duty-checklist li {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    /* ================= STANDARD ATM CARD SIZE (85.6mm x 54mm / CR80) ================= */
+    .cards-dual-preview {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .id-card-preview {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.8px solid #0f172a;
+      border-radius: 8px;
+      width: 85.6mm;
+      height: 54mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      break-inside: avoid;
+      page-break-inside: avoid;
+      flex-shrink: 0;
+    }
+
+    .id-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 3.5px 7px;
+      border-bottom: 1.5px solid #0f172a;
+      text-align: left;
+    }
+
+    .id-top img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.2px solid #c62828;
+      flex-shrink: 0;
+    }
+
+    .id-top h5 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      line-height: 1.08;
+      letter-spacing: 0.2px;
+    }
+
+    .id-top p {
+      font-size: 0.42rem !important;
+      line-height: 1.05;
+    }
+
+    .id-banner {
+      background: #0ea5e9;
+      color: #ffffff;
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      padding: 2px 4px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    .id-mid {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      flex: 1;
+      border-bottom: 1.5px solid #0f172a;
+      overflow: hidden;
+    }
+
+    .id-pic {
+      border-right: 1.5px solid #0f172a;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+    }
+
+    .id-pic img {
+      width: 50px;
+      height: 64px;
+      object-fit: cover;
+      border: 1px solid #0f172a;
+      display: block;
+    }
+
+    .id-rows {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.43rem;
+      line-height: 1.08;
+    }
+
+    .id-rows td {
+      padding: 1.3px 4px;
+      border-bottom: 0.7px solid #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 145px;
+    }
+
+    .id-rows tr:last-child td {
+      border-bottom: none;
+    }
+
+    .id-rows td.l {
+      font-weight: 600;
+      width: 39%;
+      border-right: 1px solid #0f172a;
+    }
+
+    .id-rows td.r {
+      font-weight: 700;
+    }
+
+    .id-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5px 6px;
+      font-size: 0.43rem;
+      font-weight: 800;
+      background: #f8fafc;
+    }
+
+    .id-back-body {
+      padding: 5px 7px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    .back-top-split {
+      display: grid;
+      grid-template-columns: 1fr 56px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .back-creds-box {
+      background: #f1f5f9;
+      border: 1px solid #0f172a;
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-size: 0.44rem;
+      line-height: 1.25;
+    }
+
+    .back-creds-box div {
+      margin-bottom: 1.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .back-creds-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    .back-qr-box {
+      border: 1px solid #0f172a;
+      border-radius: 5px;
+      padding: 2.5px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .back-qr-box img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .back-qr-box small {
+      display: block;
+      font-size: 0.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 1px;
+      line-height: 1;
+    }
+
+    .back-rules-list {
+      font-size: 0.4rem;
+      line-height: 1.18;
+      color: #1e293b;
+      padding-left: 11px;
+      margin-bottom: 3px;
+    }
+
+    .back-rules-list li {
+      margin-bottom: 1px;
+    }
+
+    .back-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .admin-only-barcode-box {
+      border: 1px dashed #0f172a;
+      background: #f8fafc;
+      border-radius: 4px;
+      padding: 2px 4px;
+      text-align: left;
+      max-width: 118px;
+    }
+
+    .admin-only-barcode-box img {
+      width: 108px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .admin-barcode-caption {
+      font-size: 0.34rem;
+      font-weight: 800;
+      color: #991b1b;
+      letter-spacing: 0.2px;
+      margin-top: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .signatory-block {
+      text-align: right;
+      border-top: 1px solid #0f172a;
+      padding-top: 2px;
+      min-width: 82px;
+    }
+
+    .signatory-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .signatory-title {
+      font-size: 0.4rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.1;
+    }
+
+    /* ================= INVOICE STATEMENT SHEET ================= */
+    .invoice-statement-sheet {
+      display: none;
+      background: #ffffff;
+      color: #111827;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .inv-top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .inv-red-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #dc2626;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .inv-meta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      margin-top: 14px;
+      align-items: start;
+    }
+
+    .inv-user-details {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: #1f2937;
+    }
+
+    .inv-summary-qr-box {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 10px;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .inv-dark-strip {
+      background: #0f172a;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      margin-top: 16px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .inv-section-bar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-top: 16px;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .inv-table th,
+    .inv-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    .inv-table th {
+      font-weight: 800;
+      color: #111827;
+      background: #f9fafb;
+    }
+
+    .inv-total-row td {
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-top: 1.5px solid #dc2626;
+      border-bottom: 1.5px solid #dc2626;
+    }
+
+    /* ================= FORGOT PASSWORD & CARD LOOKUP MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.86);
+      backdrop-filter: blur(4px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-box h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      color: var(--royal-dark);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.84rem;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .modal-box input:focus {
+      border-color: var(--royal-blue);
+    }
+
+    .recovered-pass-box {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    .qr-card {
+      background: #141930;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .qr-card h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      color: #ffd54f;
+      margin-bottom: 8px;
+    }
+
+    .qr-card img {
+      width: 190px;
+      height: 190px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      margin: 12px auto;
+      display: block;
+    }
+
+    .btn-green {
+      background: var(--paddy-green);
+      color: #ffffff;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-light-dark {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* ================= FULL OFFICIAL FOOTER ================= */
+    footer {
+      background: #06080f;
+      border-top: 1px solid var(--border-subtle);
+      padding: 52px 5% 24px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2px solid var(--crimson);
+    }
+
+    .footer-grid h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .footer-grid p,
+    .footer-grid li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      list-style: none;
+      margin-bottom: 8px;
+    }
+
+    .footer-grid a:hover {
+      color: #ffd54f;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .social-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .social-pill:hover {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ================= PRINT / PDF RULES (PORTRAIT INVOICE VS ATM CR80 ID CARD) ================= */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-strip,
+      header,
+      footer,
+      #splitLoginBox,
+      #pendingQrOverlay,
+      #forgotPassModal,
+      #cardLookupModal,
+      #officialHubBox,
+      #adTopBar,
+      #adKpiGrid,
+      #adProfileGrid,
+      #adDocsSection {
+        display: none !important;
+      }
+
+      /* Portrait Mode: Show Invoice Only */
+      body.print-invoice-mode #adCardSection,
+      body.print-invoice-mode #adEventSection .ad-sec-header,
+      body.print-invoice-mode #adEventSection .ad-event-split,
+      body.print-invoice-mode .inv-top-header button {
+        display: none !important;
+      }
+      body.print-invoice-mode,
+      body.print-invoice-mode .login-stage,
+      body.print-invoice-mode #fetchedDashboardBox,
+      body.print-invoice-mode #adEventSection,
+      body.print-invoice-mode #invoiceStatementBox {
+        display: block !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 12mm !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      body.print-invoice-mode .inv-meta-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      body.print-invoice-mode .inv-summary-qr-box {
+        display: grid !important;
+        grid-template-columns: 1fr 112px !important;
+      }
+      body.print-invoice-mode .inv-dark-strip {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+
+      /* ATM Card CR80 Size Print Mode (85.6mm x 54mm Front & Back) */
+      body:not(.print-invoice-mode) #adEventSection,
+      body:not(.print-invoice-mode) #adCardHeaderBar,
+      body:not(.print-invoice-mode) #fetchedAdmitBox {
+        display: none !important;
+      }
+      body:not(.print-invoice-mode),
+      body:not(.print-invoice-mode) .login-stage,
+      body:not(.print-invoice-mode) #fetchedDashboardBox,
+      body:not(.print-invoice-mode) #adCardSection {
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      body:not(.print-invoice-mode) .cards-dual-preview {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 12mm !important;
+        padding-top: 25mm !important;
+        background: #ffffff !important;
+      }
+      body:not(.print-invoice-mode) #printableFrontCard,
+      body:not(.print-invoice-mode) #printableBackCard {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        visibility: visible !important;
+        width: 85.6mm !important;
+        height: 54mm !important;
+        min-width: 85.6mm !important;
+        max-width: 85.6mm !important;
+        min-height: 54mm !important;
+        max-height: 54mm !important;
+        margin: 0 !important;
+        border: 1.8px solid #0f172a !important;
+        border-radius: 6px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      body:not(.print-invoice-mode) #printableFrontCard .id-mid {
+        display: grid !important;
+        grid-template-columns: 62px 1fr !important;
+      }
+      body:not(.print-invoice-mode) #printableBackCard .back-top-split {
+        display: grid !important;
+        grid-template-columns: 1fr 56px !important;
+      }
+      body:not(.print-invoice-mode) #printableBackCard .back-bottom-row {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: flex-end !important;
+      }
+      #printableFrontCard img,
+      #printableBackCard img,
+      #invoiceStatementBox img {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        background: #1b1647;
+        padding: 16px 24px 24px;
+        gap: 6px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        background: rgba(0, 0, 0, 0.25);
+        box-shadow: none;
+        margin-top: 4px;
+      }
+      .nav-item.open .dropdown {
+        display: block;
+      }
+      .btn-auth-nav {
+        margin-top: 10px;
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .ad-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ad-two-col,
+      .ad-event-split,
+      .ad-docs-grid,
+      .off-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .split-auth-card {
+        grid-template-columns: 1fr;
+      }
+      .left-welcome-panel {
+        padding: 36px 28px;
+        min-height: 240px;
+      }
+      .right-form-panel {
+        padding: 32px 24px;
+      }
+      .footer-grid,
+      .inv-meta-grid,
+      .inv-summary-qr-box {
+        grid-template-columns: 1fr;
+      }
+      .inv-dark-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .top-strip {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Official Strip -->
+  <div class="top-strip">
+    <span>Affiliated to <strong>Indian Weightlifting Federation (IWLF)</strong> &amp; Chhattisgarh Olympic Association</span>
+    <div class="top-links">
+      <a href="CPWA-Certificate.html">Verify Certificate</a>
+      <a href="registration.html">Athlete ID</a>
+    </div>
+  </div>
+
+  <!-- Main Header with Logo & Dropdown Menu -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="Chhattisgarh Pradesh Weightlifting Association Logo" class="brand-logo logo-crisp" />
+        <div class="brand-text">
+          <h1>Chhattisgarh Pradesh Weightlifting Association</h1>
+          <p>छत्तीसगढ़ प्रदेश भारोत्तोलन संघ • Official Portal</p>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">
+            About us
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="about.html">Association Profile</a>
+            <a href="committee.html">Executive Committee</a>
+            <a href="districts.html">Affiliated District Units</a>
+            <a href="technical-officials.html">Technical Officials &amp; Referees</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="results.html" class="nav-link">
+            Result
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="results.html">State Championship Results</a>
+            <a href="records.html">Chhattisgarh State Records</a>
+            <a href="CPWA-Certificate.html">Certificate Verification</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="camps.html" class="nav-link">
+            National Camps
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="camps.html">State Coaching Camps</a>
+            <a href="national-campers.html">Selected National Campers</a>
+            <a href="khelo-india.html">Khelo India Centres (CG)</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="awardees.html" class="nav-link">
+            Awardees
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="awardees.html">Shaheed Rajeev Pandey Awardees</a>
+            <a href="national-medalists.html">National &amp; Khelo India Medalists</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="documents.html" class="nav-link">
+            Documents
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="documents.html">Circulars &amp; Notices</a>
+            <a href="rules.html">IWLF / IWF Technical Rules</a>
+            <a href="anti-doping.html">NADA Anti-Doping Guidelines</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="news.html" class="nav-link">News</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="competitions.html" class="nav-link">Competitions</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="registration.html" class="nav-link">
+            Registration
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="registration.html">New Athlete Registration</a>
+            <a href="tournament-entry.html">Tournament Entry Form</a>
+            <a href="coach-registration.html">Coach &amp; Referee Registration</a>
+          </div>
+        </li>
+
+        <li>
+          <button type="button" id="navAuthBtn" class="btn-auth-nav">SIGN IN</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Role-Auto-Detect Login Stage -->
+  <main class="login-stage">
+
+    <!-- SPLIT LOGIN CARD -->
+    <div class="split-auth-card" id="splitLoginBox">
+      <div class="left-welcome-panel">
+        <div class="sphere sphere-big-right"></div>
+        <div class="sphere sphere-bottom-left"></div>
+        <div class="sphere sphere-mid-float"></div>
+
+        <div class="panel-logo-row">
+          <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+          <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #e0f2fe;">CPWLA Chhattisgarh</span>
+        </div>
+
+        <h2>WELCOME</h2>
+        <h3>AUTO ROLE DETECTION PORTAL</h3>
+        <p>Sign in with your registered email or ID. Athletes view their ID Card &amp; Dashboard, while Coaches, Managers, Referees, TSR &amp; Officials open their dedicated role workspace.</p>
+      </div>
+
+      <div class="right-form-panel">
+        <h2>Sign in</h2>
+        <p class="right-form-sub">Role auto-detected for Athlete, Coach, Team Manager &amp; Technical Officials</p>
+
+        <div class="login-err-banner" id="loginErrorMsg"></div>
+
+        <form id="athleteLoginForm">
+          <div class="field-group">
+            <div class="soft-input-box">
+              <span class="soft-input-icon">👤</span>
+              <input type="text" id="loginEmail" placeholder="User Name / Email / Reg ID / Official ID" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="soft-input-box">
+              <span class="soft-input-icon">🔒</span>
+              <input type="password" id="loginPassword" placeholder="Password" required />
+              <button type="button" class="btn-show-text" id="toggleShowBtn">SHOW</button>
+            </div>
+          </div>
+
+          <div class="options-row">
+            <label>
+              <input type="checkbox" id="rememberMeCheck" />
+              <span>Remember me</span>
+            </label>
+            <span class="forgot-link-blue" id="forgotPassBtn">Forgot Password?</span>
+          </div>
+
+          <button type="submit" class="btn-royal-signin">Sign in</button>
+        </form>
+
+        <div class="or-line-divider">Or</div>
+
+        <button type="button" class="btn-outline-other" id="signInWithOtherBtn">Sign in with Card / Official ID</button>
+
+        <div class="bottom-signup-note">
+          Don't have an account? <a href="registration.html">Athlete Sign Up</a> &bull; <a href="coach-registration.html">Official / Coach Sign Up</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATHLETE DASHBOARD (AUTO-DETECTED FOR ATHLETES — WITH ATM-SIZED ID CARD) -->
+    <div class="athlete-dash-sheet" id="fetchedDashboardBox">
+      <div class="ad-top-title-row" id="adTopBar">
+        <h2 id="fetchedDashHeading">Athlete Dashboard</h2>
+        <div class="saved-creds-strip" id="savedCredsDisplay">Role: Athlete • Saved ID &amp; Password Active</div>
+      </div>
+
+      <!-- 4 Top Status Cards -->
+      <div class="ad-kpi-grid" id="adKpiGrid">
+        <div class="ad-kpi-card">
+          <div class="ad-kpi-head">
+            <strong>Payment</strong>
+            <span class="ad-pill-green" id="kpiPayBadge">✓ completed</span>
+          </div>
+          <div class="ad-kpi-sub" id="dashKpiPaid">Paid: ₹354.00</div>
+        </div>
+
+        <div class="ad-kpi-card">
+          <div class="ad-kpi-head">
+            <strong>Verification</strong>
+            <span class="ad-pill-green">✓ approved</span>
+          </div>
+          <div class="ad-kpi-sub">Approved</div>
+        </div>
+
+        <div class="ad-kpi-card">
+          <div class="ad-kpi-head">
+            <strong>Admit Card</strong>
+            <span class="ad-pill-green">Available</span>
+          </div>
+          <div class="ad-kpi-sub" id="dashKpiCardNo">Card #ST-00000</div>
+        </div>
+
+        <div class="ad-kpi-card">
+          <div class="ad-kpi-head">
+            <strong>Validity</strong>
+            <span class="ad-pill-green">1 Year</span>
+          </div>
+          <div class="ad-kpi-sub" id="dashKpiExpiry">Expires: -</div>
+        </div>
+      </div>
+
+      <!-- Personal Information + Address Information & Profile Photo -->
+      <div class="ad-two-col" id="adProfileGrid">
+        <div class="ad-section-card" style="margin-bottom: 0;">
+          <div class="ad-sec-header"><span>👤 Personal Information</span></div>
+          <table class="ad-info-table" id="fetchedPersonalTable"></table>
+        </div>
+
+        <div>
+          <div class="ad-section-card">
+            <div class="ad-sec-header"><span>🏠 Address Information</span></div>
+            <table class="ad-info-table" id="fetchedAddressTable"></table>
+          </div>
+
+          <div class="ad-section-card" style="margin-bottom: 0;">
+            <div class="ad-sec-header"><span>👤 Profile Photo</span></div>
+            <div class="ad-photo-box">
+              <img id="fetchedPhotoImg" src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="Profile Photo" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Event Registration + Latest Payment Details -->
+      <div class="ad-section-card" id="adEventSection">
+        <div class="ad-sec-header"><span>🏆 Current Event Registration</span></div>
+        <div class="ad-event-split">
+          <div class="ad-sub-box-navy" id="fetchedEventBox"></div>
+          <div class="ad-sub-box-green" id="fetchedPaymentBox"></div>
+        </div>
+
+        <!-- Statement / QR Payment Invoice Sheet -->
+        <div class="invoice-statement-sheet" id="invoiceStatementBox"></div>
+      </div>
+
+      <!-- Admit Card + Standard ATM Size (85.6mm x 54mm) Identity Card -->
+      <div class="ad-section-card" id="adCardSection">
+        <div class="ad-sec-header" id="adCardHeaderBar">
+          <span>🪪 Identity Card (Standard ATM Card Size • 85.6mm × 54mm)</span>
+          <button type="button" class="btn-download-pdf" id="downloadCardPdfBtn">⬇ Download ID Card PDF</button>
+        </div>
+
+        <div class="ad-sub-box-green" id="fetchedAdmitBox" style="margin-bottom: 16px;"></div>
+
+        <div class="cards-dual-preview">
+          <!-- FRONT ATM-SIZE CARD -->
+          <div class="id-card-preview" id="printableFrontCard">
+            <div class="id-top">
+              <img id="fCardLogo" src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+              <div>
+                <h5>Chhattisgarh Pradesh Weightlifting Association</h5>
+                <p style="color: #334155; font-weight: 600;">छत्तीसगढ़ प्रदेश भारोत्तोलन संघ • Affiliated to IWLF</p>
+              </div>
+            </div>
+            <div class="id-banner" id="fCardBanner">ATHLETE IDENTITY CARD</div>
+            <div class="id-mid">
+              <div class="id-pic">
+                <img id="fCardPhoto" src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="Athlete Photo" />
+              </div>
+              <table class="id-rows" id="fCardRowsTable"></table>
+            </div>
+            <div class="id-foot">
+              <span>Card: <span id="fCardNo">-</span></span>
+              <span>Issued: <span id="fCardDate">-</span></span>
+              <span>Exp: <span id="fCardExpiry">-</span></span>
+            </div>
+          </div>
+
+          <!-- BACK ATM-SIZE CARD WITH QR + ADMIN-ONLY BARCODE AT BOTTOM LEFT -->
+          <div class="id-card-preview" id="printableBackCard">
+            <div class="id-top">
+              <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+              <div>
+                <h5>Chhattisgarh Pradesh Weightlifting Association</h5>
+                <p style="color: #334155; font-weight: 600;">Official Portal Credentials &amp; Card Terms</p>
+              </div>
+            </div>
+            <div class="id-banner" style="background: #1e293b;">OFFICIAL VERIFICATION &amp; QR PASS</div>
+            <div class="id-back-body">
+              <div>
+                <div class="back-top-split">
+                  <div class="back-creds-box">
+                    <div><strong>Variant:</strong> <span id="backCardVariantLabel">State ST</span></div>
+                    <div><strong>Login ID:</strong> <span id="backCardLoginId">-</span></div>
+                    <div><strong>Password:</strong> <span id="backCardPassword">-</span></div>
+                  </div>
+                  <div class="back-qr-box">
+                    <img id="backCardQrImg" src="" alt="Athlete Full Details QR Code" />
+                    <small>Scan Details</small>
+                  </div>
+                </div>
+
+                <ul class="back-rules-list">
+                  <li>Must be carried during weigh-in &amp; competition.</li>
+                  <li>Tampering or doping leads to immediate cancellation.</li>
+                  <li>Keep Login ID &amp; Password confidential.</li>
+                </ul>
+              </div>
+
+              <div class="back-bottom-row">
+                <div class="admin-only-barcode-box">
+                  <img id="backCardAdminBarcodeImg" src="" alt="Admin Scan Barcode" />
+                  <div class="admin-barcode-caption" id="backAdminBarcodeLabel">🔒 ADMIN SCAN ONLY</div>
+                </div>
+
+                <div class="signatory-block">
+                  <div class="signatory-name">Dr. Rajesh Janghel</div>
+                  <div class="signatory-title">General Secretary</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Uploaded Documents -->
+      <div class="ad-section-card" id="adDocsSection" style="margin-bottom: 0;">
+        <div class="ad-sec-header"><span>📄 Uploaded Documents</span></div>
+        <div class="ad-docs-grid" id="fetchedDocsGrid"></div>
+      </div>
+    </div>
+
+    <!-- COACH / TEAM MANAGER / TECHNICAL OFFICIAL WORKSPACE -->
+    <div class="official-hub-sheet" id="officialHubBox">
+      <div class="off-top-banner">
+        <div>
+          <span class="off-role-chip" id="offDetectedRoleBadge">AUTO-DETECTED ROLE: COACH</span>
+          <h2 id="offWelcomeHeading">Welcome, Official</h2>
+          <p style="font-size: 0.85rem; color: #e2e8f0;" id="offSavedCredsText">Saved ID &amp; Password Active</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="tournament-entry.html" class="btn-green">Submit Team / Athlete Entry</a>
+          <a href="competitions.html" class="btn-light">View Competitions</a>
+        </div>
+      </div>
+
+      <div class="off-grid-2">
+        <div class="off-panel">
+          <h4>Detected Role Profile &amp; Accreditation Details</h4>
+          <table class="off-kv-table" id="offProfileTable"></table>
+        </div>
+
+        <div class="off-panel" style="text-align: center;">
+          <h4>Registered Profile &amp; Payment Status</h4>
+          <img id="offProfilePhoto" src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="Official Photo" style="width: 135px; height: 155px; object-fit: cover; border-radius: 12px; border: 2px solid #ffd54f; margin: 8px auto 12px; display: block;" />
+          <div id="offPaymentInfoText" style="font-size: 0.85rem; color: #86efac; font-weight: 700;">-</div>
+        </div>
+      </div>
+
+      <div class="off-grid-2">
+        <div class="off-panel">
+          <h4 id="offDutyHeading">Role-Specific Championship Responsibilities</h4>
+          <ul class="duty-checklist" id="offDutyChecklist"></ul>
+        </div>
+
+        <div class="off-panel">
+          <h4>Submitted Records &amp; Payment Proof</h4>
+          <div id="offProofsBox" style="font-size: 0.84rem; color: var(--text-muted);">-</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div class="modal-backdrop" id="forgotPassModal">
+    <div class="modal-box">
+      <h4>Forgot Password</h4>
+      <p>Enter your registered <strong>Email Address</strong> or <strong>ID Card / Official ID Number</strong> to view your password.</p>
+      <form id="forgotPassForm">
+        <input type="text" id="forgotLookupInput" placeholder="Enter Email or ID Card / Official ID..." required />
+        <div class="recovered-pass-box" id="recoveredPassResult"></div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn-light-dark" id="closeForgotModalBtn">Close</button>
+          <button type="submit" class="btn-royal-signin" style="width: auto; padding: 10px 18px;">Show Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DIRECT ID CARD / OFFICIAL ID LOOKUP MODAL -->
+  <div class="modal-backdrop" id="cardLookupModal">
+    <div class="modal-box">
+      <h4>Sign In / View via Card or Official ID</h4>
+      <p>Enter your <strong>ID Card Number</strong> (<code>ST-xxxxx</code>, <code>NT-xxxxx</code>), <strong>Registration ID</strong>, or <strong>Official ID</strong> (<code>CPWLA-...</code>).</p>
+      <form id="cardLookupForm">
+        <input type="text" id="cardLookupInput" placeholder="Enter Card No., Reg ID, or Official ID..." required />
+        <div id="cardLookupErr" style="display:none; color:#b91c1c; font-size:0.8rem; font-weight:600; margin-bottom:10px;"></div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn-light-dark" id="closeCardLookupBtn">Close</button>
+          <button type="submit" class="btn-royal-signin" style="width: auto; padding: 10px 18px;">Fetch &amp; Detect Role &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pending Payment QR Modal -->
+  <div class="modal-backdrop" id="pendingQrOverlay">
+    <div class="qr-card">
+      <h4>Pending Payment — Scan QR</h4>
+      <p style="font-size: 0.84rem; color: var(--text-muted);" id="pendingQrDesc">Complete payment to unlock your 1-Year ID Card &amp; Dashboard.</p>
+      <img id="pendingQrImg" src="" alt="Payment QR" />
+      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 12px;">
+        <button type="button" class="btn-light" id="closePendingQrBtn">Close</button>
+        <button type="button" class="btn-green" id="completePendingPayBtn">✓ Mark Paid &amp; Open Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Official Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+          <div>
+            <h4 style="margin-bottom: 2px;">CPWLA Chhattisgarh</h4>
+            <span style="font-size: 0.78rem; color: #94a3b8;">छत्तीसगढ़ प्रदेश भारोत्तोलन संघ</span>
+          </div>
+        </div>
+        <p>Official state governing body promoting Olympic Weightlifting across all districts of Chhattisgarh and nurturing national and international medalists.</p>
+        <div class="social-row">
+          <a href="news.html" class="social-pill">Instagram</a>
+          <a href="news.html" class="social-pill">YouTube</a>
+          <a href="news.html" class="social-pill">Facebook</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="about.html">About Association</a></li>
+          <li><a href="committee.html">Executive Committee</a></li>
+          <li><a href="competitions.html">Competition Calendar</a></li>
+          <li><a href="documents.html">Circulars &amp; Rules</a></li>
+          <li><a href="awardees.html">State Awardees</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Athlete &amp; Official Portals</h4>
+        <ul>
+          <li><a href="registration.html">New Athlete Registration</a></li>
+          <li><a href="coach-registration.html">Coach / Manager / Official Reg</a></li>
+          <li><a href="CPWA-Certificate.html">Certificate Verification</a></li>
+          <li><a href="results.html">Championship Results</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Secretariat &amp; Contact</h4>
+        <p><strong>Headquarters:</strong> Raipur, Chhattisgarh, India</p>
+        <p><strong>Affiliated To:</strong> Indian Weightlifting Federation (IWLF)</p>
+        <p><strong>Helpdesk:</strong> Reach out via the CPWLA Secretariat or district weightlifting unit.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chhattisgarh Pradesh Weightlifting Association (CPWLA). All Rights Reserved.</span>
+      <span><a href="index.html">Home</a> &bull; <a href="registration.html">Sign Up</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    navItems.forEach((item) => {
+      const link = item.querySelector('.nav-link');
+      const dropdown = item.querySelector('.dropdown');
+      if (dropdown) {
+        link.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1180) {
+            e.preventDefault();
+            item.classList.toggle('open');
+          }
+        });
+      }
+    });
+
+    const REG_STORAGE_KEY = 'cpwla_admin_registrations';
+    const COACH_STORAGE_KEY = 'cpwla_admin_coaches';
+    const REMEMBER_KEY = 'cpwla_remembered_user';
+    const PERMANENT_SESSION_KEY = 'cpwla_permanent_session';
+    const SAVED_CREDS_KEY = 'cpwla_saved_credentials';
+    const FALLBACK_IMG = 'https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg';
+    const PAYMENT_UPI_ID = 'saketjanghel-3@okhdfcbank';
+
+    const navAuthBtn = document.getElementById('navAuthBtn');
+    let isLoggedIn = false;
+    let activeAthleteUser = null;
+
+    function setPrintOrientation(orientation) {
+      const styleTag = document.getElementById('dynamicPrintPageStyle');
+      if (!styleTag) return;
+      if (orientation === 'portrait') {
+        styleTag.textContent = '@page { size: A4 portrait; margin: 0; }';
+      } else {
+        styleTag.textContent = '@page { size: A4 landscape; margin: 0; }';
+      }
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-invoice-mode');
+      setPrintOrientation('landscape');
+    });
+
+    window.printInvoiceOnly = function () {
+      document.body.classList.add('print-invoice-mode');
+      setPrintOrientation('portrait');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('print-invoice-mode');
+        setPrintOrientation('landscape');
+      }, 700);
+    };
+
+    function buildAdminBarcodeDataUrl(encodedAdminString) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 390;
+      canvas.height = 72;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      let hash = 2166136261;
+      for (let i = 0; i < encodedAdminString.length; i++) {
+        hash ^= encodedAdminString.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      let x = 14;
+      const topY = 8;
+      const barH = 44;
+
+      for (let i = 0; i < encodedAdminString.length; i++) {
+        const code = encodedAdminString.charCodeAt(i);
+        const bits = ((code ^ ((hash >>> (i % 16)) & 255)) & 15) + 1;
+        for (let b = 0; b < 4; b++) {
+          const isBar = ((code >> b) & 1) === 1 || b === 0;
+          const w = ((bits >> (b % 2)) & 1) === 1 ? 3 : 1.5;
+          if (x + w < canvas.width - 14) {
+            if (isBar) {
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(x, topY, w, barH);
+            }
+            x += w + 1.5;
+          }
+        }
+      }
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(encodedAdminString.slice(0, 42), canvas.width / 2, 65);
+      return canvas.toDataURL('image/png');
+    }
+
+    function formatSpacedAadhaar(rawVal) {
+      const digits = String(rawVal || '').replace(/\D/g, '');
+      if (!digits) return '-';
+      const grouped = digits.match(/.{1,4}/g);
+      return grouped ? grouped.join(' ') : digits;
+    }
+
+    function parseDateSafe(dateStr) {
+      if (!dateStr) return new Date();
+      if (dateStr.includes('/')) {
+        const parts = dateStr.split('/');
+        if (parts.length === 3) {
+          const d = Number(parts[0]);
+          const m = Number(parts[1]) - 1;
+          const y = Number(parts[2]);
+          const parsed = new Date(y, m, d);
+          if (!isNaN(parsed.getTime())) return parsed;
+        }
+      }
+      const parsed = new Date(dateStr);
+      return isNaN(parsed.getTime()) ? new Date() : parsed;
+    }
+
+    function formatDMY(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const yyyy = dateObj.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function computeOneYearExpiry(issuedDateStr) {
+      const issueObj = parseDateSafe(issuedDateStr);
+      const expiryObj = new Date(issueObj.getFullYear() + 1, issueObj.getMonth(), issueObj.getDate());
+      return {
+        issuedFormatted: formatDMY(issueObj),
+        expiryFormatted: formatDMY(expiryObj)
+      };
+    }
+
+    function formatBackVariant(user) {
+      const rawVar = (user.cardVariant || '').toLowerCase();
+      const cardNo = (user.cardNumber || '').toUpperCase();
+      if (rawVar.includes('national') || cardNo.startsWith('NT')) {
+        return 'National NT';
+      }
+      return 'State ST';
+    }
+
+    function detectRoleLabel(user) {
+      const directRole = (user.role || '').trim();
+      if (directRole) return directRole;
+      const oid = (user.officialId || '').toUpperCase();
+      if (oid.includes('REFEREE')) return 'Referee';
+      if (oid.includes('TSR')) return 'TSR';
+      if (oid.includes('COACH')) return 'Coach';
+      if (oid.includes('MANAGER')) return 'Team Manager';
+      return 'Official';
+    }
+
+    function getDutiesForRole(roleName) {
+      const r = (roleName || '').toLowerCase();
+      if (r.includes('coach')) {
+        return [
+          'Manage athlete warm-up room, attempt declarations & technical cues.',
+          'Ensure athletes carry valid registration/admit credentials and follow NADA anti-doping guidelines.',
+          'Coordinate squad weigh-in timings and post-competition recovery.'
+        ];
+      }
+      if (r.includes('manager')) {
+        return [
+          'Coordinate contingent arrival, accommodation, weigh-in reporting & documentation.',
+          'Submit and verify squad entries via the CPWLA tournament entry portal.',
+          'Act as official liaison between team athletes, coaches, and championship jury.'
+        ];
+      }
+      if (r.includes('referee')) {
+        return [
+          'Judge snatch and clean & jerk lifts strictly under IWF / IWLF technical rules.',
+          'Report to Technical Jury / Referee panel prior to platform session start.',
+          'Maintain impartiality, technical accuracy, and weigh-in/platform discipline.'
+        ];
+      }
+      if (r.includes('tsr')) {
+        return [
+          'Operate scoreboard, timekeeper/attempt clock, and referee decision console smoothly.',
+          'Verify LAN/network/display connections and backup power before weigh-in & sessions.',
+          'Keep live attempt totals, bodyweight categories, and competition logs accurate.'
+        ];
+      }
+      return [
+        'Support competition jury, weigh-in verification, marshalling, and platform operations.',
+        'Coordinate with tournament officials and district units for smooth event execution.',
+        'Uphold CPWLA & IWLF technical regulations across all sessions.'
+      ];
+    }
+
+    function setNavbarAuthState(loggedIn) {
+      isLoggedIn = loggedIn;
+      if (loggedIn) {
+        navAuthBtn.textContent = 'SIGN OUT';
+        navAuthBtn.classList.add('logged-in-signout');
+      } else {
+        navAuthBtn.textContent = 'SIGN IN';
+        navAuthBtn.classList.remove('logged-in-signout');
+      }
+    }
+
+    function handleSignOut() {
+      localStorage.removeItem(PERMANENT_SESSION_KEY);
+      document.getElementById('fetchedDashboardBox').style.display = 'none';
+      document.getElementById('officialHubBox').style.display = 'none';
+      document.getElementById('splitLoginBox').style.display = 'grid';
+      document.getElementById('loginPassword').value = '';
+      setNavbarAuthState(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navAuthBtn.addEventListener('click', () => {
+      if (isLoggedIn) {
+        handleSignOut();
+      } else {
+        document.getElementById('splitLoginBox').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('loginEmail').focus();
+      }
+    });
+
+    const savedRemember = localStorage.getItem(REMEMBER_KEY);
+    if (savedRemember) {
+      document.getElementById('loginEmail').value = savedRemember;
+      document.getElementById('rememberMeCheck').checked = true;
+    }
+
+    const passInput = document.getElementById('loginPassword');
+    const toggleShowBtn = document.getElementById('toggleShowBtn');
+    toggleShowBtn.addEventListener('click', () => {
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        toggleShowBtn.textContent = 'HIDE';
+      } else {
+        passInput.type = 'password';
+        toggleShowBtn.textContent = 'SHOW';
+      }
+    });
+
+    document.getElementById('downloadCardPdfBtn').addEventListener('click', () => {
+      document.body.classList.remove('print-invoice-mode');
+      setPrintOrientation('landscape');
+      window.print();
+    });
+
+    window.renderAndToggleInvoiceStatement = function (autoPrint = false) {
+      const user = activeAthleteUser;
+      const box = document.getElementById('invoiceStatementBox');
+      if (!user || !box) return;
+
+      const { issuedFormatted, expiryFormatted } = computeOneYearExpiry(user.issuedDate);
+      const totalAmt = Number(user.totalPayable || 354);
+      const baseAmt = Number(user.baseAmount || (totalAmt / 1.18)).toFixed(2);
+      const gstAmt = Number(user.gstAmount || (totalAmt - Number(baseAmt))).toFixed(2);
+      const paidAmtStr = totalAmt.toFixed(2);
+      const variantName = user.cardVariant === 'National' ? 'National ID Card (NT)' : 'State ID Card (ST)';
+      const upiUri = `upi://pay?pa=${encodeURIComponent(PAYMENT_UPI_ID)}&pn=${encodeURIComponent('CPWLA Chhattisgarh')}&am=${encodeURIComponent(paidAmtStr)}&cu=INR&tn=${encodeURIComponent((user.cardNumber || user.regId || 'CPWLA') + ' Fee')}`;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(upiUri)}`;
+
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div class="inv-top-header">
+          <div>
+            <div class="inv-red-title">CPWLA REGISTRATION &amp; CARD INVOICE</div>
+            <div style="font-size:0.78rem; color:#4b5563; font-weight:600;">Chhattisgarh Pradesh Weightlifting Association • Affiliated to IWLF</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-download-pdf" onclick="printInvoiceOnly()">⬇ Save Invoice PDF</button>
+            <button type="button" class="btn-light-dark" onclick="document.getElementById('invoiceStatementBox').style.display='none'">Hide</button>
+          </div>
+        </div>
+
+        <div class="inv-meta-grid">
+          <div class="inv-user-details">
+            <div><strong>${(user.fullName || '-').toUpperCase()}</strong></div>
+            <div>${(user.addrLine1 || '-')}, ${(user.city || '-')}, ${(user.state || 'Chhattisgarh')} - ${(user.pincode || '-')}</div>
+            <div>Email Address: ${user.email || '-'}</div>
+            <div>Phone Number: ${user.phone || '-'}</div>
+            <div style="margin-top:6px;"><strong>Card / Reg ID:</strong> ${user.cardNumber || user.regId || '-'}</div>
+            <div><strong>Statement Date:</strong> ${issuedFormatted} &bull; <strong>Valid Till:</strong> ${expiryFormatted}</div>
+          </div>
+
+          <div class="inv-summary-qr-box">
+            <div>
+              <div style="font-size:0.72rem; color:#4b5563; font-weight:700;">Amount Payable / Paid:</div>
+              <div style="font-size:1.25rem; font-weight:800; color:#111827; margin:2px 0 8px;">₹${paidAmtStr}</div>
+              <div style="font-size:0.72rem; color:#374151; font-weight:700;">Pay via UPI / QR</div>
+              <a href="${upiUri}" style="font-size:0.72rem; color:#0b5ed7; font-weight:700; word-break:break-all; text-decoration:underline;">${PAYMENT_UPI_ID}</a>
+            </div>
+            <div style="text-align:center;">
+              <img src="${qrSrc}" alt="UPI Payment QR" style="width:98px; height:98px; border:1px solid #d1d5db; border-radius:6px; display:block; margin:0 auto;" />
+              <small style="font-size:0.62rem; color:#374151; font-weight:700; display:block; margin-top:3px;">Scan &amp; Pay ₹${paidAmtStr}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="inv-dark-strip">
+          <div><small style="display:block; color:#9ca3af;">Base Fee</small>₹${baseAmt}</div>
+          <div><small style="display:block; color:#9ca3af;">GST (18%)</small>₹${gstAmt}</div>
+          <div><small style="display:block; color:#9ca3af;">Discount</small>₹0.00</div>
+          <div><small style="display:block; color:#9ca3af;">Invoice Total</small>₹${paidAmtStr}</div>
+          <div><small style="display:block; color:#9ca3af;">Status</small>${user.paymentStatus || 'Completed'}</div>
+          <div><small style="display:block; color:#9ca3af;">Card No.</small>${user.cardNumber || user.regId || '-'}</div>
+        </div>
+
+        <div class="inv-section-bar">Registration &amp; Card Charges Summary</div>
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Variant / Category</th>
+              <th>Base Charges</th>
+              <th>GST (18%)</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>${variantName} (${user.cardNumber || user.regId || '-'})</td>
+              <td>${user.category || 'Athlete'}</td>
+              <td>₹${baseAmt}</td>
+              <td>₹${gstAmt}</td>
+              <td>₹${paidAmtStr}</td>
+            </tr>
+            <tr class="inv-total-row">
+              <td colspan="4">Total (Incl. Taxes)</td>
+              <td>₹${paidAmtStr}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      if (autoPrint) {
+        printInvoiceOnly();
+      } else {
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    // Forgot Password Modal Flow
+    const forgotModal = document.getElementById('forgotPassModal');
+    document.getElementById('forgotPassBtn').addEventListener('click', () => {
+      document.getElementById('forgotLookupInput').value = document.getElementById('loginEmail').value.trim();
+      document.getElementById('recoveredPassResult').style.display = 'none';
+      forgotModal.classList.add('active');
+    });
+
+    document.getElementById('closeForgotModalBtn').addEventListener('click', () => {
+      forgotModal.classList.remove('active');
+    });
+
+    document.getElementById('forgotPassForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = document.getElementById('forgotLookupInput').value.trim().toLowerCase();
+      const resultBox = document.getElementById('recoveredPassResult');
+      const regs = JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || '[]');
+      const coaches = JSON.parse(localStorage.getItem(COACH_STORAGE_KEY) || '[]');
+
+      const found = [...regs, ...coaches].find(
+        (u) =>
+          (u.email && u.email.toLowerCase() === query) ||
+          (u.cardNumber && u.cardNumber.toLowerCase() === query) ||
+          (u.regId && u.regId.toLowerCase() === query) ||
+          (u.officialId && u.officialId.toLowerCase() === query)
+      );
+
+      resultBox.style.display = 'block';
+      if (found) {
+        resultBox.style.background = '#ecfdf5';
+        resultBox.style.borderColor = '#6ee7b7';
+        resultBox.style.color = '#065f46';
+        resultBox.innerHTML = `
+          <div><strong>Account Found:</strong> ${found.fullName}</div>
+          <div><strong>Email / ID:</strong> ${found.email} (${found.cardNumber || found.regId || found.officialId || '-'})</div>
+          <div style="margin-top:4px; font-size:0.95rem;"><strong>Your Password:</strong> <span style="background:#d1fae5; padding:2px 8px; border-radius:6px;">${found.password}</span></div>
+        `;
+      } else {
+        resultBox.style.background = '#fef2f2';
+        resultBox.style.borderColor = '#fecaca';
+        resultBox.style.color = '#b91c1c';
+        resultBox.textContent = 'No account found with that Email or ID Card Number.';
+      }
+    });
+
+    // Direct Card / Official ID Lookup Modal
+    const cardLookupModal = document.getElementById('cardLookupModal');
+    document.getElementById('signInWithOtherBtn').addEventListener('click', () => {
+      document.getElementById('cardLookupInput').value = '';
+      document.getElementById('cardLookupErr').style.display = 'none';
+      cardLookupModal.classList.add('active');
+    });
+
+    document.getElementById('closeCardLookupBtn').addEventListener('click', () => {
+      cardLookupModal.classList.remove('active');
+    });
+
+    document.getElementById('cardLookupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cardQuery = document.getElementById('cardLookupInput').value.trim().toLowerCase();
+      const errEl = document.getElementById('cardLookupErr');
+      errEl.style.display = 'none';
+
+      const regs = JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || '[]');
+      const foundAthlete = regs.find(
+        (r) =>
+          (r.cardNumber && r.cardNumber.toLowerCase() === cardQuery) ||
+          (r.regId && r.regId.toLowerCase() === cardQuery)
+      );
+
+      if (foundAthlete) {
+        cardLookupModal.classList.remove('active');
+        persistSessionAndSavedCreds(foundAthlete, 'athlete', true);
+        routeByDetectedRole(foundAthlete, 'athlete');
+        return;
+      }
+
+      const coaches = JSON.parse(localStorage.getItem(COACH_STORAGE_KEY) || '[]');
+      const foundOfficial = coaches.find(
+        (c) =>
+          (c.officialId && c.officialId.toLowerCase() === cardQuery) ||
+          (c.cardNumber && c.cardNumber.toLowerCase() === cardQuery)
+      );
+
+      if (foundOfficial) {
+        cardLookupModal.classList.remove('active');
+        persistSessionAndSavedCreds(foundOfficial, 'official', true);
+        routeByDetectedRole(foundOfficial, 'official');
+        return;
+      }
+
+      errEl.style.display = 'block';
+      errEl.textContent = 'No record found for this ID.';
+    });
+
+    function persistSessionAndSavedCreds(user, type, permanent = true) {
+      localStorage.setItem(
+        SAVED_CREDS_KEY,
+        JSON.stringify({
+          id: user.email || user.regId || user.officialId || '',
+          email: user.email || '',
+          cardNumber: user.cardNumber || user.regId || user.officialId || '',
+          password: user.password || '',
+          type
+        })
+      );
+
+      if (permanent) {
+        localStorage.setItem(
+          PERMANENT_SESSION_KEY,
+          JSON.stringify({
+            id: user.regId || user.officialId || user.email,
+            type
+          })
+        );
+      }
+    }
+
+    let pendingUserObj = null;
+    let pendingUserSourceKey = null;
+
+    function openPendingQrModal(user, sourceKey) {
+      pendingUserObj = user;
+      pendingUserSourceKey = sourceKey;
+      const amt = Number(user.totalPayable || 354).toFixed(2);
+      const variant = user.cardVariant || 'State';
+      document.getElementById('pendingQrDesc').textContent =
+        `${variant} Card Fee (Incl. 18% GST): ₹${amt} • UPI: ${PAYMENT_UPI_ID}`;
+      const upiUrl = encodeURIComponent(
+        `upi://pay?pa=${PAYMENT_UPI_ID}&pn=CPWLA%20Chhattisgarh&am=${amt}&cu=INR&tn=${variant}%20${user.regId}`
+      );
+      document.getElementById('pendingQrImg').src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=${upiUrl}`;
+      document.getElementById('pendingQrOverlay').classList.add('active');
+    }
+
+    document.getElementById('closePendingQrBtn').addEventListener('click', () => {
+      document.getElementById('pendingQrOverlay').classList.remove('active');
+    });
+
+    document.getElementById('completePendingPayBtn').addEventListener('click', () => {
+      if (!pendingUserObj || !pendingUserSourceKey) return;
+      const list = JSON.parse(localStorage.getItem(pendingUserSourceKey) || '[]');
+      const idx = list.findIndex((x) => (x.regId || x.officialId) === (pendingUserObj.regId || pendingUserObj.officialId));
+      const prefix = pendingUserObj.cardVariant === 'National' ? 'NT-' : 'ST-';
+      pendingUserObj.paymentStatus = 'Completed';
+      pendingUserObj.cardNumber = pendingUserObj.cardNumber || `${prefix}${Math.floor(10000 + Math.random() * 90000)}`;
+      pendingUserObj.issuedDate = pendingUserObj.issuedDate || new Date().toLocaleDateString('en-GB');
+      pendingUserObj.paymentId = pendingUserObj.paymentId || 'pay_' + Math.random().toString(36).substring(2, 12);
+      pendingUserObj.invoiceNo = pendingUserObj.invoiceNo || 'INV-' + Math.floor(10000 + Math.random() * 90000);
+      if (idx >= 0) {
+        list[idx] = pendingUserObj;
+        localStorage.setItem(pendingUserSourceKey, JSON.stringify(list));
+      }
+      document.getElementById('pendingQrOverlay').classList.remove('active');
+      persistSessionAndSavedCreds(pendingUserObj, 'athlete', document.getElementById('rememberMeCheck').checked);
+      routeByDetectedRole(pendingUserObj, 'athlete');
+    });
+
+    function routeByDetectedRole(user, detectedType) {
+      document.getElementById('splitLoginBox').style.display = 'none';
+      setNavbarAuthState(true);
+
+      if (detectedType === 'athlete') {
+        document.getElementById('officialHubBox').style.display = 'none';
+        document.getElementById('fetchedDashboardBox').style.display = 'block';
+        showAthleteDashboard(user);
+      } else {
+        document.getElementById('fetchedDashboardBox').style.display = 'none';
+        document.getElementById('officialHubBox').style.display = 'block';
+        showOfficialRoleWorkspace(user);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showOfficialRoleWorkspace(user) {
+      const roleTitle = detectRoleLabel(user);
+      document.getElementById('offDetectedRoleBadge').textContent = `AUTO-DETECTED ROLE: ${roleTitle.toUpperCase()}`;
+      document.getElementById('offWelcomeHeading').textContent = `${roleTitle} Workspace — ${user.fullName || 'Official'}`;
+      document.getElementById('offSavedCredsText').textContent =
+        `Official ID: ${user.officialId || '-'} • Saved Login ID: ${user.email || '-'} | Password: ${user.password || '-'}`;
+
+      document.getElementById('offProfileTable').innerHTML = `
+        <tr><td class="ok">Detected Role:</td><td class="ov">${roleTitle}</td></tr>
+        <tr><td class="ok">Official ID:</td><td class="ov">${user.officialId || '-'}</td></tr>
+        <tr><td class="ok">Full Name:</td><td class="ov">${user.fullName || '-'}</td></tr>
+        <tr><td class="ok">Father's Name:</td><td class="ov">${user.fatherName || '-'}</td></tr>
+        <tr><td class="ok">Specialization:</td><td class="ov">${user.specialization || '-'}</td></tr>
+        <tr><td class="ok">District / Unit:</td><td class="ov">${user.district || '-'} • ${user.academy || '-'}</td></tr>
+        <tr><td class="ok">Mobile / Email:</td><td class="ov">${user.phone || '-'} | ${user.email || '-'}</td></tr>
+        <tr><td class="ok">Address:</td><td class="ov">${user.address || '-'}</td></tr>
+      `;
+
+      const photoSrc = user.photoUrl || user.passportPhoto || FALLBACK_IMG;
+      document.getElementById('offProfilePhoto').src = photoSrc;
+      document.getElementById('offPaymentInfoText').textContent =
+        `Status: ${user.status || 'Registered'} • UPI ID: ${user.upiId || '-'}`;
+
+      document.getElementById('offDutyHeading').textContent = `${roleTitle} Responsibilities & Guidelines`;
+      const duties = getDutiesForRole(roleTitle);
+      document.getElementById('offDutyChecklist').innerHTML = duties
+        .map((d) => `<li>• ${d}</li>`)
+        .join('');
+
+      const scannerSrc = user.paymentScannerUrl || user.scannerUrl || '';
+      const certSrc = user.certificateUrl || '';
+      document.getElementById('offProofsBox').innerHTML = `
+        <div style="margin-bottom: 10px;"><strong>UPI ID:</strong> <span style="color:#ffffff;">${user.upiId || '-'}</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px;">
+          ${scannerSrc ? `<div><small style="display:block; margin-bottom:4px;">Payment Scanner</small><img src="${scannerSrc}" style="width:100%; height:115px; object-fit:cover; border-radius:8px; border:1px solid rgba(255,255,255,0.2);" alt="Scanner" /></div>` : '<div><small>No Payment Scanner uploaded</small></div>'}
+          ${certSrc ? `<div><small style="display:block; margin-bottom:4px;">Certificate</small><img src="${certSrc}" style="width:100%; height:115px; object-fit:cover; border-radius:8px; border:1px solid rgba(255,255,255,0.2);" alt="Certificate" /></div>` : ''}
+        </div>
+      `;
+    }
+
+    function showAthleteDashboard(user) {
+      activeAthleteUser = user;
+      document.getElementById('invoiceStatementBox').style.display = 'none';
+
+      const { issuedFormatted, expiryFormatted } = computeOneYearExpiry(user.issuedDate);
+      const paidAmt = Number(user.totalPayable || 354).toFixed(2);
+      const baseAmt = Number(user.baseAmount || 300).toFixed(0);
+      const variantLabel = user.cardVariant === 'National' ? 'National (NIC)' : 'State (SIC)';
+      const backVariantText = formatBackVariant(user);
+      const aadharDisplay = formatSpacedAadhaar(user.aadhaar);
+
+      document.getElementById('savedCredsDisplay').textContent =
+        `Role: Athlete • Saved ID: ${user.email || user.regId} | Password: ${user.password}`;
+
+      document.getElementById('backCardVariantLabel').textContent = backVariantText;
+      document.getElementById('backCardLoginId').textContent = user.email || user.regId || '-';
+      document.getElementById('backCardPassword').textContent = user.password || '-';
+
+      const fullDetailsQrPayload = JSON.stringify({
+        org: 'CPWLA Chhattisgarh',
+        cardNo: user.cardNumber || user.regId || '-',
+        regId: user.regId || '-',
+        name: user.fullName || '-',
+        father: user.fatherName || '-',
+        dob: user.dobFormatted || user.dob || '-',
+        gender: user.gender || '-',
+        category: user.category || '-',
+        medicalAge: user.medicalAge || '-',
+        bloodGroup: user.bloodGroup || '-',
+        city: user.city || '-',
+        district: user.district || '-',
+        state: user.state || 'Chhattisgarh',
+        phone: user.phone || '-',
+        email: user.email || '-',
+        variant: backVariantText,
+        payment: user.paymentStatus || 'Completed',
+        issued: issuedFormatted,
+        expiry: expiryFormatted
+      });
+      document.getElementById('backCardQrImg').src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(fullDetailsQrPayload)}`;
+
+      const adminBarcodePayload = `CPWLA-ADMIN|${user.cardNumber || user.regId || 'ID'}|${(user.fullName || '').toUpperCase()}|${user.district || 'CG'}`;
+      document.getElementById('backCardAdminBarcodeImg').src = buildAdminBarcodeDataUrl(adminBarcodePayload);
+      document.getElementById('backAdminBarcodeLabel').textContent = `🔒 ADMIN SCAN ONLY • ${user.cardNumber || user.regId || ''}`;
+
+      document.getElementById('fetchedDashHeading').textContent = 'Athlete Dashboard';
+      document.getElementById('dashKpiPaid').textContent = `Paid: ₹${paidAmt}`;
+      document.getElementById('dashKpiCardNo').textContent = `Card ${user.cardNumber || user.regId || '-'}`;
+      document.getElementById('dashKpiExpiry').textContent = `Expires: ${expiryFormatted}`;
+
+      document.getElementById('fetchedPersonalTable').innerHTML = `
+        <tr><td class="lbl">Full Name:</td><td class="val">${(user.fullName || '-').toUpperCase()}</td></tr>
+        <tr><td class="lbl">Father's Name:</td><td class="val">${(user.fatherName || '-').toUpperCase()}</td></tr>
+        <tr><td class="lbl">Mother's Name:</td><td class="val">${(user.motherName || '-').toUpperCase()}</td></tr>
+        <tr><td class="lbl">Coach Name &amp; Phone:</td><td class="val">${(user.coachName || '-').toUpperCase()} (${user.coachPhone || '-'})</td></tr>
+        <tr><td class="lbl">Email:</td><td class="val">${user.email || '-'}</td></tr>
+        <tr><td class="lbl">Phone:</td><td class="val">${user.phone || '-'}</td></tr>
+        <tr><td class="lbl">Date of Birth:</td><td class="val">${user.dobFormatted || user.dob || '-'}</td></tr>
+        <tr><td class="lbl">Gender:</td><td class="val">${user.gender || '-'}</td></tr>
+        <tr><td class="lbl">Registration Type:</td><td class="val">${(user.category || 'SENIOR').toUpperCase()}</td></tr>
+        <tr><td class="lbl">Medical Age:</td><td class="val">${user.medicalAge || '-'}</td></tr>
+        <tr><td class="lbl">Blood Group:</td><td class="val">${user.bloodGroup || '-'}</td></tr>
+        <tr><td class="lbl">Khelo India ID:</td><td class="val">${user.kheloIndiaId || '-'}</td></tr>
+        <tr><td class="lbl">Aadhar Number:</td><td class="val">${aadharDisplay}</td></tr>
+        <tr><td class="lbl">District:</td><td class="val">${user.district || '-'}</td></tr>
+        <tr><td class="lbl">State Department:</td><td class="val">${(user.stateDept || 'CHHATTISGARH').toUpperCase()}</td></tr>
+      `;
+
+      document.getElementById('fetchedAddressTable').innerHTML = `
+        <tr><td class="lbl">Address Line 1:</td><td class="val">${(user.addrLine1 || '-').toUpperCase()}</td></tr>
+        <tr><td class="lbl">City:</td><td class="val">${user.city || '-'}</td></tr>
+        <tr><td class="lbl">State:</td><td class="val">${user.state || 'Chhattisgarh'}</td></tr>
+        <tr><td class="lbl">Pincode:</td><td class="val">${user.pincode || '-'}</td></tr>
+        <tr><td class="lbl">Country:</td><td class="val">${user.country || 'India'}</td></tr>
+      `;
+
+      document.getElementById('fetchedPhotoImg').src = user.passportPhoto || FALLBACK_IMG;
+      document.getElementById('fCardPhoto').src = user.passportPhoto || FALLBACK_IMG;
+
+      document.getElementById('fetchedEventBox').innerHTML = `
+        <h4>${variantLabel}</h4>
+        <table class="ad-info-table">
+          <tr><td class="lbl">Event Amount:</td><td class="val">₹${baseAmt} (+18% GST)</td></tr>
+          <tr><td class="lbl">Validity Period:</td><td class="val">1 Year (Yearly)</td></tr>
+          <tr><td class="lbl">Issued On:</td><td class="val">${issuedFormatted}</td></tr>
+          <tr><td class="lbl">Date of Expiry:</td><td class="val">${expiryFormatted}</td></tr>
+        </table>
+      `;
+
+      document.getElementById('fetchedPaymentBox').innerHTML = `
+        <h4>Latest Payment Details</h4>
+        <table class="ad-info-table">
+          <tr><td class="lbl">Invoice Number:</td><td class="val">${user.invoiceNo || 'INV-2026'}</td></tr>
+          <tr><td class="lbl">Payment ID:</td><td class="val" style="color: #1d4ed8; text-decoration: underline;">${user.paymentId || 'pay_cpwla_verified'}</td></tr>
+          <tr><td class="lbl">Payment Status:</td><td class="val"><span class="ad-pill-green">✓ ${user.paymentStatus || 'completed'}</span></td></tr>
+          <tr><td class="lbl">Amount Paid:</td><td class="val">₹${paidAmt}</td></tr>
+          <tr><td class="lbl">Payment Date:</td><td class="val">${issuedFormatted}</td></tr>
+        </table>
+        <button type="button" class="ad-btn-invoice" onclick="renderAndToggleInvoiceStatement(true)">⬇ Download Latest Invoice</button>
+      `;
+
+      document.getElementById('fetchedAdmitBox').innerHTML = `
+        <h4>Current Identity Card (ATM Card Size)</h4>
+        <table class="ad-info-table">
+          <tr><td class="lbl">Card Number:</td><td class="val">${user.cardNumber || user.regId || '-'}</td></tr>
+          <tr><td class="lbl">Issued On:</td><td class="val">${issuedFormatted}</td></tr>
+          <tr><td class="lbl">Date of Expiry:</td><td class="val">${expiryFormatted}</td></tr>
+          <tr><td class="lbl">Status:</td><td class="val"><span class="ad-pill-green">Active (1 Yr)</span></td></tr>
+        </table>
+        <button type="button" class="ad-btn-admit" onclick="document.body.classList.remove('print-invoice-mode'); setPrintOrientation('landscape'); window.print();">⬇ Download ID Card PDF</button>
+      `;
+
+      document.getElementById('fetchedDocsGrid').innerHTML = `
+        <div class="ad-doc-card">
+          <h5>Identity Proof</h5>
+          <small>${user.idProofType || 'Aadhar Card'}</small>
+          <img src="${user.idProofPhoto || FALLBACK_IMG}" alt="Identity Proof" />
+        </div>
+        <div class="ad-doc-card">
+          <h5>Proof of Age</h5>
+          <small>${user.ageProofType || 'Aadhar Card'}</small>
+          <img src="${user.ageProofPhoto || FALLBACK_IMG}" alt="Proof of Age" />
+        </div>
+        <div class="ad-doc-card">
+          <h5>Address Proof</h5>
+          <small>${user.addrProofType || 'Aadhar Card'}</small>
+          <img src="${user.addrProofPhoto || FALLBACK_IMG}" alt="Address Proof" />
+        </div>
+        <div class="ad-doc-card">
+          <h5>Passport / Profile Document</h5>
+          <small>Registered Athlete Photo</small>
+          <img src="${user.passportPhoto || FALLBACK_IMG}" alt="Profile Document" />
+        </div>
+      `;
+
+      document.getElementById('fCardBanner').textContent = 'ATHLETE IDENTITY CARD';
+      document.getElementById('fCardRowsTable').innerHTML = `
+        <tbody>
+          <tr><td class="l">Name</td><td class="r">${user.fullName || '-'}</td></tr>
+          <tr><td class="l">Father's Name</td><td class="r">${user.fatherName || '-'}</td></tr>
+          <tr><td class="l">DOB</td><td class="r">${user.dobFormatted || user.dob || '-'}</td></tr>
+          <tr><td class="l">Gender</td><td class="r">${user.gender || '-'}</td></tr>
+          <tr><td class="l">City / State</td><td class="r">${user.city || '-'}, ${user.state || '-'}</td></tr>
+          <tr><td class="l">Aadhar No.</td><td class="r">${aadharDisplay}</td></tr>
+          <tr><td class="l">Medical Age</td><td class="r">${user.medicalAge || '-'}</td></tr>
+        </tbody>
+      `;
+      document.getElementById('fCardNo').textContent = user.cardNumber || user.regId || '-';
+      document.getElementById('fCardDate').textContent = issuedFormatted;
+      document.getElementById('fCardExpiry').textContent = expiryFormatted;
+    }
+
+    (function restorePermanentSession() {
+      const rawSession = localStorage.getItem(PERMANENT_SESSION_KEY);
+      if (!rawSession) return;
+      try {
+        const sess = JSON.parse(rawSession);
+        if (!sess || !sess.id) return;
+        const regs = JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || '[]');
+        const coaches = JSON.parse(localStorage.getItem(COACH_STORAGE_KEY) || '[]');
+
+        const foundA = regs.find(
+          (r) => r.regId === sess.id || r.email === sess.id || r.cardNumber === sess.id
+        );
+        if (foundA) {
+          routeByDetectedRole(foundA, 'athlete');
+          return;
+        }
+
+        const foundO = coaches.find(
+          (c) => c.officialId === sess.id || c.email === sess.id || c.cardNumber === sess.id
+        );
+        if (foundO) {
+          routeByDetectedRole(foundO, 'official');
+        }
+      } catch (_) {}
+    })();
+
+    document.getElementById('athleteLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idInput = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pwInput = document.getElementById('loginPassword').value;
+      const rememberChecked = document.getElementById('rememberMeCheck').checked;
+      const errBox = document.getElementById('loginErrorMsg');
+      errBox.style.display = 'none';
+
+      if (rememberChecked) {
+        localStorage.setItem(REMEMBER_KEY, document.getElementById('loginEmail').value.trim());
+      } else {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+
+      const regs = JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || '[]');
+      const foundAthlete = regs.find(
+        (r) =>
+          ((r.email && r.email.toLowerCase() === idInput) ||
+            (r.regId && r.regId.toLowerCase() === idInput) ||
+            (r.cardNumber && r.cardNumber.toLowerCase() === idInput)) &&
+          r.password === pwInput
+      );
+
+      if (foundAthlete) {
+        persistSessionAndSavedCreds(foundAthlete, 'athlete', rememberChecked);
+        if (foundAthlete.paymentStatus === 'Pending') {
+          openPendingQrModal(foundAthlete, REG_STORAGE_KEY);
+          return;
+        }
+        routeByDetectedRole(foundAthlete, 'athlete');
+        return;
+      }
+
+      const coaches = JSON.parse(localStorage.getItem(COACH_STORAGE_KEY) || '[]');
+      const foundOfficial = coaches.find(
+        (c) =>
+          ((c.email && c.email.toLowerCase() === idInput) ||
+            (c.officialId && c.officialId.toLowerCase() === idInput)) &&
+          c.password === pwInput
+      );
+
+      if (foundOfficial) {
+        persistSessionAndSavedCreds(foundOfficial, 'official', rememberChecked);
+        routeByDetectedRole(foundOfficial, 'official');
+        return;
+      }
+
+      errBox.style.display = 'block';
+      errBox.textContent = 'Invalid User Name / Email / ID or Password. Please check your credentials or Sign Up.';
+    });
+  </script>
+</body>
+</html>

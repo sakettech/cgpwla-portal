@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official / Referee / TSR / Coach / Team Manager Registration | CPWLA</title>
+
+  <link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #090b14;
+      --surface: #111526;
+      --nav-gradient: linear-gradient(90deg, #6e6c96 0%, #3a3276 48%, #241b5e 100%);
+      --crimson: #c62828;
+      --crimson-bright: #ef4444;
+      --gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-crisp {
+      background: #ffffff;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    .top-strip {
+      background: #06080f;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .top-strip span strong {
+      color: #ffffff;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .top-links a:hover {
+      color: var(--crimson-bright);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-gradient);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .navbar {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2px solid #ffffff;
+    }
+
+    .brand-text h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 0.76rem;
+      color: #e2e8f0;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: #ffffff;
+      padding: 10px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active-page {
+      color: #ffd54f;
+    }
+
+    .chevron {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      fill: none;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: #17143b;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 3px solid var(--crimson-bright);
+      border-radius: 10px;
+      padding: 8px 0;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 1100;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding-left: 24px;
+    }
+
+    .btn-signin {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(20, 16, 60, 0.55);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 8px 26px;
+      white-space: nowrap;
+    }
+
+    .btn-signin:hover {
+      background: #ffffff;
+      color: #241b5e;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .page-banner {
+      padding: 48px 5% 40px;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(245, 158, 11, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 70%, rgba(58, 50, 118, 0.35), transparent 50%),
+        linear-gradient(180deg, #121731 0%, #090b14 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .page-banner-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .breadcrumb a {
+      color: #ffd54f;
+    }
+
+    .page-banner h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .page-banner p {
+      color: var(--text-muted);
+      max-width: 820px;
+      font-size: 0.96rem;
+    }
+
+    .section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px 5% 68px;
+    }
+
+    .reg-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .role-option {
+      background: #0d1122;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-option.selected {
+      border-color: #ffd54f;
+      background: rgba(58, 50, 118, 0.36);
+    }
+
+    .role-option h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .role-option p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .role-specific-box {
+      background: rgba(13, 17, 34, 0.85);
+      border: 1px solid rgba(255, 213, 79, 0.28);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .role-specific-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      color: #ffd54f;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .sec-title-bar {
+      background: linear-gradient(90deg, rgba(36, 27, 94, 0.85) 0%, rgba(23, 28, 51, 0.95) 100%);
+      border-left: 4px solid #ffd54f;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 26px 0 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.18rem;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0b0e1a;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #ffd54f;
+    }
+
+    .upload-drop {
+      border: 2px dashed rgba(255, 255, 255, 0.26);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      background: #0b0e1a;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .upload-drop:hover {
+      border-color: #ffd54f;
+    }
+
+    .upload-drop input[type="file"] {
+      display: none;
+    }
+
+    .preview-thumb {
+      max-width: 130px;
+      max-height: 130px;
+      border-radius: 10px;
+      margin: 10px auto 0;
+      display: none;
+      object-fit: cover;
+      border: 2px solid #ffd54f;
+    }
+
+    .payment-box {
+      background: #0d1122;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.6px;
+      border: 1px solid var(--crimson-bright);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-bright);
+    }
+
+    .btn-share {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+    }
+
+    .confirmation-panel {
+      display: none;
+      margin-top: 28px;
+      background: #ffffff;
+      color: #1f2937;
+      border: 2px solid #16a34a;
+      border-radius: 14px;
+      padding: 28px 24px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .success-heading-green {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #15803d;
+      text-transform: uppercase;
+      line-height: 1.35;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 16px;
+    }
+
+    .success-notify-sub {
+      font-size: 0.96rem;
+      color: #4b5563;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .success-info-rows {
+      max-width: 440px;
+      margin: 0 auto 20px;
+      text-align: left;
+      font-size: 0.98rem;
+      color: #1f2937;
+    }
+
+    .success-info-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .success-info-label {
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .success-info-val {
+      font-weight: 600;
+      color: #111827;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .success-divider-line {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 14px 0 20px;
+    }
+
+    .success-btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-close-blue {
+      background: #1d5fd6;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #06080f;
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 5% 22px;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 1180px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        background: #1b1647;
+        padding: 16px 24px 24px;
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+      }
+      .nav-item.open .dropdown {
+        display: block;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .role-grid,
+      .form-grid-3,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .reg-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <span>Affiliated to <strong>Indian Weightlifting Federation (IWLF)</strong> &amp; Chhattisgarh Olympic Association</span>
+    <div class="top-links">
+      <a href="CPWA-Certificate.html">Verify Certificate</a>
+      <a href="registration.html">Athlete ID</a>
+    </div>
+  </div>
+
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="brand-logo logo-crisp" />
+        <div class="brand-text">
+          <h1>Chhattisgarh Pradesh Weightlifting Association</h1>
+          <p>छत्तीसगढ़ प्रदेश भारोत्तोलन संघ • Official Portal</p>
+        </div>
+      </a>
+
+      <button type="button" class="menu-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">About us <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="dropdown">
+            <a href="about.html">Association Profile</a>
+            <a href="committee.html">Executive Committee</a>
+            <a href="districts.html">Affiliated District Units</a>
+            <a href="technical-officials.html">Technical Officials &amp; Referees</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="results.html" class="nav-link">Result <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="dropdown">
+            <a href="results.html">State Championship Results</a>
+            <a href="records.html">Chhattisgarh State Records</a>
+            <a href="CPWA-Certificate.html">Certificate Verification</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="camps.html" class="nav-link">National Camps <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="dropdown">
+            <a href="camps.html">State Coaching Camps</a>
+            <a href="national-campers.html">Selected National Campers</a>
+            <a href="khelo-india.html">Khelo India Centres (CG)</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="awardees.html" class="nav-link">Awardees <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="dropdown">
+            <a href="awardees.html">Shaheed Rajeev Pandey Awardees</a>
+            <a href="national-medalists.html">National &amp; Khelo India Medalists</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="documents.html" class="nav-link">Documents <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="dropdown">
+            <a href="documents.html">Circulars &amp; Notices</a>
+            <a href="rules.html">IWLF / IWF Technical Rules</a>
+            <a href="anti-doping.html">NADA Anti-Doping Guidelines</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="news.html" class="nav-link">News</a></li>
+        <li class="nav-item"><a href="competitions.html" class="nav-link">Competitions</a></li>
+        <li class="nav-item">
+          <a href="registration.html" class="nav-link active-page">Registration <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="dropdown">
+            <a href="registration.html">New Athlete Registration</a>
+            <a href="tournament-entry.html">Tournament Entry Form</a>
+            <a href="coach-registration.html">Coach &amp; Referee Registration</a>
+          </div>
+        </li>
+        <li><a href="login.html" class="btn-signin">SIGN IN</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>/</span><a href="registration.html">Registration</a><span>/</span><span>Official / Referee / TSR / Coach / Team Manager Registration</span>
+      </div>
+      <h2>Official, Referee, TSR, Coach &amp; Team Manager Registration</h2>
+      <p>Select your registration role (<strong>Official</strong>, <strong>Referee</strong>, <strong>TSR</strong>, <strong>Coach</strong>, or <strong>Team Manager</strong>), upload your passport photo &amp; payment scanner, and sync directly to Admin Panel.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="reg-card">
+      <form id="coachRegForm" novalidate>
+        <label style="font-weight: 700; font-size: 0.92rem; color: #ffd54f; display: block; margin-bottom: 10px;">Select Registration Role *</label>
+        <div class="role-grid" id="roleGrid">
+          <div class="role-option selected" data-role="Official"><h4>Official</h4><p>Technical Official, Jury, Weigh-in, Marshal &amp; Competition Wing</p></div>
+          <div class="role-option" data-role="Referee"><h4>Referee</h4><p>IWF / IWLF National &amp; State Grade Platform Referees</p></div>
+          <div class="role-option" data-role="TSR"><h4>TSR</h4><p>Technical Scoreboard / Referee System &amp; Timekeeper Operator</p></div>
+          <div class="role-option" data-role="Coach"><h4>Coach</h4><p>NIS / SAI / State / District Weightlifting Coaches</p></div>
+          <div class="role-option" data-role="Team Manager"><h4>Team Manager</h4><p>District / State / Squad Team Manager &amp; Contingent Lead</p></div>
+        </div>
+
+        <div class="role-specific-box" id="formSectionOfficial">
+          <div class="role-specific-heading">Official Registration Details</div>
+          <div class="form-grid-3">
+            <div class="field"><label for="officialDesignation">Official Wing / Designation</label><select id="officialDesignation"><option value="Technical Official">Technical Official</option><option value="Jury Member">Jury Member</option><option value="Weigh-In Official">Weigh-In Official</option><option value="Warm-Up / Platform Marshal">Warm-Up / Platform Marshal</option><option value="Competition Secretary / Manager">Competition Secretary / Manager</option></select></div>
+            <div class="field"><label for="officialCertNo">Official Accreditation / ID No.</label><input type="text" id="officialCertNo" placeholder="e.g. CPWLA-TO-101" /></div>
+            <div class="field"><label for="officialExp">Officiating Experience (Years)</label><input type="number" id="officialExp" min="0" max="50" placeholder="e.g. 4" /></div>
+          </div>
+        </div>
+
+        <div class="role-specific-box" id="formSectionReferee" style="display: none;">
+          <div class="role-specific-heading">Referee Registration Details</div>
+          <div class="form-grid-3">
+            <div class="field"><label for="refereeGrade">Referee Grade / Category</label><select id="refereeGrade"><option value="IWF Category-1 Referee">IWF Category-1 Referee</option><option value="IWF Category-2 Referee">IWF Category-2 Referee</option><option value="IWLF National Category-1 Referee">IWLF National Category-1 Referee</option><option value="IWLF National Category-2 Referee">IWLF National Category-2 Referee</option><option value="State Grade-1 Referee">State Grade-1 Referee</option><option value="State Grade-2 Referee">State Grade-2 Referee</option></select></div>
+            <div class="field"><label for="refereeLicenseNo">Referee License / Badge No.</label><input type="text" id="refereeLicenseNo" placeholder="e.g. IWLF-REF-552" /></div>
+            <div class="field"><label for="refereeExp">Refereeing Experience (Years)</label><input type="number" id="refereeExp" min="0" max="50" placeholder="e.g. 6" /></div>
+          </div>
+        </div>
+
+        <div class="role-specific-box" id="formSectionTsr" style="display: none;">
+          <div class="role-specific-heading">TSR (Technical Scoreboard / Referee System) Details</div>
+          <div class="form-grid-3">
+            <div class="field"><label for="tsrSystemRole">TSR System Responsibility</label><select id="tsrSystemRole"><option value="OWLCMS4 & Scoreboard Operator">OWLCMS4 &amp; Scoreboard Operator</option><option value="Referee Decision Console Operator">Referee Decision Console Operator</option><option value="Timekeeper & Attempt Clock Operator">Timekeeper &amp; Attempt Clock Operator</option><option value="Attempt Board & Display Operator">Attempt Board &amp; Display Operator</option></select></div>
+            <div class="field"><label for="tsrHardwareSkill">Hardware / Network / LAN Setup Skill</label><input type="text" id="tsrHardwareSkill" placeholder="e.g. ESP32 / CAT6 LAN / MQTT" /></div>
+            <div class="field"><label for="tsrExp">TSR Experience (Years / Events)</label><input type="text" id="tsrExp" placeholder="e.g. 3 Years / 12 Tournaments" /></div>
+          </div>
+        </div>
+
+        <div class="role-specific-box" id="formSectionCoach" style="display: none;">
+          <div class="role-specific-heading">Coach Registration Details</div>
+          <div class="form-grid-3">
+            <div class="field"><label for="coachLevel">Coaching Qualification / Level</label><select id="coachLevel"><option value="NIS Diploma in Weightlifting">NIS Diploma in Weightlifting</option><option value="NIS 6-Week Certificate Course">NIS 6-Week Certificate Course</option><option value="SAI / Khelo India Centre Coach">SAI / Khelo India Centre Coach</option><option value="State / District Weightlifting Coach">State / District Weightlifting Coach</option></select></div>
+            <div class="field"><label for="coachLicenseNo">NIS / Coaching Certificate No.</label><input type="text" id="coachLicenseNo" placeholder="e.g. NIS-WL-884" /></div>
+            <div class="field"><label for="coachExp">Coaching Experience (Years)</label><input type="number" id="coachExp" min="0" max="50" placeholder="e.g. 5" /></div>
+          </div>
+          <div class="field" style="margin-bottom: 0;"><label for="coachAchievements">Athletes Trained / Medals (Optional)</label><input type="text" id="coachAchievements" placeholder="e.g. Trained State & Khelo India medalists" /></div>
+        </div>
+
+        <div class="role-specific-box" id="formSectionTeamManager" style="display: none;">
+          <div class="role-specific-heading">Team Manager Registration Details</div>
+          <div class="form-grid-3">
+            <div class="field"><label for="managerRoleType">Team Manager Designation</label><select id="managerRoleType"><option value="District Team Manager">District Team Manager</option><option value="State Contingent Manager">State Contingent Manager</option><option value="Squad / Academy Team Manager">Squad / Academy Team Manager</option><option value="Weigh-In & Logistics Manager">Weigh-In &amp; Logistics Manager</option></select></div>
+            <div class="field"><label for="managerUnitName">Representing District / Unit / Team</label><input type="text" id="managerUnitName" placeholder="e.g. Raipur District Team" /></div>
+            <div class="field"><label for="managerExp">Team Management Experience (Years)</label><input type="number" id="managerExp" min="0" max="50" placeholder="e.g. 4" /></div>
+          </div>
+        </div>
+
+        <div class="sec-title-bar">1. Personal &amp; Identity Details</div>
+        <div class="form-grid-3">
+          <div class="field"><label for="coachFullName">Full Name *</label><input type="text" id="coachFullName" placeholder="Enter Full Name" /></div>
+          <div class="field"><label for="coachFatherName">Father's / Husband's Name *</label><input type="text" id="coachFatherName" placeholder="Father's Name" /></div>
+          <div class="field"><label for="coachDob">Date of Birth *</label><input type="date" id="coachDob" /></div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field"><label for="coachGender">Gender *</label><select id="coachGender"><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+          <div class="field"><label for="coachPhone">Mobile Number *</label><input type="tel" id="coachPhone" placeholder="10-digit mobile" /></div>
+          <div class="field"><label for="coachAadhaar">Aadhar Card Number *</label><input type="text" id="coachAadhaar" placeholder="12-digit Aadhar Number" /></div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field"><label for="coachDistrict">District / Affiliated Unit *</label><input type="text" id="coachDistrict" placeholder="e.g. Raipur" /></div>
+          <div class="field"><label for="coachAcademy">Academy / Club / Stadium Name *</label><input type="text" id="coachAcademy" placeholder="e.g. State Weightlifting Centre, Raipur" /></div>
+          <div class="field"><label for="coachAddress">Residential Address *</label><input type="text" id="coachAddress" placeholder="Full Address & Pincode" /></div>
+        </div>
+
+        <div class="sec-title-bar">2. Photo, Certificate &amp; Payment (UPI ID / Payment Scanner Upload)</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label class="upload-drop" for="coachPhotoInput">
+              <strong>Passport Size Photo *</strong><br />
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Click to upload photo (PNG, JPG, JPEG)</span>
+              <input type="file" id="coachPhotoInput" accept="image/*" />
+              <img id="coachPhotoPreview" class="preview-thumb" alt="Photo Preview" />
+            </label>
+          </div>
+          <div class="field">
+            <label class="upload-drop" for="coachCertInput">
+              <strong>Qualification / Grade Certificate (Optional)</strong><br />
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Upload certificate image for admin verification</span>
+              <input type="file" id="coachCertInput" accept="image/*" />
+              <img id="coachCertPreview" class="preview-thumb" alt="Certificate Preview" />
+            </label>
+          </div>
+        </div>
+
+        <div class="payment-box">
+          <div class="role-specific-heading" style="color: #86efac;">UPI ID &amp; Payment Scanner Upload</div>
+          <div class="form-grid-2">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="upiIdInput">Enter UPI ID</label>
+              <input type="text" id="upiIdInput" placeholder="e.g. yourname@okicici or 98xxxxxxx@ybl" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label class="upload-drop" for="paymentScannerInput" style="padding: 14px;">
+                <strong>Upload Payment Scanner / QR / Receipt</strong><br />
+                <span style="font-size: 0.78rem; color: var(--text-muted);">Click to upload scanner QR or payment screenshot (JPG, PNG)</span>
+                <input type="file" id="paymentScannerInput" accept="image/*" />
+                <img id="paymentScannerPreview" class="preview-thumb" alt="Payment Scanner Preview" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-title-bar">3. Account Credentials</div>
+        <div class="form-grid-3">
+          <div class="field"><label for="coachEmail">Email / Login ID *</label><input type="email" id="coachEmail" placeholder="official@example.com" /></div>
+          <div class="field"><label for="coachPassword">Create Password *</label><input type="password" id="coachPassword" placeholder="Password" /></div>
+          <div class="field"><label for="coachConfirmPass">Confirm Password *</label><input type="password" id="coachConfirmPass" placeholder="Confirm Password" /></div>
+        </div>
+
+        <div class="field" style="margin-top: 8px;">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <input type="checkbox" id="coachDeclaration" style="width: auto;" />
+            <span>I declare that all details, UPI/payment info, and credentials are genuine and I strictly uphold NADA Anti-Doping &amp; IWLF technical rules *</span>
+          </label>
+        </div>
+
+        <div style="margin-top: 22px; display: flex; justify-content: flex-end;">
+          <button type="submit" id="submitRegistrationBtn" class="btn-primary">Submit Registration &rarr;</button>
+        </div>
+      </form>
+
+      <div class="confirmation-panel" id="coachConfirmPanel">
+        <div class="success-heading-green" id="successTitleBanner">TECHNICAL OFFICIAL REGISTERED<br />SUCCESSFULLY.</div>
+        <p class="success-notify-sub">Notification has been sent to your registered email ID<br />and Mobile Number.</p>
+        <div class="success-info-rows">
+          <div class="success-info-line"><span class="success-info-label" id="successNameLabel">Official Name :</span><span class="success-info-val" id="successPersonName">-</span></div>
+          <div class="success-info-line"><span class="success-info-label">Official ID :</span><span class="success-info-val" id="successOfficialId">-</span></div>
+        </div>
+        <hr class="success-divider-line" />
+        <div class="success-btn-row">
+          <button type="button" class="btn-share" style="background:#f3f4f6; color:#111827; border-color:#d1d5db;" id="copyGroupShareBtn">📋 Copy for Group</button>
+          <button type="button" class="btn-share" style="background:#f3f4f6; color:#111827; border-color:#d1d5db;" id="whatsappGroupShareBtn">💬 Share to Group</button>
+          <button type="button" class="btn-close-blue" id="closeSuccessBoxBtn">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chhattisgarh Pradesh Weightlifting Association (CPWLA). All Rights Reserved.</span>
+      <span><a href="index.html">Home</a> &bull; <a href="technical-officials.html">Technical Officials</a> &bull; <a href="registration.html">Athlete Registration</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    mobileToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+    navItems.forEach((item) => {
+      const link = item.querySelector('.nav-link');
+      const dropdown = item.querySelector('.dropdown');
+      if (dropdown) {
+        link.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1180) { e.preventDefault(); item.classList.toggle('open'); }
+        });
+      }
+    });
+
+    const COACH_STORAGE_KEY = 'cpwla_admin_coaches';
+    const COACH_CHANNEL_NAME = 'cpwla_coaches_sync_channel';
+    const IDB_NAME = 'CPWLA_Portal_DB';
+    const IDB_STORE = 'official_media';
+    const DEFAULT_AVATAR = 'https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg';
+
+    let selectedRole = 'Official';
+    let lastSubmittedRecord = null;
+    const mediaUploads = { photo: '', certificate: '', paymentScanner: '' };
+
+    function openMediaDb() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) { resolve(null); return; }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'officialId' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function saveMediaToIdb(officialId, payload) {
+      const db = await openMediaDb();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ officialId, ...payload });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) { resolve(false); }
+      });
+    }
+
+    function compressImageDataUrl(rawUrl, maxDim = 600, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!rawUrl || !rawUrl.startsWith('data:image/')) { resolve(rawUrl || ''); return; }
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(rawUrl);
+        img.src = rawUrl;
+      });
+    }
+
+    function switchRoleForm(role) {
+      selectedRole = role;
+      document.querySelectorAll('#roleGrid .role-option').forEach((o) => o.classList.toggle('selected', o.getAttribute('data-role') === role));
+      document.getElementById('formSectionOfficial').style.display = role === 'Official' ? 'block' : 'none';
+      document.getElementById('formSectionReferee').style.display = role === 'Referee' ? 'block' : 'none';
+      document.getElementById('formSectionTsr').style.display = role === 'TSR' ? 'block' : 'none';
+      document.getElementById('formSectionCoach').style.display = role === 'Coach' ? 'block' : 'none';
+      document.getElementById('formSectionTeamManager').style.display = role === 'Team Manager' ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('#roleGrid .role-option').forEach((opt) => opt.addEventListener('click', () => switchRoleForm(opt.getAttribute('data-role'))));
+
+    function bindPreview(inputId, imgId, key) {
+      const inp = document.getElementById(inputId);
+      const img = document.getElementById(imgId);
+      inp.addEventListener('change', () => {
+        const file = inp.files && inp.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const compressed = await compressImageDataUrl(reader.result, 600, 0.72);
+          mediaUploads[key] = compressed || reader.result;
+          img.src = mediaUploads[key];
+          img.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bindPreview('coachPhotoInput', 'coachPhotoPreview', 'photo');
+    bindPreview('coachCertInput', 'coachCertPreview', 'certificate');
+    bindPreview('paymentScannerInput', 'paymentScannerPreview', 'paymentScanner');
+
+    function getRoleSpecificPayload() {
+      if (selectedRole === 'Referee') {
+        const grade = document.getElementById('refereeGrade').value;
+        const lic = document.getElementById('refereeLicenseNo').value.trim() || '-';
+        const exp = document.getElementById('refereeExp').value || '0';
+        return { specialization: `${grade} • Lic: ${lic} • Exp: ${exp} Yrs` };
+      }
+      if (selectedRole === 'TSR') {
+        const tsrRole = document.getElementById('tsrSystemRole').value;
+        const skill = document.getElementById('tsrHardwareSkill').value.trim() || '-';
+        const exp = document.getElementById('tsrExp').value.trim() || '-';
+        return { specialization: `${tsrRole} • Skill: ${skill} • Exp: ${exp}` };
+      }
+      if (selectedRole === 'Coach') {
+        const level = document.getElementById('coachLevel').value;
+        const lic = document.getElementById('coachLicenseNo').value.trim() || '-';
+        const exp = document.getElementById('coachExp').value || '0';
+        return { specialization: `${level} • Cert: ${lic} • Exp: ${exp} Yrs` };
+      }
+      if (selectedRole === 'Team Manager') {
+        const mType = document.getElementById('managerRoleType').value;
+        const unit = document.getElementById('managerUnitName').value.trim() || '-';
+        const exp = document.getElementById('managerExp').value || '0';
+        return { specialization: `${mType} • Squad: ${unit} • Exp: ${exp} Yrs` };
+      }
+      const desig = document.getElementById('officialDesignation').value;
+      const certNo = document.getElementById('officialCertNo').value.trim() || '-';
+      const exp = document.getElementById('officialExp').value || '0';
+      return { specialization: `${desig} • ID: ${certNo} • Exp: ${exp} Yrs` };
+    }
+
+    function buildGroupShareText(rec) {
+      return [
+        `CPWLA Chhattisgarh — ${rec.role} Registration`,
+        `Official ID: ${rec.officialId}`,
+        `Name: ${rec.fullName}`,
+        `Role: ${rec.role}`,
+        `District / Academy: ${rec.district} • ${rec.academy}`,
+        `Phone: ${rec.phone}`,
+        `Issued On: ${rec.issuedDate}`
+      ].join('\n');
+    }
+
+    document.getElementById('copyGroupShareBtn').addEventListener('click', () => {
+      if (!lastSubmittedRecord) return;
+      const text = buildGroupShareText(lastSubmittedRecord);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert('Official ID & details copied!')).catch(() => prompt('Copy this text:', text));
+      } else { prompt('Copy this text:', text); }
+    });
+
+    document.getElementById('whatsappGroupShareBtn').addEventListener('click', () => {
+      if (!lastSubmittedRecord) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildGroupShareText(lastSubmittedRecord))}`, '_blank', 'noopener');
+    });
+
+    document.getElementById('closeSuccessBoxBtn').addEventListener('click', () => {
+      document.getElementById('coachConfirmPanel').style.display = 'none';
+    });
+
+    async function saveCoachRecord(record) {
+      await saveMediaToIdb(record.officialId, {
+        photoUrl: record.photoUrl,
+        paymentScannerUrl: record.paymentScannerUrl,
+        certificateUrl: record.certificateUrl
+      });
+
+      const list = JSON.parse(localStorage.getItem(COACH_STORAGE_KEY) || '[]');
+      list.unshift(record);
+
+      try {
+        localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {
+        // Keep full images in IndexedDB and store clean metadata in localStorage if quota exceeded
+        const metaList = list.map((item) => ({
+          ...item,
+          photoUrl: item.photoUrl && item.photoUrl.length < 40000 ? item.photoUrl : DEFAULT_AVATAR,
+          paymentScannerUrl: item.paymentScannerUrl && item.paymentScannerUrl.length < 40000 ? item.paymentScannerUrl : '',
+          certificateUrl: ''
+        }));
+        try { localStorage.setItem(COACH_STORAGE_KEY, JSON.stringify(metaList)); } catch (__) {}
+      }
+
+      try {
+        sessionStorage.setItem('cpwla_last_registered_official_id', record.officialId);
+        if ('BroadcastChannel' in window) {
+          const bc = new BroadcastChannel(COACH_CHANNEL_NAME);
+          bc.postMessage({ type: 'coach_registered', officialId: record.officialId });
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById('coachRegForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('coachFullName').value.trim();
+      const fatherName = document.getElementById('coachFatherName').value.trim();
+      const dob = document.getElementById('coachDob').value;
+      const gender = document.getElementById('coachGender').value;
+      const phone = document.getElementById('coachPhone').value.trim();
+      const aadhaar = document.getElementById('coachAadhaar').value.trim();
+      const district = document.getElementById('coachDistrict').value.trim();
+      const academy = document.getElementById('coachAcademy').value.trim();
+      const address = document.getElementById('coachAddress').value.trim();
+      const email = document.getElementById('coachEmail').value.trim();
+      const pass = document.getElementById('coachPassword').value;
+      const cpass = document.getElementById('coachConfirmPass').value;
+      const agreed = document.getElementById('coachDeclaration').checked;
+
+      if (!fullName || !fatherName || !dob || !gender || !phone || !aadhaar || !district || !academy || !address || !email) {
+        alert('Please fill all required (*) fields.');
+        return;
+      }
+      if (!pass || pass !== cpass) {
+        alert('Password and Confirm Password do not match!');
+        return;
+      }
+      if (!agreed) {
+        alert('Please check the declaration box before submitting.');
+        return;
+      }
+
+      const upiId = document.getElementById('upiIdInput').value.trim();
+      const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const rolePayload = getRoleSpecificPayload();
+      const roleCode = selectedRole.toUpperCase().replace(/\s+/g, '-');
+
+      const record = {
+        officialId: `CPWLA-${roleCode}-${Math.floor(10000 + Math.random() * 90000)}`,
+        createdAt: new Date().toLocaleString(),
+        issuedDate: todayStr,
+        role: selectedRole,
+        ...rolePayload,
+        fullName,
+        fatherName,
+        dob,
+        gender,
+        phone,
+        aadhaar,
+        district,
+        academy,
+        address,
+        upiId: upiId || (mediaUploads.paymentScanner ? 'Scanner Uploaded' : '-'),
+        paymentScannerUrl: mediaUploads.paymentScanner || '',
+        email,
+        password: pass,
+        photoUrl: mediaUploads.photo || DEFAULT_AVATAR,
+        certificateUrl: mediaUploads.certificate || '',
+        status: 'Pending Verification'
+      };
+
+      lastSubmittedRecord = record;
+      await saveCoachRecord(record);
+
+      document.getElementById('successTitleBanner').innerHTML = `${record.role.toUpperCase()} REGISTERED<br />SUCCESSFULLY.`;
+      document.getElementById('successNameLabel').textContent = `${record.role} Name :`;
+      document.getElementById('successPersonName').textContent = record.fullName;
+      document.getElementById('successOfficialId').textContent = record.officialId;
+
+      const panel = document.getElementById('coachConfirmPanel');
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>

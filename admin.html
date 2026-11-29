@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPWLA Admin Central | Chhattisgarh Pradesh Weightlifting Association</title>
+
+  <!-- Official Logo Favicon -->
+  <link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --console-dark: #131921;
+      --console-navy: #232f3e;
+      --console-sidebar: #19222d;
+      --console-hover: #2c3a4b;
+      --console-amber: #ff9900;
+      --console-amber-hover: #e68a00;
+      --page-bg: #eaeded;
+      --card-bg: #ffffff;
+      --text-dark: #0f1111;
+      --text-muted: #565959;
+      --border-light: #d5d9d9;
+      --success-bg: #e6f4ea;
+      --success-text: #137333;
+      --warn-bg: #fef7e0;
+      --warn-text: #b06000;
+      --danger-bg: #fce8e6;
+      --danger-text: #c5221f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-crisp {
+      background: #ffffff;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    /* ================= ADMIN 2-STEP LOGIN GATE ================= */
+    .admin-auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0b0f19 65%, #05070c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .admin-auth-gate.unlocked {
+      display: none;
+    }
+
+    .auth-gate-card {
+      background: #ffffff;
+      color: #0f1111;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 14px;
+      padding: 28px 26px;
+      border-top: 5px solid var(--console-amber);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      animation: gateAppear 0.35s ease;
+    }
+
+    @keyframes gateAppear {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .auth-gate-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e7e9ec;
+    }
+
+    .auth-gate-brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--console-amber);
+    }
+
+    .auth-gate-brand h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      color: var(--console-dark);
+      line-height: 1.15;
+    }
+
+    .auth-step-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .auth-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--console-amber);
+      box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.22);
+    }
+
+    .auth-err-msg {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* ================= TOP ADMIN BAR ================= */
+    .console-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--console-dark);
+      color: #ffffff;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--console-amber);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-toggle-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .sidebar-toggle-btn:hover {
+      border-color: var(--console-amber);
+      color: var(--console-amber);
+    }
+
+    .console-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .console-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--console-amber);
+      padding: 1px;
+    }
+
+    .console-brand-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.14rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .console-brand-sub {
+      font-size: 0.7rem;
+      color: #cccccc;
+    }
+
+    .topbar-search {
+      flex: 0 1 380px;
+      display: flex;
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .topbar-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--text-dark);
+    }
+
+    .topbar-search span {
+      background: var(--console-amber);
+      color: var(--text-dark);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .topbar-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-scan-topbar {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #86efac;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-scan-topbar:hover {
+      background: #15803d;
+    }
+
+    .btn-logout-topbar {
+      background: #b91c1c;
+      color: #ffffff;
+      border: 1px solid #fca5a5;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-logout-topbar:hover {
+      background: #dc2626;
+    }
+
+    .topbar-badge {
+      background: var(--console-navy);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ================= WORKSPACE BODY (LEFT SIDEBAR + MAIN CONTENT) ================= */
+    .workspace-wrap {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 60px);
+    }
+
+    .left-sidebar {
+      width: 260px;
+      background: var(--console-sidebar);
+      color: #e5e7eb;
+      flex-shrink: 0;
+      padding: 16px 0 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: width 0.2s ease, transform 0.2s ease;
+    }
+
+    .left-sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      border: none;
+    }
+
+    .menu-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #9ca3af;
+      padding: 14px 18px 6px;
+    }
+
+    .side-menu-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-left: 3px solid transparent;
+      color: #f3f4f6;
+      padding: 10px 18px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .side-menu-item:hover {
+      background: var(--console-hover);
+      color: #ffffff;
+    }
+
+    .side-menu-item.active {
+      background: var(--console-hover);
+      border-left-color: var(--console-amber);
+      color: var(--console-amber);
+      font-weight: 700;
+    }
+
+    .side-count-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .side-menu-item.active .side-count-badge {
+      background: var(--console-amber);
+      color: var(--text-dark);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 22px 24px 48px;
+      overflow-x: hidden;
+    }
+
+    .page-title-strip {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-title-strip h2 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .page-title-strip span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--console-navy);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .summary-card small {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .summary-card strong {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .content-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .content-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e7e9ec;
+    }
+
+    .content-card-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    /* ================= WEIGH-IN BARCODE SCANNER & VERIFICATION ================= */
+    .weighin-scanner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .scanner-station-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 20px;
+      border: 2px solid #334155;
+    }
+
+    .scanner-station-box h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      color: #ff9900;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .laser-input-wrap {
+      position: relative;
+      margin: 12px 0;
+    }
+
+    .laser-input-wrap input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 2px solid #22c55e;
+      background: #06080f;
+      color: #86efac;
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .laser-input-wrap input:focus {
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+    }
+
+    .cam-scan-box {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #06080f;
+      border: 1.5px dashed #64748b;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .cam-scan-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .scan-laser-line {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: #22c55e;
+      box-shadow: 0 0 12px #22c55e;
+      animation: laserSweep 1.8s infinite ease-in-out;
+      display: none;
+    }
+
+    @keyframes laserSweep {
+      0% { top: 18%; }
+      50% { top: 80%; }
+      100% { top: 18%; }
+    }
+
+    .verified-result-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 320px;
+      perspective: 1000px;
+    }
+
+    .verified-result-card.is-verified {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      animation: cardPopVerify 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .verified-result-card.is-number-revealed {
+      border-color: #0284c7;
+      background: linear-gradient(145deg, #f0f9ff 0%, #ecfdf5 100%);
+      animation: manualNumberReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardPopVerify {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      60% { transform: scale(1.015); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes manualNumberReveal {
+      0% {
+        transform: translateY(22px) rotateX(-14deg) scale(0.94);
+        opacity: 0;
+        box-shadow: 0 0 0 rgba(2, 132, 199, 0);
+      }
+      60% {
+        transform: translateY(-4px) rotateX(3deg) scale(1.01);
+        opacity: 1;
+        box-shadow: 0 16px 34px rgba(2, 132, 199, 0.24);
+      }
+      100% {
+        transform: translateY(0) rotateX(0deg) scale(1);
+        opacity: 1;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    .verified-stamp-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, #15803d 0%, #16a34a 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+      animation: pulseVerifiedGlow 1.6s infinite;
+    }
+
+    .verified-stamp-banner.number-lookup-banner {
+      background: linear-gradient(90deg, #0369a1 0%, #15803d 100%);
+    }
+
+    @keyframes pulseVerifiedGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+    }
+
+    .verified-check-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #15803d;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: checkBounce 0.5s ease;
+    }
+
+    @keyframes checkBounce {
+      0% { transform: scale(0); rotate: -30deg; }
+      70% { transform: scale(1.2); rotate: 8deg; }
+      100% { transform: scale(1); rotate: 0deg; }
+    }
+
+    .bodyweight-weigh-box {
+      background: #ffffff;
+      border: 1.5px solid #0284c7;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .bodyweight-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .bodyweight-input-row input {
+      width: 170px;
+      padding: 9px 12px;
+      border: 1.5px solid #0284c7;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f1111;
+    }
+
+    .back-side-preview-box {
+      background: #ffffff;
+      border: 1.5px solid #0f172a;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      animation: fadeSlideDown 0.3s ease;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SETTINGS & EXPORT/IMPORT CARDS ================= */
+    .settings-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .settings-subcard {
+      background: #f8f9fa;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .settings-subcard h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--console-dark);
+      margin-bottom: 6px;
+    }
+
+    .settings-subcard p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .export-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e7e9ec;
+      text-align: left;
+      vertical-align: top;
+      color: var(--text-dark);
+    }
+
+    th {
+      background: #f0f2f2;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #f7fafa;
+    }
+
+    .avatar-sm {
+      width: 52px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1.5px solid #94a3b8;
+      display: block;
+      cursor: pointer;
+    }
+
+    .avatar-sm:hover {
+      border-color: var(--console-amber);
+    }
+
+    .scanner-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      display: block;
+      margin-top: 5px;
+      cursor: pointer;
+    }
+
+    .scanner-thumb:hover {
+      border-color: var(--console-amber);
+    }
+
+    .doc-mini-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .doc-mini-chip {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #1e1b4b;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .doc-mini-chip:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .official-id-chip {
+      display: inline-block;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .upi-chip {
+      display: inline-block;
+      background: #e0f2fe;
+      border: 1px solid #38bdf8;
+      color: #0c4a6e;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .pill-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .pill-pending {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #888c8c;
+      background: #f0f2f2;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .btn-sm:hover {
+      background: #e3e6e6;
+    }
+
+    .btn-amber {
+      background: var(--console-amber);
+      border: 1px solid #d97706;
+      color: var(--text-dark);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-amber:hover {
+      background: var(--console-amber-hover);
+    }
+
+    .btn-danger-sm {
+      background: var(--danger-bg);
+      border-color: #f5c2c7;
+      color: var(--danger-text);
+    }
+
+    .btn-danger-sm:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .role-shift-select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #888c8c;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    /* Form Grid */
+    .form-panel {
+      background: #f8f9fa;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .grid-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .f-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .f-group input,
+    .f-group select,
+    .f-group textarea {
+      padding: 9px 11px;
+      border: 1px solid #888c8c;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .f-group input:focus,
+    .f-group select:focus {
+      border-color: var(--console-amber);
+      box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.25);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .media-tile {
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .media-tile img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e7e9ec;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-bg.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: 10px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-box {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: 10px;
+      max-width: 640px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      margin: 12px auto;
+      display: block;
+    }
+
+    .detail-list {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 7px 12px;
+      font-size: 0.84rem;
+      margin: 14px 0;
+    }
+
+    .detail-list span.k {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-list span.v {
+      color: var(--text-dark);
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    footer {
+      background: var(--console-dark);
+      color: #d1d5db;
+      padding: 14px 24px;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .weighin-scanner-grid,
+      .settings-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar-search {
+        display: none;
+      }
+      .left-sidebar {
+        position: fixed;
+        top: 60px;
+        bottom: 0;
+        left: 0;
+        z-index: 900;
+      }
+      .left-sidebar.collapsed {
+        transform: translateX(-100%);
+        width: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN 2-STEP AUTHENTICATION GATE -->
+  <div class="admin-auth-gate" id="adminAuthGate">
+    <div class="auth-gate-card">
+      <div class="auth-gate-brand">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+        <div>
+          <h2>CPWLA Admin Central</h2>
+          <span style="font-size: 0.76rem; color: #565959; font-weight: 600;">2-Step Protected Administrator Access</span>
+        </div>
+      </div>
+
+      <div class="auth-err-msg" id="adminAuthErrorMsg"></div>
+
+      <!-- STEP 1: ADMIN ID & PASSWORD -->
+      <form id="adminStep1Form">
+        <span class="auth-step-pill">Step 1 of 2 • Credentials</span>
+        <div class="auth-field">
+          <label for="adminLoginIdInput">Admin User ID *</label>
+          <input type="text" id="adminLoginIdInput" placeholder="Enter Admin ID" required autocomplete="username" />
+        </div>
+        <div class="auth-field">
+          <label for="adminLoginPassInput">Admin Password *</label>
+          <input type="password" id="adminLoginPassInput" placeholder="Enter Password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-amber" style="width: 100%; padding: 11px;">Verify Credentials &rarr;</button>
+      </form>
+
+      <!-- STEP 2: 2-STEP VERIFICATION CODE -->
+      <form id="adminStep2Form" style="display: none;">
+        <span class="auth-step-pill" style="background: #dcfce7; color: #15803d;">Step 2 of 2 • 2-Step Verification</span>
+        <p style="font-size: 0.82rem; color: #475569; margin-bottom: 12px;">
+          Credentials verified. Enter your <strong>2-Step Verification Code</strong> to unlock the Admin Console.
+        </p>
+        <div class="auth-field">
+          <label for="adminTwoStepCodeInput">2-Step Verification Code *</label>
+          <input type="password" id="adminTwoStepCodeInput" placeholder="Enter 6-digit 2-Step Code" maxlength="12" required />
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn-sm" style="padding: 10px 14px;" id="backToStep1AuthBtn">&larr; Back</button>
+          <button type="submit" class="btn-amber" style="flex: 1; padding: 11px;">✓ Unlock Admin Panel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Console Header -->
+  <header class="console-topbar">
+    <div class="topbar-left">
+      <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Menu">&#9776;</button>
+      <a href="index.html" class="console-brand">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+        <div>
+          <div class="console-brand-title">CPWLA ADMIN CENTRAL</div>
+          <div class="console-brand-sub">Chhattisgarh Pradesh Weightlifting Association</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="topbar-search">
+      <input type="text" id="globalSearchInput" placeholder="Search athletes, IDs, card numbers, purchases, roles..." />
+      <span>Search</span>
+    </div>
+
+    <div class="topbar-right-actions">
+      <button type="button" class="btn-scan-topbar" id="quickWeighInScanBtn">📷 Barcode Verify (Weigh-In)</button>
+      <div class="topbar-badge" id="liveSyncTopBadge">● Live Sync</div>
+      <button type="button" class="btn-logout-topbar" id="adminLogoutBtn">🔒 Lock</button>
+    </div>
+  </header>
+
+  <div class="workspace-wrap">
+    <!-- Left Navigation Sidebar -->
+    <aside class="left-sidebar" id="leftSidebar">
+      <div class="menu-group-label">Weigh-In &amp; Verification</div>
+      <button type="button" class="side-menu-item" data-section="weighin">
+        <span>📷 Weigh-In Barcode Verify</span>
+        <span class="side-count-badge" id="badgeVerified">0</span>
+      </button>
+
+      <div class="menu-group-label">Main Operations</div>
+      <button type="button" class="side-menu-item active" data-section="athletes">
+        <span>Athletes &amp; ID Cards</span>
+        <span class="side-count-badge" id="badgeAthletes">0</span>
+      </button>
+      <button type="button" class="side-menu-item" data-section="officials">
+        <span>Officials / Referees / TSR / Coach</span>
+        <span class="side-count-badge" id="badgeOfficials">0</span>
+      </button>
+      <button type="button" class="side-menu-item" data-section="purchases">
+        <span>Purchases &amp; Payments</span>
+        <span class="side-count-badge" id="badgePurchases">0</span>
+      </button>
+      <button type="button" class="side-menu-item" data-section="entries">
+        <span>Tournament Entries</span>
+        <span class="side-count-badge" id="badgeEntries">0</span>
+      </button>
+
+      <div class="menu-group-label">Events &amp; Portal</div>
+      <button type="button" class="side-menu-item" data-section="competitions">
+        <span>Competitions Calendar</span>
+        <span class="side-count-badge" id="badgeCompetitions">0</span>
+      </button>
+      <button type="button" class="side-menu-item" data-section="gallery">
+        <span>Index Gallery</span>
+        <span class="side-count-badge" id="badgeGallery">0</span>
+      </button>
+      <button type="button" class="side-menu-item" data-section="inquiries">
+        <span>Get In Touch Inquiries</span>
+        <span class="side-count-badge" id="badgeInquiries">0</span>
+      </button>
+
+      <div class="menu-group-label">Storage &amp; Security</div>
+      <button type="button" class="side-menu-item" data-section="vault">
+        <span>Media &amp; Documents Vault</span>
+        <span class="side-count-badge" id="badgeVault">0</span>
+      </button>
+      <button type="button" class="side-menu-item" data-section="settings">
+        <span>⚙ Settings &amp; Export/Import</span>
+        <span class="side-count-badge">2FA</span>
+      </button>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="main-content">
+      <div class="page-title-strip">
+        <div>
+          <h2 id="activeSectionHeading">Athletes &amp; ID Cards</h2>
+          <span>Connected with registration, official/coach/TSR/referee forms, tournament entries, competitions, and login portals</span>
+        </div>
+        <span class="pill-success">● Connected &amp; Live</span>
+      </div>
+
+      <!-- Summary KPI Row -->
+      <div class="summary-row">
+        <div class="summary-card">
+          <small>Total Athletes</small>
+          <strong id="statAthletes">0</strong>
+        </div>
+        <div class="summary-card">
+          <small>Weigh-In Verified</small>
+          <strong id="statVerified">0</strong>
+        </div>
+        <div class="summary-card">
+          <small>Officials / Coaches / TSR</small>
+          <strong id="statOfficials">0</strong>
+        </div>
+        <div class="summary-card">
+          <small>Purchases &amp; Payments</small>
+          <strong id="statPurchases">0</strong>
+        </div>
+        <div class="summary-card">
+          <small>Tournament Entries</small>
+          <strong id="statEntries">0</strong>
+        </div>
+        <div class="summary-card">
+          <small>Competitions</small>
+          <strong id="statCompetitions">0</strong>
+        </div>
+        <div class="summary-card">
+          <small>Vault Files</small>
+          <strong id="statVault">0</strong>
+        </div>
+      </div>
+
+      <!-- SECTION 0: ADMIN BARCODE WEIGH-IN VERIFICATION STATION -->
+      <section class="content-card" id="sec-weighin" style="display: none;">
+        <div class="content-card-head">
+          <h3>📷 Weigh-In ID Card Barcode Verification Machine (Admin Scan Only)</h3>
+          <span class="pill-success">● Ready for Barcode Scanner / Number Lookup / Image Upload</span>
+        </div>
+
+        <div class="weighin-scanner-grid">
+          <div class="scanner-station-box">
+            <h4>1. Scan Barcode or Enter Card Number (Only Digits Needed)</h4>
+            <p style="font-size: 0.8rem; color: #cbd5e1;">
+              Scan the athlete's ID card back-side barcode, upload barcode image, or enter just the card number digits (e.g. <code>93523</code> — no need to type <code>NT-</code> or <code>ST-</code>).
+            </p>
+
+            <div class="laser-input-wrap">
+              <input type="text" id="adminBarcodeInput" placeholder="Scan barcode or enter number (e.g. 93523)..." autocomplete="off" />
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-amber" id="verifyBarcodeNowBtn">✓ Verify &amp; Fetch Details</button>
+              <button type="button" class="btn-sm" style="padding: 8px 12px;" id="toggleAdminCamBtn">📷 Camera Scan</button>
+              <label class="btn-sm" style="padding: 8px 12px; cursor: pointer; margin: 0;">
+                🖼 Upload Barcode / QR Image
+                <input type="file" id="adminBarcodeFileInput" accept="image/*" style="display: none;" />
+              </label>
+            </div>
+
+            <div class="cam-scan-box" id="adminCamBox">
+              <video id="adminScannerVideo" playsinline autoplay muted></video>
+              <div class="scan-laser-line" id="adminLaserLine"></div>
+              <span id="adminCamPlaceholder" style="font-size: 0.78rem; color: #94a3b8; text-align: center; padding: 12px;">
+                USB/Bluetooth Barcode Machine Active — Type just the digits (e.g. 93523) or scan ID card
+              </span>
+            </div>
+            <div id="adminScanFeedback" style="font-size: 0.78rem; color: #86efac; margin-top: 8px;"></div>
+          </div>
+
+          <div class="verified-result-card" id="verifiedResultCard">
+            <div style="text-align: center; padding: 48px 16px; color: #565959;">
+              <div style="font-size: 2.4rem; margin-bottom: 8px;">🪪</div>
+              <strong>Waiting for Athlete ID Card Scan or Number...</strong>
+              <p style="font-size: 0.82rem; margin-top: 4px;">
+                Scan the back-side barcode, upload barcode image, or enter the card digits during weigh-in to reveal athlete profile, body weight entry, and <strong>VERIFIED</strong> badge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: ATHLETES -->
+      <section class="content-card" id="sec-athletes">
+        <div class="content-card-head">
+          <h3>Athlete Registrations (Passport Photo, Personal Documents &amp; Card Details)</h3>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo &amp; Documents</th>
+                <th>Reg ID</th>
+                <th>Athlete Name</th>
+                <th>Login ID &amp; Password</th>
+                <th>ID Card No.</th>
+                <th>Variant &amp; Body Wt</th>
+                <th>Medical Age</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="athletesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: OFFICIALS / REFEREES / TSR / COACH / TEAM MANAGER -->
+      <section class="content-card" id="sec-officials" style="display: none;">
+        <div class="content-card-head">
+          <h3>Officials, Referees, TSR, Coaches &amp; Team Managers (Passport Photo, Official ID, UPI ID &amp; Payment Scanner)</h3>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Passport Photo</th>
+                <th>Official ID No.</th>
+                <th>Name &amp; Role Shift</th>
+                <th>Specialization</th>
+                <th>Login ID &amp; Password</th>
+                <th>UPI ID &amp; Payment Scanner</th>
+                <th>District / Unit</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="officialsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PURCHASES & PAYMENTS -->
+      <section class="content-card" id="sec-purchases" style="display: none;">
+        <div class="content-card-head">
+          <h3>Card &amp; Registration Purchases / Payment Records</h3>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Reg / Invoice ID</th>
+                <th>Athlete Name</th>
+                <th>Card Variant</th>
+                <th>Card Number</th>
+                <th>Base + GST</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="purchasesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4: TOURNAMENT ENTRIES -->
+      <section class="content-card" id="sec-entries" style="display: none;">
+        <div class="content-card-head">
+          <h3>Submitted Tournament Entries</h3>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Entry ID</th>
+                <th>Championship</th>
+                <th>Athlete</th>
+                <th>Category &amp; Weight</th>
+                <th>Entry Total</th>
+                <th>Coach / Manager</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: COMPETITIONS -->
+      <section class="content-card" id="sec-competitions" style="display: none;">
+        <div class="content-card-head">
+          <h3>Competitions Calendar (Syncs Immediately with competitions.html)</h3>
+        </div>
+
+        <form id="addCompForm" class="form-panel">
+          <div class="grid-cols">
+            <div class="f-group">
+              <label for="compTitleInput">Championship / Competition Title *</label>
+              <input type="text" id="compTitleInput" placeholder="e.g. CG State Weightlifting Championship" required />
+            </div>
+            <div class="f-group">
+              <label for="compLevelInput">Level / Type *</label>
+              <select id="compLevelInput">
+                <option value="State Championship">State Championship</option>
+                <option value="Khelo India / West Zone">Khelo India / West Zone</option>
+                <option value="District Selection Trial">District Selection Trial</option>
+                <option value="Youth / Junior Meet">Youth / Junior Meet</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label for="compStatusInput">Status *</label>
+              <select id="compStatusInput">
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label for="compDatesInput">Event Dates *</label>
+              <input type="text" id="compDatesInput" placeholder="e.g. 18–22 Dec 2026" required />
+            </div>
+            <div class="f-group">
+              <label for="compVenueInput">Venue / District *</label>
+              <input type="text" id="compVenueInput" placeholder="e.g. Raipur, Chhattisgarh" required />
+            </div>
+            <div class="f-group">
+              <label for="compCategoriesInput">Categories *</label>
+              <input type="text" id="compCategoriesInput" value="Sub-Junior, Youth, Junior & Senior (Men & Women)" required />
+            </div>
+            <div class="f-group">
+              <label for="compDeadlineInput">Last Date of Entry</label>
+              <input type="text" id="compDeadlineInput" placeholder="e.g. 10 Dec 2026" />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button type="submit" class="btn-amber">+ Add Competition</button>
+          </div>
+        </form>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Level</th>
+                <th>Status</th>
+                <th>Dates</th>
+                <th>Venue</th>
+                <th>Last Entry</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="competitionsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 6: INDEX GALLERY -->
+      <section class="content-card" id="sec-gallery" style="display: none;">
+        <div class="content-card-head">
+          <h3>Index Page Gallery (Synced with index.html)</h3>
+        </div>
+
+        <form id="addGalleryForm" class="form-panel">
+          <div class="grid-cols">
+            <div class="f-group">
+              <label for="galleryCaptionInput">Photo Caption / Title *</label>
+              <input type="text" id="galleryCaptionInput" placeholder="e.g. State Championship Highlights" required />
+            </div>
+            <div class="f-group">
+              <label for="galleryTagInput">Tag / Category *</label>
+              <input type="text" id="galleryTagInput" placeholder="e.g. Championship / Camp" required />
+            </div>
+            <div class="f-group">
+              <label for="galleryFileInput">Upload Image *</label>
+              <input type="file" id="galleryFileInput" accept="image/*" required />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button type="submit" class="btn-amber">+ Add Gallery Photo</button>
+          </div>
+        </form>
+
+        <div class="media-grid" id="galleryGridBox"></div>
+      </section>
+
+      <!-- SECTION 7: GET IN TOUCH INQUIRIES -->
+      <section class="content-card" id="sec-inquiries" style="display: none;">
+        <div class="content-card-head">
+          <h3>Get In Touch Inquiries</h3>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Inquiry ID</th>
+                <th>Name</th>
+                <th>City &amp; Address</th>
+                <th>Phone &amp; Email</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Submitted</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 8: MEDIA & DOCUMENTS VAULT -->
+      <section class="content-card" id="sec-vault" style="display: none;">
+        <div class="content-card-head">
+          <h3>Media &amp; Documents Vault (Upload Images, PDFs, Certificates &amp; Files)</h3>
+        </div>
+
+        <form id="vaultUploadForm" class="form-panel">
+          <div class="grid-cols">
+            <div class="f-group">
+              <label for="vaultTitleInput">File / Document Title *</label>
+              <input type="text" id="vaultTitleInput" placeholder="e.g. Circular / Athlete Photo / Certificate" required />
+            </div>
+            <div class="f-group">
+              <label for="vaultCategoryInput">Category *</label>
+              <select id="vaultCategoryInput">
+                <option value="Image / Banner">Image / Banner</option>
+                <option value="Official Document / PDF">Official Document / PDF</option>
+                <option value="Certificate / Record">Certificate / Record</option>
+                <option value="Payment / Scanner Proof">Payment / Scanner Proof</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label for="vaultFileInput">Choose File (Image, PDF, Doc, Sheet) *</label>
+              <input type="file" id="vaultFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" required />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button type="submit" class="btn-amber">⬆ Upload File</button>
+          </div>
+        </form>
+
+        <div class="media-grid" id="vaultGridBox"></div>
+      </section>
+
+      <!-- SECTION 9: ADMIN SETTINGS, 2FA CHANGE & CSV/JSON EXPORT/IMPORT -->
+      <section class="content-card" id="sec-settings" style="display: none;">
+        <div class="content-card-head">
+          <h3>⚙ Admin Security Settings, 2-Step Code &amp; Data Export / Import (JSON &amp; CSV)</h3>
+        </div>
+
+        <div class="settings-grid-2">
+          <!-- Left: Change ID, Password & 2-Step Verification Code -->
+          <div class="settings-subcard">
+            <h4>1. Change Admin Login ID, Password &amp; 2-Step Code</h4>
+            <p>Update your Admin Console login credentials and 2-Step Verification security code.</p>
+
+            <form id="updateAdminCredsForm">
+              <div class="f-group" style="margin-bottom: 10px;">
+                <label for="setAdminIdInput">Admin Login ID *</label>
+                <input type="text" id="setAdminIdInput" required />
+              </div>
+              <div class="f-group" style="margin-bottom: 10px;">
+                <label for="setAdminPassInput">Admin Password *</label>
+                <input type="text" id="setAdminPassInput" required />
+              </div>
+              <div class="f-group" style="margin-bottom: 14px;">
+                <label for="setAdmin2faInput">2-Step Verification Code *</label>
+                <input type="text" id="setAdmin2faInput" required />
+              </div>
+              <button type="submit" class="btn-amber">✓ Save Security Settings</button>
+              <div id="settingsSavedMsg" style="font-size: 0.8rem; font-weight: 700; color: #137333; margin-top: 8px;"></div>
+            </form>
+          </div>
+
+          <!-- Right: Export & Import JSON / CSV -->
+          <div class="settings-subcard">
+            <h4>2. Export &amp; Import All Data (JSON &amp; CSV)</h4>
+            <p>Export all admin data in one click (<code>.json</code> or <code>.csv</code>) or upload a file to load all records immediately.</p>
+
+            <div style="font-size: 0.78rem; font-weight: 700; margin-bottom: 6px;">Export All Data at Once:</div>
+            <div class="export-btn-group">
+              <button type="button" class="btn-amber" id="exportAllJsonBtn">⬇ Export All JSON</button>
+              <button type="button" class="btn-amber" id="exportAllCsvBtn">⬇ Export All CSV</button>
+            </div>
+
+            <div style="font-size: 0.76rem; font-weight: 700; color: #565959; margin-bottom: 6px;">Individual Table CSV Export:</div>
+            <div class="export-btn-group">
+              <button type="button" class="btn-sm" style="padding: 7px 11px;" id="exportAthletesCsvBtn">⬇ Athletes CSV</button>
+              <button type="button" class="btn-sm" style="padding: 7px 11px;" id="exportOfficialsCsvBtn">⬇ Officials CSV</button>
+              <button type="button" class="btn-sm" style="padding: 7px 11px;" id="exportEntriesCsvBtn">⬇ Entries CSV</button>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #d5d9d9; margin: 14px 0;" />
+
+            <div style="font-size: 0.78rem; font-weight: 700; margin-bottom: 6px;">Import Data (.json or .csv — Loads Immediately):</div>
+            <div class="f-group" style="margin-bottom: 10px;">
+              <label for="importCsvTargetSelect">Target Table (for single-table CSV Import)</label>
+              <select id="importCsvTargetSelect">
+                <option value="athletes">Athletes &amp; ID Cards (CSV)</option>
+                <option value="officials">Officials / Coaches / TSR (CSV)</option>
+                <option value="entries">Tournament Entries (CSV)</option>
+              </select>
+            </div>
+            <div class="f-group" style="margin-bottom: 10px;">
+              <input type="file" id="importDataFileInput" accept=".json,.csv,application/json,text/csv" />
+            </div>
+            <button type="button" class="btn-amber" id="runImportDataBtn">⬆ Import Selected File</button>
+            <div id="importStatusMsg" style="font-size: 0.8rem; font-weight: 700; color: #137333; margin-top: 8px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Record Details Modal -->
+  <div class="modal-bg" id="detailModalBg">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e7e9ec; padding-bottom: 10px;">
+        <h3 style="font-size: 1.15rem; font-weight: 800;" id="detailModalTitle">Record Details</h3>
+        <button type="button" class="btn-sm" id="closeDetailModalBtn">✕ Close</button>
+      </div>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Big Image Preview + Download + Replace Photo Lightbox Modal -->
+  <div class="modal-bg" id="imageLightboxBg">
+    <div class="lightbox-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e7e9ec; padding-bottom: 8px;">
+        <strong id="lightboxTitle" style="font-size: 1rem;">Image Preview</strong>
+        <button type="button" class="btn-sm" id="closeLightboxBtn">✕ Close</button>
+      </div>
+
+      <img id="lightboxImgEl" src="" alt="Enlarged Preview" />
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
+        <a id="lightboxDownloadLink" href="#" download="cpwla-image.jpg" class="btn-amber">⬇ Download Image</a>
+        <label class="btn-sm" style="padding: 8px 14px; cursor: pointer; margin: 0;">
+          ↻ Replace / Update Photo
+          <input type="file" id="replacePhotoInput" accept="image/*" style="display: none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Chhattisgarh Pradesh Weightlifting Association (CPWLA) • Admin Console
+  </footer>
+
+  <script>
+    /* ================= ADMIN 2-STEP AUTHENTICATION ================= */
+    const ADMIN_AUTH_CONFIG_KEY = 'cpwla_admin_security_config';
+    const ADMIN_SESSION_UNLOCK_KEY = 'cpwla_admin_unlocked_session';
+
+    function getAdminSecurityConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ADMIN_AUTH_CONFIG_KEY) || 'null');
+        if (saved && saved.adminId && saved.adminPass && saved.twoStepCode) {
+          return saved;
+        }
+      } catch (_) {}
+      const defaults = {
+        adminId: 'saket',
+        adminPass: 'saket@2207',
+        twoStepCode: '220708'
+      };
+      localStorage.setItem(ADMIN_AUTH_CONFIG_KEY, JSON.stringify(defaults));
+      return defaults;
+    }
+
+    const authGateEl = document.getElementById('adminAuthGate');
+    const step1Form = document.getElementById('adminStep1Form');
+    const step2Form = document.getElementById('adminStep2Form');
+    const authErrEl = document.getElementById('adminAuthErrorMsg');
+
+    function showAuthError(msg) {
+      authErrEl.style.display = 'block';
+      authErrEl.textContent = msg;
+    }
+
+    function clearAuthError() {
+      authErrEl.style.display = 'none';
+      authErrEl.textContent = '';
+    }
+
+    if (sessionStorage.getItem(ADMIN_SESSION_UNLOCK_KEY) === 'true') {
+      authGateEl.classList.add('unlocked');
+    }
+
+    step1Form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAuthError();
+      const cfg = getAdminSecurityConfig();
+      const enteredId = document.getElementById('adminLoginIdInput').value.trim();
+      const enteredPass = document.getElementById('adminLoginPassInput').value;
+
+      if (enteredId === cfg.adminId && enteredPass === cfg.adminPass) {
+        step1Form.style.display = 'none';
+        step2Form.style.display = 'block';
+        document.getElementById('adminTwoStepCodeInput').value = '';
+        document.getElementById('adminTwoStepCodeInput').focus();
+      } else {
+        showAuthError('Invalid Admin User ID or Password.');
+      }
+    });
+
+    document.getElementById('backToStep1AuthBtn').addEventListener('click', () => {
+      clearAuthError();
+      step2Form.style.display = 'none';
+      step1Form.style.display = 'block';
+    });
+
+    step2Form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearAuthError();
+      const cfg = getAdminSecurityConfig();
+      const enteredCode = document.getElementById('adminTwoStepCodeInput').value.trim();
+
+      if (enteredCode === cfg.twoStepCode) {
+        sessionStorage.setItem(ADMIN_SESSION_UNLOCK_KEY, 'true');
+        authGateEl.classList.add('unlocked');
+      } else {
+        showAuthError('Invalid 2-Step Verification Code.');
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(ADMIN_SESSION_UNLOCK_KEY);
+      clearAuthError();
+      document.getElementById('adminLoginPassInput').value = '';
+      document.getElementById('adminTwoStepCodeInput').value = '';
+      step2Form.style.display = 'none';
+      step1Form.style.display = 'block';
+      authGateEl.classList.remove('unlocked');
+    });
+
+    /* ================= STORAGE KEYS & HELPERS ================= */
+    const REG_KEY = 'cpwla_admin_registrations';
+    const COACH_KEY = 'cpwla_admin_coaches';
+    const ENTRIES_KEY = 'cpwla_admin_tournament_entries';
+    const COMP_KEY = 'cpwla_admin_competitions';
+    const GALLERY_KEY = 'cpwla_admin_gallery';
+    const INQUIRIES_KEY = 'cpwla_inquiries';
+    const VAULT_KEY = 'cpwla_admin_media_vault';
+
+    const COMP_CHANNEL = 'cpwla_competitions_sync_channel';
+    const REG_CHANNEL = 'cpwla_registrations_sync_channel';
+    const COACH_CHANNEL = 'cpwla_coaches_sync_channel';
+    const ENTRIES_CHANNEL = 'cpwla_tournament_entries_sync_channel';
+    const GALLERY_CHANNEL = 'cpwla_gallery_sync_channel';
+    const fallbackPassportImg = 'https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg';
+
+    [REG_KEY, COACH_KEY, ENTRIES_KEY, COMP_KEY, GALLERY_KEY, INQUIRIES_KEY, VAULT_KEY].forEach((k) => {
+      if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify([]));
+    });
+
+    function readList(key) {
+      try {
+        const d = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(d) ? d : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeList(key, arr, channelName) {
+      try {
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch (_) {
+        alert('Browser storage limit reached. Please delete old large files.');
+      }
+      if (channelName && 'BroadcastChannel' in window) {
+        try {
+          const bc = new BroadcastChannel(channelName);
+          bc.postMessage({ updated: Date.now() });
+        } catch (__) {}
+      }
+      renderAll();
+    }
+
+    function formatSpacedAadhaar(rawVal) {
+      const digits = String(rawVal || '').replace(/\D/g, '');
+      if (!digits) return '-';
+      const grouped = digits.match(/.{1,4}/g);
+      return grouped ? grouped.join(' ') : digits;
+    }
+
+    function compressImageFile(file, maxDim = 560, quality = 0.68) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(reader.result || '');
+          img.src = reader.result;
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getAthletePassport(r) {
+      const candidate = (r.passportPhoto || r.photoUrl || r.photo || r.profilePhoto || '').trim();
+      return candidate || fallbackPassportImg;
+    }
+
+    function getAthleteDocuments(r) {
+      const docs = [];
+      const med = r.medicalReportPhoto || r.medicalReport || r.medicalPhoto || '';
+      const idp = r.idProofPhoto || r.idProof || r.identityProofPhoto || '';
+      const agep = r.ageProofPhoto || r.ageProof || '';
+      const addrp = r.addrProofPhoto || r.addressProofPhoto || r.addrProof || '';
+
+      if (med) docs.push({ short: 'Medical', label: 'Medical / Fitness Report', field: 'medicalReportPhoto', src: med });
+      if (idp) docs.push({ short: 'ID Proof', label: `Identity Proof (${r.idProofType || 'Document'})`, field: 'idProofPhoto', src: idp });
+      if (agep) docs.push({ short: 'Age Proof', label: `Proof of Age (${r.ageProofType || 'Document'})`, field: 'ageProofPhoto', src: agep });
+      if (addrp) docs.push({ short: 'Address', label: `Address Proof (${r.addrProofType || 'Document'})`, field: 'addrProofPhoto', src: addrp });
+      return docs;
+    }
+
+    // Sidebar Toggle
+    document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+      document.getElementById('leftSidebar').classList.toggle('collapsed');
+    });
+
+    // Left Sidebar Navigation
+    const sectionTitles = {
+      weighin: 'Weigh-In ID Card Barcode Verification',
+      athletes: 'Athletes & ID Cards',
+      officials: 'Officials / Referees / TSR / Coach / Team Manager',
+      purchases: 'Purchases & Payments',
+      entries: 'Tournament Entries',
+      competitions: 'Competitions Calendar',
+      gallery: 'Index Page Gallery',
+      inquiries: 'Get In Touch Inquiries',
+      vault: 'Media & Documents Vault',
+      settings: 'Settings, 2-Step Verification & Data Export / Import'
+    };
+
+    function populateSettingsInputs() {
+      const cfg = getAdminSecurityConfig();
+      document.getElementById('setAdminIdInput').value = cfg.adminId;
+      document.getElementById('setAdminPassInput').value = cfg.adminPass;
+      document.getElementById('setAdmin2faInput').value = cfg.twoStepCode;
+    }
+
+    function activateSection(sec) {
+      document.querySelectorAll('#leftSidebar .side-menu-item').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-section') === sec);
+      });
+      document.getElementById('activeSectionHeading').textContent = sectionTitles[sec] || 'Admin Console';
+      Object.keys(sectionTitles).forEach((key) => {
+        document.getElementById(`sec-${key}`).style.display = key === sec ? 'block' : 'none';
+      });
+      if (sec === 'weighin') {
+        setTimeout(() => document.getElementById('adminBarcodeInput').focus(), 80);
+      }
+      if (sec === 'settings') {
+        populateSettingsInputs();
+      }
+    }
+
+    document.querySelectorAll('#leftSidebar .side-menu-item').forEach((btn) => {
+      btn.addEventListener('click', () => activateSection(btn.getAttribute('data-section')));
+    });
+
+    document.getElementById('quickWeighInScanBtn').addEventListener('click', () => {
+      activateSection('weighin');
+    });
+
+    /* ================= SETTINGS: UPDATE CREDENTIALS & 2FA ================= */
+    document.getElementById('updateAdminCredsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newId = document.getElementById('setAdminIdInput').value.trim();
+      const newPass = document.getElementById('setAdminPassInput').value.trim();
+      const new2fa = document.getElementById('setAdmin2faInput').value.trim();
+      if (!newId || !newPass || !new2fa) return;
+
+      localStorage.setItem(
+        ADMIN_AUTH_CONFIG_KEY,
+        JSON.stringify({ adminId: newId, adminPass: newPass, twoStepCode: new2fa })
+      );
+      const msgEl = document.getElementById('settingsSavedMsg');
+      msgEl.textContent = `✓ Updated! New Login ID: ${newId} | 2-Step Code: ${new2fa}`;
+      setTimeout(() => { msgEl.textContent = ''; }, 4000);
+    });
+
+    /* ================= SETTINGS: EXPORT & IMPORT ALL DATA (JSON & CSV) ================= */
+    const BASE64_FIELDS = new Set([
+      'passportPhoto',
+      'medicalReportPhoto',
+      'idProofPhoto',
+      'ageProofPhoto',
+      'addrProofPhoto',
+      'photoUrl',
+      'certificateUrl',
+      'paymentScannerUrl',
+      'imageUrl',
+      'dataUrl'
+    ]);
+
+    function downloadBlobFile(content, fileName, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeCsvVal(val) {
+      const s = String(val === undefined || val === null ? '' : val).replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function arrayToCsvString(rows, excludeBase64 = true) {
+      if (!rows || rows.length === 0) return '';
+      const keys = Object.keys(rows[0]).filter((k) => !(excludeBase64 && BASE64_FIELDS.has(k)));
+      const header = keys.map(escapeCsvVal).join(',');
+      const lines = rows.map((row) => keys.map((k) => escapeCsvVal(row[k])).join(','));
+      return [header, ...lines].join('\r\n');
+    }
+
+    function buildCombinedAllDataCsv() {
+      const sections = [
+        { name: 'athletes', rows: readList(REG_KEY) },
+        { name: 'officials', rows: readList(COACH_KEY) },
+        { name: 'entries', rows: readList(ENTRIES_KEY) },
+        { name: 'competitions', rows: readList(COMP_KEY) },
+        { name: 'gallery', rows: readList(GALLERY_KEY) },
+        { name: 'inquiries', rows: readList(INQUIRIES_KEY) },
+        { name: 'vault', rows: readList(VAULT_KEY) }
+      ];
+
+      const allKeys = ['_section'];
+      sections.forEach((sec) => {
+        (sec.rows || []).forEach((r) => {
+          Object.keys(r || {}).forEach((k) => {
+            if (!BASE64_FIELDS.has(k) && !allKeys.includes(k)) {
+              allKeys.push(k);
+            }
+          });
+        });
+      });
+
+      const outLines = [allKeys.map(escapeCsvVal).join(',')];
+      sections.forEach((sec) => {
+        (sec.rows || []).forEach((r) => {
+          const line = allKeys.map((k) => (k === '_section' ? escapeCsvVal(sec.name) : escapeCsvVal(r[k]))).join(',');
+          outLines.push(line);
+        });
+      });
+
+      return outLines.join('\r\n');
+    }
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          out.push(cur);
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+
+    function parseCsvObjects(csvText) {
+      const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const headers = parseCsvLine(lines[0]).map((h) => h.trim());
+      const objects = [];
+      for (let i = 1; i < lines.length; i++) {
+        const vals = parseCsvLine(lines[i]);
+        const obj = {};
+        headers.forEach((h, idx) => {
+          if (h) obj[h] = vals[idx] !== undefined ? vals[idx] : '';
+        });
+        objects.push(obj);
+      }
+      return objects;
+    }
+
+    function applyImportedDataImmediately(file) {
+      const statusEl = document.getElementById('importStatusMsg');
+      if (!file) {
+        statusEl.style.color = '#c5221f';
+        statusEl.textContent = 'Please select a .json or .csv file.';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || '');
+        const fname = file.name.toLowerCase();
+
+        if (fname.endsWith('.json')) {
+          try {
+            const parsed = JSON.parse(text);
+            if (Array.isArray(parsed)) {
+              const target = document.getElementById('importCsvTargetSelect').value;
+              const mapKey = target === 'officials' ? COACH_KEY : target === 'entries' ? ENTRIES_KEY : REG_KEY;
+              const mapCh = target === 'officials' ? COACH_CHANNEL : target === 'entries' ? ENTRIES_CHANNEL : REG_CHANNEL;
+              writeList(mapKey, parsed, mapCh);
+              statusEl.style.color = '#137333';
+              statusEl.textContent = `✓ Immediately loaded ${parsed.length} records from JSON!`;
+            } else if (parsed && typeof parsed === 'object') {
+              let totalLoaded = 0;
+              if (Array.isArray(parsed.athletes)) { writeList(REG_KEY, parsed.athletes, REG_CHANNEL); totalLoaded += parsed.athletes.length; }
+              if (Array.isArray(parsed.officials)) { writeList(COACH_KEY, parsed.officials, COACH_CHANNEL); totalLoaded += parsed.officials.length; }
+              if (Array.isArray(parsed.entries)) { writeList(ENTRIES_KEY, parsed.entries, ENTRIES_CHANNEL); totalLoaded += parsed.entries.length; }
+              if (Array.isArray(parsed.competitions)) { writeList(COMP_KEY, parsed.competitions, COMP_CHANNEL); totalLoaded += parsed.competitions.length; }
+              if (Array.isArray(parsed.gallery)) { writeList(GALLERY_KEY, parsed.gallery, GALLERY_CHANNEL); totalLoaded += parsed.gallery.length; }
+              if (Array.isArray(parsed.inquiries)) { writeList(INQUIRIES_KEY, parsed.inquiries, null); totalLoaded += parsed.inquiries.length; }
+              if (Array.isArray(parsed.vault)) { writeList(VAULT_KEY, parsed.vault, null); totalLoaded += parsed.vault.length; }
+              renderAll();
+              statusEl.style.color = '#137333';
+              statusEl.textContent = `✓ Full JSON backup immediately loaded (${totalLoaded} total records across all sections)!`;
+            }
+          } catch (_) {
+            statusEl.style.color = '#c5221f';
+            statusEl.textContent = 'Invalid JSON file.';
+          }
+        } else {
+          const rows = parseCsvObjects(text);
+          if (!rows.length) {
+            statusEl.style.color = '#c5221f';
+            statusEl.textContent = 'CSV file has no valid rows.';
+            return;
+          }
+
+          const hasSectionCol = Object.prototype.hasOwnProperty.call(rows[0], '_section') && rows.some((r) => String(r._section || '').trim() !== '');
+          if (hasSectionCol) {
+            const grouped = { athletes: [], officials: [], entries: [], competitions: [], gallery: [], inquiries: [], vault: [] };
+            rows.forEach((r) => {
+              const secName = String(r._section || '').trim().toLowerCase();
+              const cleanRow = { ...r };
+              delete cleanRow._section;
+              if (grouped[secName]) grouped[secName].push(cleanRow);
+            });
+            writeList(REG_KEY, grouped.athletes, REG_CHANNEL);
+            writeList(COACH_KEY, grouped.officials, COACH_CHANNEL);
+            writeList(ENTRIES_KEY, grouped.entries, ENTRIES_CHANNEL);
+            writeList(COMP_KEY, grouped.competitions, COMP_CHANNEL);
+            writeList(GALLERY_KEY, grouped.gallery, GALLERY_CHANNEL);
+            writeList(INQUIRIES_KEY, grouped.inquiries, null);
+            writeList(VAULT_KEY, grouped.vault, null);
+            renderAll();
+            statusEl.style.color = '#137333';
+            statusEl.textContent = `✓ All-data CSV immediately loaded (${rows.length} rows across sections)!`;
+          } else {
+            const target = document.getElementById('importCsvTargetSelect').value;
+            if (target === 'officials') {
+              writeList(COACH_KEY, rows, COACH_CHANNEL);
+            } else if (target === 'entries') {
+              writeList(ENTRIES_KEY, rows, ENTRIES_CHANNEL);
+            } else {
+              writeList(REG_KEY, rows, REG_CHANNEL);
+            }
+            renderAll();
+            statusEl.style.color = '#137333';
+            statusEl.textContent = `✓ Immediately loaded ${rows.length} rows into ${target}!`;
+          }
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.getElementById('exportAllJsonBtn').addEventListener('click', () => {
+      const fullBackup = {
+        exportedAt: new Date().toISOString(),
+        athletes: readList(REG_KEY),
+        officials: readList(COACH_KEY),
+        entries: readList(ENTRIES_KEY),
+        competitions: readList(COMP_KEY),
+        gallery: readList(GALLERY_KEY),
+        inquiries: readList(INQUIRIES_KEY),
+        vault: readList(VAULT_KEY)
+      };
+      downloadBlobFile(JSON.stringify(fullBackup, null, 2), `CPWLA_All_Data_${Date.now()}.json`, 'application/json');
+    });
+
+    document.getElementById('exportAllCsvBtn').addEventListener('click', () => {
+      const combinedCsv = buildCombinedAllDataCsv();
+      downloadBlobFile(combinedCsv, `CPWLA_All_Data_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+    });
+
+    document.getElementById('exportAthletesCsvBtn').addEventListener('click', () => {
+      const csv = arrayToCsvString(readList(REG_KEY), true);
+      if (!csv) { alert('No athlete records to export.'); return; }
+      downloadBlobFile(csv, `CPWLA_Athletes_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+    });
+
+    document.getElementById('exportOfficialsCsvBtn').addEventListener('click', () => {
+      const csv = arrayToCsvString(readList(COACH_KEY), true);
+      if (!csv) { alert('No official/coach records to export.'); return; }
+      downloadBlobFile(csv, `CPWLA_Officials_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+    });
+
+    document.getElementById('exportEntriesCsvBtn').addEventListener('click', () => {
+      const csv = arrayToCsvString(readList(ENTRIES_KEY), true);
+      if (!csv) { alert('No tournament entries to export.'); return; }
+      downloadBlobFile(csv, `CPWLA_Tournament_Entries_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+    });
+
+    document.getElementById('importDataFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) applyImportedDataImmediately(file);
+    });
+
+    document.getElementById('runImportDataBtn').addEventListener('click', () => {
+      const fileInput = document.getElementById('importDataFileInput');
+      const file = fileInput.files && fileInput.files[0];
+      applyImportedDataImmediately(file);
+    });
+
+    /* ================= WEIGH-IN ADMIN BARCODE & NUMBER VERIFICATION LOGIC ================= */
+    const barcodeInput = document.getElementById('adminBarcodeInput');
+    const verifiedCardBox = document.getElementById('verifiedResultCard');
+    const scanFeedbackEl = document.getElementById('adminScanFeedback');
+
+    function parseScannedToken(rawScan) {
+      const cleaned = String(rawScan || '').trim();
+      if (!cleaned) return '';
+
+      try {
+        const j = JSON.parse(cleaned);
+        if (j && (j.cardNo || j.regId || j.email)) {
+          return String(j.cardNo || j.regId || j.email).trim();
+        }
+      } catch (_) {}
+
+      if (cleaned.includes('|')) {
+        const parts = cleaned.split('|');
+        if (parts[1]) return parts[1].trim();
+      }
+      return cleaned;
+    }
+
+    function findAthleteByFlexibleToken(athletes, rawToken) {
+      const token = rawToken.toLowerCase();
+      const digitsOnly = rawToken.replace(/\D/g, '');
+
+      return athletes.findIndex((r) => {
+        const cNo = String(r.cardNumber || '').toLowerCase();
+        const rId = String(r.regId || '').toLowerCase();
+        const mail = String(r.email || '').toLowerCase();
+        const name = String(r.fullName || '').toLowerCase();
+
+        if (cNo === token || rId === token || mail === token || name === token) return true;
+
+        if (digitsOnly && digitsOnly.length >= 4) {
+          const cDigits = cNo.replace(/\D/g, '');
+          const rDigits = rId.replace(/\D/g, '');
+          if (
+            cDigits === digitsOnly ||
+            rDigits === digitsOnly ||
+            cNo === `st-${digitsOnly}` ||
+            cNo === `nt-${digitsOnly}` ||
+            rId === `cpwla-${digitsOnly}`
+          ) {
+            return true;
+          }
+        }
+        return false;
+      });
+    }
+
+    window.toggleWeighInBackPreview = function (regId) {
+      const target = document.getElementById(`backPreview-${regId}`);
+      if (!target) return;
+      target.style.display = target.style.display === 'none' ? 'block' : 'none';
+    };
+
+    window.confirmWeighInBodyWeight = function (regId) {
+      const wtInput = document.getElementById(`weighInWtInput-${regId}`);
+      if (!wtInput) return;
+      const wtVal = parseFloat(wtInput.value);
+      if (isNaN(wtVal) || wtVal <= 0) {
+        alert('Please enter a valid Body Weight in kg.');
+        wtInput.focus();
+        return;
+      }
+
+      const athletes = readList(REG_KEY);
+      const idx = athletes.findIndex((x) => x.regId === regId);
+      if (idx < 0) return;
+
+      const confirmedAt = new Date().toLocaleString('en-GB');
+      athletes[idx].weighInBodyWeight = `${wtVal.toFixed(2)} kg`;
+      athletes[idx].weighInVerified = true;
+      athletes[idx].weighInConfirmedAt = confirmedAt;
+      writeList(REG_KEY, athletes, REG_CHANNEL);
+
+      const savedBadge = document.getElementById(`savedWtStatus-${regId}`);
+      if (savedBadge) {
+        savedBadge.innerHTML = `<span class="pill-success">✓ Permanently Saved: ${wtVal.toFixed(2)} kg (${confirmedAt})</span>`;
+      }
+    };
+
+    function renderVerifiedAthleteView(r, nowStr, lookupSource = 'barcode') {
+      const pPhoto = getAthletePassport(r);
+      const docs = getAthleteDocuments(r);
+      const spacedAadhaar = formatSpacedAadhaar(r.aadhaar);
+      const backVariant = (r.cardVariant || '').toLowerCase() === 'national' || String(r.cardNumber || '').toUpperCase().startsWith('NT') ? 'National NT' : 'State ST';
+      const currentWtNum = r.weighInBodyWeight ? String(r.weighInBodyWeight).replace(/[^\d.]/g, '') : '';
+      const isNumberReveal = lookupSource === 'number';
+      const qrData = encodeURIComponent(
+        JSON.stringify({
+          cardNo: r.cardNumber || r.regId,
+          name: r.fullName,
+          district: r.district,
+          category: r.category,
+          medicalAge: r.medicalAge,
+          bodyWeight: r.weighInBodyWeight || 'Pending'
+        })
+      );
+
+      verifiedCardBox.classList.remove('is-verified', 'is-number-revealed');
+      void verifiedCardBox.offsetWidth;
+      verifiedCardBox.classList.add(isNumberReveal ? 'is-number-revealed' : 'is-verified');
+
+      verifiedCardBox.innerHTML = `
+        <div class="verified-stamp-banner ${isNumberReveal ? 'number-lookup-banner' : ''}">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span class="verified-check-circle">✓</span>
+            <div>
+              <div style="font-family:'Oswald',sans-serif; font-size:1.25rem; letter-spacing:0.6px; line-height:1.1;">
+                ${isNumberReveal ? 'ID NUMBER MATCHED • VERIFIED FOR WEIGH-IN' : 'BARCODE SCANNED • VERIFIED FOR WEIGH-IN'}
+              </div>
+              <div style="font-size:0.75rem; opacity:0.95;">Verified at ${nowStr} • ${isNumberReveal ? 'Quick Number Lookup' : 'Official Admin Barcode Match'}</div>
+            </div>
+          </div>
+          <span style="background:#ffffff; color:#15803d; font-weight:800; font-size:0.78rem; padding:4px 10px; border-radius:999px;">VERIFIED</span>
+        </div>
+
+        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+          <img src="${pPhoto}" class="avatar-sm" style="width:94px; height:114px; border:2px solid #16a34a;" onclick="openBigImage('${pPhoto}','${r.fullName}','${r.regId}-passport.jpg','${REG_KEY}','${r.regId}','passportPhoto','${REG_CHANNEL}')" alt="Athlete Photo" />
+          <div>
+            <div style="font-size:1.15rem; font-weight:800; color:#0f1111;">${(r.fullName || '-').toUpperCase()}</div>
+            <div style="font-size:0.84rem; font-weight:700; color:#15803d;">Card No.: ${r.cardNumber || r.regId || '-'} • Variant: ${backVariant}</div>
+            <div style="font-size:0.82rem; color:#334155;">Category: <strong>${r.category || '-'}</strong> • Medical Age: <strong>${r.medicalAge || '-'}</strong> • Gender: <strong>${r.gender || '-'}</strong></div>
+            <div style="font-size:0.82rem; color:#334155;">District: <strong>${r.district || '-'}</strong> • Coach: <strong>${r.coachName || '-'}</strong> (${r.coachPhone || '-'})</div>
+          </div>
+        </div>
+
+        <div class="detail-list" style="background:#ffffff; padding:12px; border-radius:8px; border:1px solid #bbf7d0;">
+          <span class="k">Father's Name:</span><span class="v">${r.fatherName || '-'}</span>
+          <span class="k">Date of Birth:</span><span class="v">${r.dobFormatted || r.dob || '-'}</span>
+          <span class="k">Aadhaar No.:</span><span class="v">${spacedAadhaar}</span>
+          <span class="k">Phone / Email:</span><span class="v">${r.phone || '-'} • ${r.email || '-'}</span>
+          <span class="k">Blood Group:</span><span class="v">${r.bloodGroup || '-'}</span>
+          <span class="k">Payment Status:</span><span class="v">${r.paymentStatus || 'Completed'} (₹${Number(r.totalPayable || 0).toFixed(2)})</span>
+          <span class="k">Recorded Body Wt:</span><span class="v" style="color:#0284c7;">${r.weighInBodyWeight || 'Not entered yet'}</span>
+        </div>
+
+        <div class="bodyweight-weigh-box">
+          <strong style="font-size:0.86rem; color:#0f1111;">⚖ Weigh-In Body Weight Entry (Permanent Admin Save)</strong>
+          <div class="bodyweight-input-row">
+            <input type="number" step="0.01" min="20" max="250" id="weighInWtInput-${r.regId}" value="${currentWtNum}" placeholder="Body Weight (kg)" />
+            <button type="button" class="btn-amber" onclick="confirmWeighInBodyWeight('${r.regId}')">✓ Confirm &amp; Save Body Weight</button>
+            <button type="button" class="btn-sm" style="padding:8px 12px;" onclick="toggleWeighInBackPreview('${r.regId}')">🪪 Back Side View</button>
+          </div>
+          <div id="savedWtStatus-${r.regId}" style="margin-top:8px; font-size:0.78rem;">
+            ${r.weighInBodyWeight ? `<span class="pill-success">✓ Saved in Admin: ${r.weighInBodyWeight}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="back-side-preview-box" id="backPreview-${r.regId}" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:10px;">
+            <strong style="font-size:0.86rem;">ID Card Back Side View — ${r.cardNumber || r.regId}</strong>
+            <button type="button" class="btn-sm" onclick="toggleWeighInBackPreview('${r.regId}')">Hide Back</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 104px; gap:12px; align-items:center;">
+            <div style="font-size:0.8rem; line-height:1.55;">
+              <div><strong>Variant:</strong> ${backVariant}</div>
+              <div><strong>Login ID:</strong> ${r.email || '-'}</div>
+              <div><strong>Password:</strong> ${r.password || '-'}</div>
+              <div><strong>Admin Barcode Token:</strong> CPWLA-ADMIN|${r.cardNumber || r.regId}|${(r.fullName || '').toUpperCase()}|${r.district || 'CG'}</div>
+            </div>
+            <div style="text-align:center;">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qrData}" alt="Back QR" style="width:96px; height:96px; border:1px solid #0f172a; border-radius:6px;" />
+              <small style="display:block; font-size:0.65rem; font-weight:700; margin-top:2px;">Back Side QR</small>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          ${docs
+            .map(
+              (d) =>
+                `<span class="doc-mini-chip" style="font-size:0.75rem; padding:4px 8px;" onclick="openBigImage('${d.src}','${d.label} - ${r.fullName}','${r.regId}-${d.short}.jpg','${REG_KEY}','${r.regId}','${d.field}','${REG_CHANNEL}')">📄 View ${d.short}</span>`
+            )
+            .join('')}
+          <button type="button" class="btn-sm" onclick="openAthleteDetails('${r.regId}')">Full Profile Modal</button>
+        </div>
+      `;
+    }
+
+    function processAdminBarcodeVerification(rawValue, sourceType = 'barcode') {
+      const parsedToken = parseScannedToken(rawValue);
+      if (!parsedToken) {
+        scanFeedbackEl.style.color = '#fca5a5';
+        scanFeedbackEl.textContent = 'Please scan the ID card barcode, upload image, or enter card digits (e.g. 93523).';
+        return;
+      }
+
+      const athletes = readList(REG_KEY);
+      const idx = findAthleteByFlexibleToken(athletes, parsedToken);
+
+      if (idx < 0) {
+        verifiedCardBox.classList.remove('is-verified', 'is-number-revealed');
+        verifiedCardBox.innerHTML = `
+          <div style="text-align:center; padding:38px 16px; color:#b91c1c;">
+            <div style="font-size:2.2rem; margin-bottom:6px;">⚠️</div>
+            <strong>Record Not Found for "${parsedToken}"</strong>
+            <p style="font-size:0.82rem; margin-top:4px; color:#565959;">Please check the card number digits or search in Athletes &amp; ID Cards.</p>
+          </div>
+        `;
+        scanFeedbackEl.style.color = '#fca5a5';
+        scanFeedbackEl.textContent = 'No matching athlete found for entered number / barcode.';
+        return;
+      }
+
+      const isPureDigitsSearch = /^\d+$/.test(parsedToken);
+      const effectiveSource = isPureDigitsSearch || sourceType === 'number' ? 'number' : 'barcode';
+
+      const nowStr = new Date().toLocaleString('en-GB');
+      athletes[idx].weighInVerified = true;
+      athletes[idx].weighInVerifiedAt = nowStr;
+      writeList(REG_KEY, athletes, REG_CHANNEL);
+
+      const r = athletes[idx];
+      renderVerifiedAthleteView(r, nowStr, effectiveSource);
+
+      scanFeedbackEl.style.color = '#86efac';
+      scanFeedbackEl.textContent = `✓ Verified: ${r.fullName} (${r.cardNumber || r.regId})`;
+      barcodeInput.value = '';
+      barcodeInput.focus();
+    }
+
+    document.getElementById('verifyBarcodeNowBtn').addEventListener('click', () => {
+      processAdminBarcodeVerification(barcodeInput.value, 'number');
+    });
+
+    barcodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const val = barcodeInput.value.trim();
+        const mode = val.includes('|') || val.startsWith('{') ? 'barcode' : 'number';
+        processAdminBarcodeVerification(val, mode);
+      }
+    });
+
+    let adminCamStream = null;
+    let adminCamTimer = null;
+    const adminVideo = document.getElementById('adminScannerVideo');
+    const adminLaser = document.getElementById('adminLaserLine');
+    const adminCamPlaceholder = document.getElementById('adminCamPlaceholder');
+
+    function stopAdminCam() {
+      if (adminCamTimer) {
+        clearInterval(adminCamTimer);
+        adminCamTimer = null;
+      }
+      if (adminCamStream) {
+        adminCamStream.getTracks().forEach((t) => t.stop());
+        adminCamStream = null;
+      }
+      adminVideo.style.display = 'none';
+      adminLaser.style.display = 'none';
+      adminCamPlaceholder.style.display = 'block';
+    }
+
+    document.getElementById('toggleAdminCamBtn').addEventListener('click', async () => {
+      if (adminCamStream) {
+        stopAdminCam();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        scanFeedbackEl.style.color = '#fca5a5';
+        scanFeedbackEl.textContent = 'Camera API not supported in this browser. Use USB Barcode Machine, Number Lookup, or Upload Image.';
+        return;
+      }
+      try {
+        adminCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        adminVideo.srcObject = adminCamStream;
+        await adminVideo.play();
+        adminCamPlaceholder.style.display = 'none';
+        adminVideo.style.display = 'block';
+        adminLaser.style.display = 'block';
+
+        if ('BarcodeDetector' in window) {
+          const detector = new BarcodeDetector({ formats: ['code_128', 'code_39', 'qr_code', 'ean_13', 'codabar', 'itf'] });
+          adminCamTimer = setInterval(async () => {
+            if (!adminVideo.readyState || adminVideo.readyState < 2) return;
+            try {
+              const codes = await detector.detect(adminVideo);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                processAdminBarcodeVerification(codes[0].rawValue, 'barcode');
+              }
+            } catch (_) {}
+          }, 350);
+        } else {
+          scanFeedbackEl.textContent = 'Camera active. Use USB Barcode Scanner, enter digits, or Upload Image.';
+        }
+      } catch (_) {
+        scanFeedbackEl.style.color = '#fca5a5';
+        scanFeedbackEl.textContent = 'Camera access blocked. Please enter digits or Upload Image.';
+      }
+    });
+
+    async function decodeBarcodeFromUploadedImage(file) {
+      if ('BarcodeDetector' in window) {
+        try {
+          const detector = new BarcodeDetector({ formats: ['code_128', 'code_39', 'qr_code', 'ean_13', 'codabar', 'itf'] });
+          const bmp = await createImageBitmap(file);
+          const directRes = await detector.detect(bmp);
+          if (directRes && directRes.length > 0 && directRes[0].rawValue) {
+            return directRes[0].rawValue;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(600, bmp.width * 2);
+          canvas.height = Math.max(300, bmp.height * 2);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(bmp, 20, 20, canvas.width - 40, canvas.height - 40);
+          const scaledRes = await detector.detect(canvas);
+          if (scaledRes && scaledRes.length > 0 && scaledRes[0].rawValue) {
+            return scaledRes[0].rawValue;
+          }
+        } catch (_) {}
+      }
+
+      const fname = String(file.name || '');
+      const cardMatch = fname.match(/(?:st|nt|cpwla)[-_]?(\d{4,8})/i) || fname.match(/(\d{5,8})/);
+      if (cardMatch && cardMatch[1]) {
+        return cardMatch[1];
+      }
+      return '';
+    }
+
+    document.getElementById('adminBarcodeFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      scanFeedbackEl.style.color = '#bae6fd';
+      scanFeedbackEl.textContent = 'Reading uploaded barcode / QR image...';
+
+      const decoded = await decodeBarcodeFromUploadedImage(file);
+      if (decoded) {
+        processAdminBarcodeVerification(decoded, 'barcode');
+      } else {
+        scanFeedbackEl.style.color = '#fca5a5';
+        scanFeedbackEl.textContent = 'Image uploaded, but barcode pixels were unclear. Type just the 5-digit card number above to verify.';
+        barcodeInput.focus();
+      }
+      e.target.value = '';
+    });
+
+    // Big Image Lightbox + Download + Replace Photo
+    const lightboxBg = document.getElementById('imageLightboxBg');
+    let activePhotoTarget = null;
+
+    window.openBigImage = function (imgSrc, titleText, fileNameText, storeKey, recordId, fieldName, channelName) {
+      if (!imgSrc) return;
+      activePhotoTarget = storeKey && recordId && fieldName
+        ? { storeKey, id: recordId, field: fieldName, channel: channelName }
+        : null;
+      document.getElementById('lightboxTitle').textContent = titleText || 'Image Preview';
+      document.getElementById('lightboxImgEl').src = imgSrc;
+      const dl = document.getElementById('lightboxDownloadLink');
+      dl.href = imgSrc;
+      dl.download = fileNameText || 'cpwla-image.jpg';
+      lightboxBg.classList.add('active');
+    };
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      lightboxBg.classList.remove('active');
+    });
+
+    document.getElementById('replacePhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activePhotoTarget) return;
+      const compressed = await compressImageFile(file);
+      const list = readList(activePhotoTarget.storeKey);
+      const idx = list.findIndex(
+        (item) => (item.regId || item.officialId || item.id) === activePhotoTarget.id
+      );
+      if (idx >= 0 && compressed) {
+        list[idx][activePhotoTarget.field] = compressed;
+        writeList(activePhotoTarget.storeKey, list, activePhotoTarget.channel);
+        document.getElementById('lightboxImgEl').src = compressed;
+        document.getElementById('lightboxDownloadLink').href = compressed;
+        alert('Image updated successfully!');
+      }
+      e.target.value = '';
+    });
+
+    window.uploadAthleteAsset = async function (regId, fieldName, fileInput) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file);
+      const list = readList(REG_KEY);
+      const idx = list.findIndex((x) => x.regId === regId);
+      if (idx >= 0 && compressed) {
+        list[idx][fieldName] = compressed;
+        writeList(REG_KEY, list, REG_CHANNEL);
+      }
+      fileInput.value = '';
+    };
+
+    // Detail Modal Controls
+    const modalBg = document.getElementById('detailModalBg');
+    document.getElementById('closeDetailModalBtn').addEventListener('click', () => {
+      modalBg.classList.remove('active');
+    });
+
+    window.openAthleteDetails = function (regId) {
+      const r = readList(REG_KEY).find((x) => x.regId === regId);
+      if (!r) return;
+      const pPhoto = getAthletePassport(r);
+      const docs = getAthleteDocuments(r);
+      const spacedAadhaar = formatSpacedAadhaar(r.aadhaar);
+
+      document.getElementById('detailModalTitle').textContent = `${r.fullName} (${r.regId})`;
+      document.getElementById('detailModalContent').innerHTML = `
+        <div style="display:flex; gap:14px; align-items:center; margin-top:12px; flex-wrap:wrap;">
+          <img src="${pPhoto}" class="avatar-sm" style="width:94px; height:112px;" onclick="openBigImage('${pPhoto}','Passport Photo - ${r.fullName}','${r.regId}-passport.jpg','${REG_KEY}','${r.regId}','passportPhoto','${REG_CHANNEL}')" alt="Photo" />
+          <div>
+            <div style="font-size:1rem; font-weight:800;">${r.fullName}</div>
+            <div style="font-size:0.82rem; color:#137333; font-weight:700;">Card No.: ${r.cardNumber || 'Pending'} • Variant: ${r.cardVariant || 'State'}</div>
+            <div style="font-size:0.82rem; color:#083b8a; font-weight:700;">Login ID: ${r.email} | Password: ${r.password}</div>
+            ${r.weighInVerified ? `<div style="margin-top:4px;"><span class="pill-success">✓ Weigh-In Verified (${r.weighInVerifiedAt || ''})</span></div>` : ''}
+          </div>
+        </div>
+        <div class="detail-list">
+          <span class="k">Father's Name:</span><span class="v">${r.fatherName || '-'}</span>
+          <span class="k">Mother's Name:</span><span class="v">${r.motherName || '-'}</span>
+          <span class="k">Coach Name &amp; Phone:</span><span class="v">${r.coachName || '-'} (${r.coachPhone || '-'})</span>
+          <span class="k">DOB / Medical Age:</span><span class="v">${r.dobFormatted || r.dob || '-'} (${r.medicalAge || '-'})</span>
+          <span class="k">Gender / Category:</span><span class="v">${r.gender || '-'} / ${r.category || '-'}</span>
+          <span class="k">Phone:</span><span class="v">${r.phone || '-'}</span>
+          <span class="k">Aadhaar No.:</span><span class="v">${spacedAadhaar}</span>
+          <span class="k">Blood Group:</span><span class="v">${r.bloodGroup || '-'}</span>
+          <span class="k">Khelo India ID:</span><span class="v">${r.kheloIndiaId || '-'}</span>
+          <span class="k">District / City:</span><span class="v">${r.district || '-'} / ${r.city || '-'}</span>
+          <span class="k">Address:</span><span class="v">${r.addrLine1 || '-'}, ${r.addrLine2 || ''}, ${r.state || ''} - ${r.pincode || ''}</span>
+          <span class="k">Weigh-In Body Wt:</span><span class="v">${r.weighInBodyWeight || '-'}</span>
+          <span class="k">Purchase / Payment:</span><span class="v">${r.paymentStatus || 'Pending'} (Base ₹${r.baseAmount || 0} + GST ₹${r.gstAmount || 0} = ₹${Number(r.totalPayable || 0).toFixed(2)})</span>
+          <span class="k">Issued Date:</span><span class="v">${r.issuedDate || '-'}</span>
+        </div>
+        <div style="font-size:0.84rem; font-weight:800; margin:12px 0 6px; color:#0f1111;">Uploaded Personal Documents &amp; Medical Report (Click any image to view big &amp; download):</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px;">
+          ${
+            docs.length
+              ? docs
+                  .map(
+                    (d) => `
+                      <div style="border:1px solid #d5d9d9; border-radius:8px; padding:8px;">
+                        <small style="font-weight:700; display:block; margin-bottom:4px;">${d.label}</small>
+                        <img src="${d.src}" style="width:100%; height:125px; object-fit:cover; border-radius:6px; cursor:pointer;" onclick="openBigImage('${d.src}','${d.label} - ${r.fullName}','${r.regId}-${d.short}.jpg','${REG_KEY}','${r.regId}','${d.field}','${REG_CHANNEL}')" />
+                      </div>
+                    `
+                  )
+                  .join('')
+              : `<div style="font-size:0.8rem; color:#565959;">No personal document images uploaded yet.</div>`
+          }
+        </div>
+      `;
+      modalBg.classList.add('active');
+    };
+
+    window.approveAthletePayment = function (regId) {
+      const list = readList(REG_KEY);
+      const idx = list.findIndex((x) => x.regId === regId);
+      if (idx < 0) return;
+      const prefix = list[idx].cardVariant === 'National' ? 'NT-' : 'ST-';
+      list[idx].paymentStatus = 'Completed';
+      if (!list[idx].cardNumber) {
+        list[idx].cardNumber = `${prefix}${Math.floor(10000 + Math.random() * 90000)}`;
+      }
+      if (!list[idx].issuedDate) {
+        list[idx].issuedDate = new Date().toLocaleDateString('en-GB');
+      }
+      writeList(REG_KEY, list, REG_CHANNEL);
+    };
+
+    window.removeAthlete = function (regId) {
+      if (!confirm('Delete this athlete record?')) return;
+      writeList(REG_KEY, readList(REG_KEY).filter((x) => x.regId !== regId), REG_CHANNEL);
+    };
+
+    // Shift Role for Officials / Referees / TSR / Coach / Team Manager
+    window.shiftOfficialRole = function (officialId, newRole) {
+      const list = readList(COACH_KEY);
+      const idx = list.findIndex((x) => x.officialId === officialId);
+      if (idx < 0) return;
+      list[idx].role = newRole;
+      list[idx].specialization = `${newRole} (Shifted by Admin)`;
+      writeList(COACH_KEY, list, COACH_CHANNEL);
+    };
+
+    window.openOfficialDetails = function (officialId) {
+      const c = readList(COACH_KEY).find((x) => x.officialId === officialId);
+      if (!c) return;
+      const oPhoto = (c.photoUrl || c.passportPhoto || c.photo || '').trim() || fallbackPassportImg;
+      const oScanner = c.paymentScannerUrl || c.scannerUrl || c.paymentScanner || '';
+      const oCert = c.certificateUrl || c.certificate || '';
+      const spacedAadhaar = formatSpacedAadhaar(c.aadhaar);
+      document.getElementById('detailModalTitle').textContent = `${c.role || 'Official'} • ${c.fullName}`;
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="detail-list">
+          <span class="k">Official ID Number:</span><span class="v"><span class="official-id-chip">${c.officialId}</span></span>
+          <span class="k">Full Name:</span><span class="v">${c.fullName}</span>
+          <span class="k">Father's Name:</span><span class="v">${c.fatherName || '-'}</span>
+          <span class="k">Current Role:</span><span class="v">${c.role || '-'}</span>
+          <span class="k">Specialization:</span><span class="v">${c.specialization || '-'}</span>
+          <span class="k">Login ID:</span><span class="v">${c.email || '-'}</span>
+          <span class="k">Password:</span><span class="v">${c.password || '-'}</span>
+          <span class="k">Phone:</span><span class="v">${c.phone || '-'}</span>
+          <span class="k">Aadhaar No.:</span><span class="v">${spacedAadhaar}</span>
+          <span class="k">District / Unit:</span><span class="v">${c.district || '-'} • ${c.academy || '-'}</span>
+          <span class="k">UPI ID:</span><span class="v"><span class="upi-chip">${c.upiId || '-'}</span></span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px;">
+          <div>
+            <small style="font-weight:700;">Passport Size Photo</small>
+            <img src="${oPhoto}" style="width:100%; height:130px; object-fit:cover; border-radius:6px; margin-top:4px; cursor:pointer;" onclick="openBigImage('${oPhoto}','Passport Photo - ${c.fullName}','${c.officialId}-passport-photo.jpg','${COACH_KEY}','${c.officialId}','photoUrl','${COACH_CHANNEL}')" />
+          </div>
+          ${oCert ? `<div><small style="font-weight:700;">Certificate</small><img src="${oCert}" style="width:100%; height:130px; object-fit:cover; border-radius:6px; margin-top:4px; cursor:pointer;" onclick="openBigImage('${oCert}','Certificate - ${c.fullName}','${c.officialId}-cert.jpg')" /></div>` : ''}
+          <div>
+            <small style="font-weight:700;">Payment Scanner / QR</small>
+            ${
+              oScanner
+                ? `<img src="${oScanner}" style="width:100%; height:130px; object-fit:cover; border-radius:6px; margin-top:4px; cursor:pointer;" onclick="openBigImage('${oScanner}','Payment Scanner - ${c.fullName}','${c.officialId}-scanner.jpg')" />`
+                : `<div style="margin-top:6px; padding:14px; border:1px dashed #cbd5e1; border-radius:6px; font-size:0.78rem; color:#565959;">UPI: ${c.upiId || '-'}</div>`
+            }
+          </div>
+        </div>
+      `;
+      modalBg.classList.add('active');
+    };
+
+    window.removeOfficial = function (officialId) {
+      if (!confirm('Delete this record?')) return;
+      writeList(COACH_KEY, readList(COACH_KEY).filter((x) => x.officialId !== officialId), COACH_CHANNEL);
+    };
+
+    window.removeEntry = function (entryId) {
+      if (!confirm('Delete this tournament entry?')) return;
+      writeList(ENTRIES_KEY, readList(ENTRIES_KEY).filter((x) => x.entryId !== entryId), ENTRIES_CHANNEL);
+    };
+
+    window.removeCompetition = function (id) {
+      if (!confirm('Delete this competition?')) return;
+      writeList(COMP_KEY, readList(COMP_KEY).filter((x) => x.id !== id), COMP_CHANNEL);
+    };
+
+    document.getElementById('addCompForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const compObj = {
+        id: 'COMP-' + Math.floor(1000 + Math.random() * 9000),
+        title: document.getElementById('compTitleInput').value.trim(),
+        level: document.getElementById('compLevelInput').value,
+        status: document.getElementById('compStatusInput').value,
+        dates: document.getElementById('compDatesInput').value.trim(),
+        venue: document.getElementById('compVenueInput').value.trim(),
+        categories: document.getElementById('compCategoriesInput').value.trim(),
+        lastEntryDate: document.getElementById('compDeadlineInput').value.trim() || '-'
+      };
+      const list = readList(COMP_KEY);
+      list.unshift(compObj);
+      writeList(COMP_KEY, list, COMP_CHANNEL);
+      e.target.reset();
+      document.getElementById('compCategoriesInput').value = 'Sub-Junior, Youth, Junior & Senior (Men & Women)';
+    });
+
+    document.getElementById('addGalleryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('galleryFileInput').files && document.getElementById('galleryFileInput').files[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, 850, 0.72);
+      const item = {
+        id: 'GAL-' + Date.now(),
+        caption: document.getElementById('galleryCaptionInput').value.trim(),
+        tag: document.getElementById('galleryTagInput').value.trim(),
+        imageUrl: compressed,
+        addedAt: new Date().toLocaleString()
+      };
+      const list = readList(GALLERY_KEY);
+      list.unshift(item);
+      writeList(GALLERY_KEY, list, GALLERY_CHANNEL);
+      e.target.reset();
+    });
+
+    window.removeGalleryItem = function (id) {
+      writeList(GALLERY_KEY, readList(GALLERY_KEY).filter((x) => x.id !== id), GALLERY_CHANNEL);
+    };
+
+    window.removeInquiry = function (id) {
+      writeList(INQUIRIES_KEY, readList(INQUIRIES_KEY).filter((x) => x.id !== id), null);
+    };
+
+    document.getElementById('vaultUploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('vaultFileInput').files && document.getElementById('vaultFileInput').files[0];
+      if (!file) return;
+      const isImg = (file.type || '').startsWith('image/');
+      const dataPayload = isImg
+        ? await compressImageFile(file, 850, 0.72)
+        : await new Promise((res) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.readAsDataURL(file);
+          });
+      const item = {
+        id: 'VAULT-' + Date.now(),
+        title: document.getElementById('vaultTitleInput').value.trim(),
+        category: document.getElementById('vaultCategoryInput').value,
+        fileName: file.name,
+        mimeType: file.type || 'application/octet-stream',
+        sizeKB: Math.max(1, Math.round(file.size / 1024)),
+        uploadedAt: new Date().toLocaleString(),
+        dataUrl: dataPayload
+      };
+      const list = readList(VAULT_KEY);
+      list.unshift(item);
+      writeList(VAULT_KEY, list, null);
+      e.target.reset();
+    });
+
+    window.removeVaultItem = function (id) {
+      writeList(VAULT_KEY, readList(VAULT_KEY).filter((x) => x.id !== id), null);
+    };
+
+    const allRolesList = ['Official', 'Referee', 'TSR', 'Coach', 'Team Manager'];
+
+    function renderAll() {
+      const athletes = readList(REG_KEY);
+      const officials = readList(COACH_KEY);
+      const entries = readList(ENTRIES_KEY);
+      const comps = readList(COMP_KEY);
+      const gallery = readList(GALLERY_KEY);
+      const inquiries = readList(INQUIRIES_KEY);
+      const vault = readList(VAULT_KEY);
+      const verifiedCount = athletes.filter((a) => a.weighInVerified).length;
+
+      document.getElementById('statAthletes').textContent = athletes.length;
+      document.getElementById('statVerified').textContent = verifiedCount;
+      document.getElementById('statOfficials').textContent = officials.length;
+      document.getElementById('statPurchases').textContent = athletes.length;
+      document.getElementById('statEntries').textContent = entries.length;
+      document.getElementById('statCompetitions').textContent = comps.length;
+      document.getElementById('statVault').textContent = vault.length;
+
+      document.getElementById('badgeVerified').textContent = verifiedCount;
+      document.getElementById('badgeAthletes').textContent = athletes.length;
+      document.getElementById('badgeOfficials').textContent = officials.length;
+      document.getElementById('badgePurchases').textContent = athletes.length;
+      document.getElementById('badgeEntries').textContent = entries.length;
+      document.getElementById('badgeCompetitions').textContent = comps.length;
+      document.getElementById('badgeGallery').textContent = gallery.length;
+      document.getElementById('badgeInquiries').textContent = inquiries.length;
+      document.getElementById('badgeVault').textContent = vault.length;
+
+      const q = (document.getElementById('globalSearchInput').value || '').trim().toLowerCase();
+      const filteredAthletes = athletes.filter(
+        (r) =>
+          !q ||
+          (r.fullName && r.fullName.toLowerCase().includes(q)) ||
+          (r.email && r.email.toLowerCase().includes(q)) ||
+          (r.cardNumber && r.cardNumber.toLowerCase().includes(q)) ||
+          (r.regId && r.regId.toLowerCase().includes(q))
+      );
+
+      document.getElementById('athletesTableBody').innerHTML = filteredAthletes.length
+        ? filteredAthletes
+            .map((r) => {
+              const pPhoto = getAthletePassport(r);
+              const docs = getAthleteDocuments(r);
+              const docChipsHtml = docs.length
+                ? `<div class="doc-mini-strip">${docs
+                    .map(
+                      (d) =>
+                        `<span class="doc-mini-chip" title="Click to view ${d.label}" onclick="openBigImage('${d.src}','${d.label} - ${r.fullName}','${r.regId}-${d.short}.jpg','${REG_KEY}','${r.regId}','${d.field}','${REG_CHANNEL}')">📄 ${d.short}</span>`
+                    )
+                    .join('')}</div>`
+                : `<div style="font-size:0.7rem; color:#565959; margin-top:4px;">No docs attached</div>`;
+
+              return `
+                <tr>
+                  <td>
+                    <img src="${pPhoto}" class="avatar-sm" title="Passport Photo — Click to view big / download / update" onclick="openBigImage('${pPhoto}','Passport Photo - ${r.fullName}','${r.regId}-passport.jpg','${REG_KEY}','${r.regId}','passportPhoto','${REG_CHANNEL}')" alt="Passport Photo" />
+                    <label class="btn-sm" style="margin-top:4px; cursor:pointer;">
+                      ↻ Photo
+                      <input type="file" accept="image/*" style="display:none;" onchange="uploadAthleteAsset('${r.regId}','passportPhoto',this)" />
+                    </label>
+                    ${docChipsHtml}
+                  </td>
+                  <td><strong>${r.regId || '-'}</strong></td>
+                  <td>
+                    <strong>${r.fullName || '-'}</strong><br />
+                    <small style="color:#565959;">${r.district || '-'} • ${r.category || '-'}</small>
+                  </td>
+                  <td>
+                    <div><strong>ID:</strong> ${r.email || '-'}</div>
+                    <div><strong>Pass:</strong> <strong>${r.password || '-'}</strong></div>
+                  </td>
+                  <td><strong>${r.cardNumber || 'Pending'}</strong></td>
+                  <td>
+                    <div>${r.cardVariant || 'State'}</div>
+                    <small style="color:#565959;">₹${Number(r.totalPayable || 0).toFixed(2)}</small>
+                    ${r.weighInBodyWeight ? `<div style="font-size:0.74rem; font-weight:800; color:#0284c7; margin-top:2px;">Wt: ${r.weighInBodyWeight}</div>` : ''}
+                  </td>
+                  <td>${r.medicalAge || '-'}</td>
+                  <td>
+                    <span class="${r.paymentStatus === 'Completed' ? 'pill-success' : 'pill-pending'}">${r.paymentStatus || 'Pending'}</span>
+                    ${r.weighInVerified ? `<div style="margin-top:4px;"><span class="pill-success">✓ Weigh-In Verified</span></div>` : ''}
+                  </td>
+                  <td>
+                    <button type="button" class="btn-sm" onclick="openAthleteDetails('${r.regId}')">Details (${docs.length})</button>
+                    ${r.paymentStatus !== 'Completed' ? `<button type="button" class="btn-sm" onclick="approveAthletePayment('${r.regId}')">Issue Card</button>` : ''}
+                    <button type="button" class="btn-sm btn-danger-sm" onclick="removeAthlete('${r.regId}')">Delete</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('')
+        : `<tr><td colspan="9" style="text-align:center; color:#565959; padding:20px;">No athlete registrations found.</td></tr>`;
+
+      const filteredOfficials = officials.filter(
+        (c) =>
+          !q ||
+          (c.fullName && c.fullName.toLowerCase().includes(q)) ||
+          (c.officialId && c.officialId.toLowerCase().includes(q)) ||
+          (c.role && c.role.toLowerCase().includes(q)) ||
+          (c.upiId && c.upiId.toLowerCase().includes(q)) ||
+          (c.email && c.email.toLowerCase().includes(q))
+      );
+
+      document.getElementById('officialsTableBody').innerHTML = filteredOfficials.length
+        ? filteredOfficials
+            .map((c) => {
+              const optionsHtml = allRolesList
+                .map((rl) => `<option value="${rl}" ${c.role === rl ? 'selected' : ''}>${rl}</option>`)
+                .join('');
+              const passportSrc = (c.photoUrl || c.passportPhoto || c.photo || '').trim() || fallbackPassportImg;
+              const scannerSrc = c.paymentScannerUrl || c.scannerUrl || c.paymentScanner || '';
+              return `
+                <tr>
+                  <td>
+                    <img src="${passportSrc}" class="avatar-sm" title="Passport Size Photo — Click to view big / download / update" onclick="openBigImage('${passportSrc}','Passport Photo - ${c.fullName}','${c.officialId}-passport.jpg','${COACH_KEY}','${c.officialId}','photoUrl','${COACH_CHANNEL}')" alt="Passport Photo" />
+                  </td>
+                  <td>
+                    <span class="official-id-chip">${c.officialId || '-'}</span><br />
+                    <small style="color:#565959;">Issued: ${c.issuedDate || '-'}</small>
+                  </td>
+                  <td>
+                    <strong>${c.fullName || '-'}</strong><br />
+                    <select class="role-shift-select" onchange="shiftOfficialRole('${c.officialId}', this.value)">
+                      ${optionsHtml}
+                    </select>
+                  </td>
+                  <td>${c.specialization || '-'}</td>
+                  <td>
+                    <div><strong>ID:</strong> ${c.email || '-'}</div>
+                    <div><strong>Pass:</strong> <strong>${c.password || '-'}</strong></div>
+                  </td>
+                  <td>
+                    <span class="upi-chip">UPI: ${c.upiId || '-'}</span>
+                    ${
+                      scannerSrc
+                        ? `<img src="${scannerSrc}" class="scanner-thumb" title="Payment Scanner — Click to view big / download" onclick="openBigImage('${scannerSrc}','Payment Scanner - ${c.fullName}','${c.officialId}-scanner.jpg')" alt="Payment Scanner" />`
+                        : `<div style="font-size:0.72rem; color:#565959; margin-top:4px;">Scanner: Not uploaded</div>`
+                    }
+                  </td>
+                  <td>${c.district || '-'} • ${c.academy || '-'}</td>
+                  <td>
+                    <button type="button" class="btn-sm" onclick="openOfficialDetails('${c.officialId}')">Details</button>
+                    <button type="button" class="btn-sm btn-danger-sm" onclick="removeOfficial('${c.officialId}')">Delete</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('')
+        : `<tr><td colspan="8" style="text-align:center; color:#565959; padding:20px;">No official / referee / TSR / coach / team manager records found.</td></tr>`;
+
+      document.getElementById('purchasesTableBody').innerHTML = athletes.length
+        ? athletes
+            .map(
+              (r) => `
+              <tr>
+                <td><strong>${r.invoiceNo || r.regId || '-'}</strong></td>
+                <td><strong>${r.fullName || '-'}</strong></td>
+                <td><strong>${r.cardVariant || 'State'} Card</strong></td>
+                <td><strong>${r.cardNumber || 'Pending'}</strong></td>
+                <td>Base ₹${r.baseAmount || 300} + GST ₹${r.gstAmount || 54}</td>
+                <td><strong>₹${Number(r.totalPayable || 354).toFixed(2)}</strong></td>
+                <td><span class="${r.paymentStatus === 'Completed' ? 'pill-success' : 'pill-pending'}">${r.paymentStatus || 'Pending'}</span></td>
+                <td>
+                  ${r.paymentStatus !== 'Completed' ? `<button type="button" class="btn-sm" onclick="approveAthletePayment('${r.regId}')">Mark Paid</button>` : '<span style="font-size:0.76rem; color:#137333; font-weight:700;">Paid</span>'}
+                </td>
+              </tr>
+            `
+            )
+            .join('')
+        : `<tr><td colspan="8" style="text-align:center; color:#565959; padding:20px;">No card purchases yet.</td></tr>`;
+
+      document.getElementById('entriesTableBody').innerHTML = entries.length
+        ? entries
+            .map(
+              (en) => `
+              <tr>
+                <td><strong>${en.entryId}</strong></td>
+                <td>${en.tournament}</td>
+                <td>
+                  <strong>${en.athleteName}</strong><br />
+                  <small style="color:#565959;">Card/ID: ${en.regCardNo} • ${en.district}</small>
+                </td>
+                <td>${en.ageCategory} • ${en.gender} • <strong>${en.weightClass}</strong></td>
+                <td><strong>${en.entryTotal}</strong></td>
+                <td>${en.coachName} (${en.coachPhone})</td>
+                <td><span class="pill-success">${en.status || 'Submitted'}</span></td>
+                <td><button type="button" class="btn-sm btn-danger-sm" onclick="removeEntry('${en.entryId}')">Delete</button></td>
+              </tr>
+            `
+            )
+            .join('')
+        : `<tr><td colspan="8" style="text-align:center; color:#565959; padding:20px;">No tournament entries submitted yet.</td></tr>`;
+
+      document.getElementById('competitionsTableBody').innerHTML = comps.length
+        ? comps
+            .map(
+              (cp) => `
+              <tr>
+                <td><strong>${cp.id}</strong></td>
+                <td><strong>${cp.title}</strong></td>
+                <td>${cp.level}</td>
+                <td><span class="pill-success">${cp.status}</span></td>
+                <td>${cp.dates}</td>
+                <td>${cp.venue}</td>
+                <td>${cp.lastEntryDate || '-'}</td>
+                <td><button type="button" class="btn-sm btn-danger-sm" onclick="removeCompetition('${cp.id}')">Delete</button></td>
+              </tr>
+            `
+            )
+            .join('')
+        : `<tr><td colspan="8" style="text-align:center; color:#565959; padding:20px;">No competitions added yet.</td></tr>`;
+
+      document.getElementById('galleryGridBox').innerHTML = gallery.length
+        ? gallery
+            .map(
+              (g) => `
+              <div class="media-tile">
+                <div>
+                  <img src="${g.imageUrl}" alt="${g.caption}" onclick="openBigImage('${g.imageUrl}','${g.caption}','${g.id}.jpg')" />
+                  <div style="font-weight:700; margin-top:8px;">${g.caption}</div>
+                  <div style="font-size:0.75rem; color:#565959;">${g.tag || 'Gallery'} • ${g.addedAt || ''}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <a href="${g.imageUrl}" download="${g.id}.jpg" class="btn-sm">⬇ Download</a>
+                  <button type="button" class="btn-sm btn-danger-sm" onclick="removeGalleryItem('${g.id}')">Delete</button>
+                </div>
+              </div>
+            `
+            )
+            .join('')
+        : `<div style="color:#565959;">No gallery photos uploaded yet.</div>`;
+
+      document.getElementById('inquiriesTableBody').innerHTML = inquiries.length
+        ? inquiries
+            .map(
+              (inq) => `
+              <tr>
+                <td><strong>${inq.id || '-'}</strong></td>
+                <td><strong>${inq.name || '-'}</strong></td>
+                <td>${inq.city || '-'} • ${inq.address || '-'}</td>
+                <td>${inq.phone || '-'}<br /><small style="color:#565959;">${inq.email || '-'}</small></td>
+                <td><strong>${inq.subject || '-'}</strong></td>
+                <td>${inq.message || '-'}</td>
+                <td><small>${inq.submittedAt || '-'}</small></td>
+                <td><button type="button" class="btn-sm btn-danger-sm" onclick="removeInquiry('${inq.id}')">Delete</button></td>
+              </tr>
+            `
+            )
+            .join('')
+        : `<tr><td colspan="8" style="text-align:center; color:#565959; padding:20px;">No Get In Touch inquiries yet.</td></tr>`;
+
+      document.getElementById('vaultGridBox').innerHTML = vault.length
+        ? vault
+            .map((v) => {
+              const isImg = (v.mimeType || '').startsWith('image/');
+              return `
+                <div class="media-tile">
+                  <div>
+                    ${
+                      isImg
+                        ? `<img src="${v.dataUrl}" alt="${v.title}" onclick="openBigImage('${v.dataUrl}','${v.title}','${v.fileName}')" />`
+                        : `<div style="height:140px; display:flex; align-items:center; justify-content:center; background:#f0f2f2; border-radius:6px; font-weight:700; padding:8px; text-align:center;">📄 ${v.fileName}</div>`
+                    }
+                    <div style="font-weight:700; margin-top:8px;">${v.title}</div>
+                    <div style="font-size:0.75rem; color:#565959;">${v.category} • ${v.sizeKB} KB</div>
+                    <div style="font-size:0.72rem; color:#565959;">${v.uploadedAt}</div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <a href="${v.dataUrl}" download="${v.fileName}" class="btn-sm">⬇ Download</a>
+                    <button type="button" class="btn-sm btn-danger-sm" onclick="removeVaultItem('${v.id}')">Delete</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')
+        : `<div style="color:#565959;">No files uploaded in the vault yet.</div>`;
+    }
+
+    document.getElementById('globalSearchInput').addEventListener('input', renderAll);
+    populateSettingsInputs();
+    renderAll();
+
+    const justRegisteredOfficialId = sessionStorage.getItem('cpwla_last_registered_official_id');
+    if (justRegisteredOfficialId) {
+      activateSection('officials');
+    }
+
+    window.addEventListener('storage', renderAll);
+    if ('BroadcastChannel' in window) {
+      [COMP_CHANNEL, REG_CHANNEL, COACH_CHANNEL, ENTRIES_CHANNEL, GALLERY_CHANNEL].forEach((ch) => {
+        const bc = new BroadcastChannel(ch);
+        bc.onmessage = (ev) => {
+          renderAll();
+          if (ch === COACH_CHANNEL && ev && ev.data && ev.data.type === 'coach_registered') {
+            activateSection('officials');
+          }
+        };
+      });
+    }
+    setInterval(renderAll, 1500);
+  </script>
+</body>
+</html>

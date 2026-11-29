@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chhattisgarh Pradesh Weightlifting Association (CPWLA)</title>
+
+  <!-- Official Logo Favicon -->
+  <link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #090b14;
+      --surface: #111526;
+      --surface-elevated: #171c33;
+      --surface-glass: rgba(25, 29, 58, 0.72);
+      --nav-gradient: linear-gradient(90deg, #6e6c96 0%, #3a3276 48%, #241b5e 100%);
+      --crimson: #c62828;
+      --crimson-bright: #ef4444;
+      --paddy-green: #2e7d32;
+      --gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Crisp rendering for official logo across all sizes */
+    .logo-crisp {
+      background: #ffffff;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* ================= TOP AFFILIATION BAR ================= */
+    .top-strip {
+      background: #06080f;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .top-strip span strong {
+      color: #ffffff;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .top-links a:hover {
+      color: var(--crimson-bright);
+    }
+
+    /* ================= MAIN HEADER & NAVIGATION ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-gradient);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .navbar {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2px solid #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.03rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      padding: 10px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #ffd54f;
+    }
+
+    .chevron {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      fill: none;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover .chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: #17143b;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 3px solid var(--crimson-bright);
+      border-radius: 10px;
+      padding: 8px 0;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 1100;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: background 0.2s, padding-left 0.2s, color 0.2s;
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding-left: 24px;
+    }
+
+    .btn-signin {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      background: rgba(20, 16, 60, 0.55);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 8px 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-signin:hover {
+      background: #ffffff;
+      color: #241b5e;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      padding: 72px 5% 84px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(198, 40, 40, 0.22), transparent 42%),
+        radial-gradient(circle at 12% 75%, rgba(46, 125, 50, 0.18), transparent 45%),
+        linear-gradient(180deg, #11152c 0%, #090b14 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(198, 40, 40, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h2 span {
+      color: var(--crimson-bright);
+    }
+
+    .hero p.lead {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--crimson-bright);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(198, 40, 40, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.22s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+
+    .hero-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-card img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      padding: 5px;
+      border: 3px solid var(--crimson);
+      margin-bottom: 18px;
+    }
+
+    .hero-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SHARED SECTION STYLING ================= */
+    .section {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 68px 5%;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-header h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-header p.sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .section-header a.view-all {
+      color: var(--crimson-bright);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* ================= QUICK PORTAL CARDS ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--crimson-bright);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(46, 125, 50, 0.22);
+      color: #86efac;
+      margin-bottom: 14px;
+    }
+
+    .card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffd54f;
+    }
+
+    /* ================= PHOTO GALLERY & FILTER CHIPS ================= */
+    .gallery-wrapper {
+      background: linear-gradient(180deg, rgba(17, 21, 38, 0.6) 0%, rgba(9, 11, 20, 0.9) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(46, 125, 50, 0.2);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    .btn-admin-gallery {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #241b5e;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gallery-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      color: #ffffff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 16 / 11;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(to top, rgba(6, 8, 15, 0.95), rgba(6, 8, 15, 0.45), transparent);
+    }
+
+    .gallery-caption span {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #ffd54f;
+      letter-spacing: 0.5px;
+    }
+
+    .gallery-caption h5 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* ================= OUR SPONSORS & INSTITUTIONAL PARTNERS (CPWLA ONLY) ================= */
+    .sponsors-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 55%),
+        var(--bg-dark);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sponsors-header-center {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .sponsors-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ffd54f;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .sponsors-header-center h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .sponsors-header-center p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .sponsors-grid {
+      display: flex;
+      justify-content: center;
+    }
+
+    .sponsor-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(165deg, rgba(23, 28, 51, 0.95) 0%, rgba(13, 17, 32, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .sponsor-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--crimson-bright), #ffd54f, var(--paddy-green));
+    }
+
+    .sponsor-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 213, 79, 0.6);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .sponsor-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #1a203c;
+      border: 2px solid rgba(255, 213, 79, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sponsor-badge img {
+      width: 100%;
+      height: 100%;
+      padding: 3px;
+      border-radius: 50%;
+    }
+
+    .sponsor-info h5 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .sponsor-info span {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #ffd54f;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ================= SUBSCRIBE TO NEWSLETTER ================= */
+    .newsletter-section {
+      padding: 64px 5%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .newsletter-box {
+      background: linear-gradient(135deg, #241b5e 0%, #3a3276 55%, #7f1d1d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .newsletter-box h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.85rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .newsletter-box p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(9, 11, 20, 0.65);
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .newsletter-form input:focus {
+      border-color: #ffd54f;
+    }
+
+    .newsletter-form button {
+      padding: 14px 26px;
+      border-radius: 10px;
+      border: none;
+      background: #ffffff;
+      color: #1e1654;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .newsletter-form button:hover {
+      background: #ffd54f;
+      color: #090b14;
+    }
+
+    .newsletter-status {
+      width: 100%;
+      font-size: 0.85rem;
+      color: #86efac;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ================= FULL OFFICIAL FOOTER ================= */
+    footer {
+      background: #06080f;
+      border-top: 1px solid var(--border-subtle);
+      padding: 56px 5% 24px;
+    }
+
+    .footer-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2px solid var(--crimson);
+    }
+
+    .footer-grid h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .footer-grid p,
+    .footer-grid li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      list-style: none;
+      margin-bottom: 9px;
+    }
+
+    .footer-grid a:hover {
+      color: #ffd54f;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .social-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .social-pill:hover {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ================= FLOATING CHATBOT & GET IN TOUCH FORM ================= */
+    .chatbot-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--crimson) 0%, #241b5e 100%);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 12px 20px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .chatbot-launcher:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(198, 40, 40, 0.55);
+    }
+
+    .chatbot-launcher svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .chatbot-launcher span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.5px;
+    }
+
+    .chatbot-window {
+      position: fixed;
+      right: 24px;
+      bottom: 86px;
+      width: 390px;
+      max-width: calc(100vw - 32px);
+      max-height: 84vh;
+      background: #12162b;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      z-index: 2001;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popUp 0.25s ease;
+    }
+
+    .chatbot-window.active {
+      display: flex;
+    }
+
+    @keyframes popUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .chat-header {
+      background: var(--nav-gradient);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-header-info img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    .chat-header-info h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .chat-header-info small {
+      font-size: 0.74rem;
+      color: #86efac;
+    }
+
+    .chat-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .chat-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bot-bubble {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 14px;
+      border-radius: 12px 12px 12px 4px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .quick-lookup-box {
+      background: rgba(23, 28, 51, 0.9);
+      border: 1px solid rgba(255, 213, 79, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .quick-lookup-box h5 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.96rem;
+      color: #ffd54f;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .quick-lookup-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .quick-lookup-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0b0e1a;
+      color: #ffffff;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .quick-lookup-row button {
+      background: var(--paddy-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .quick-lookup-result {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      line-height: 1.4;
+    }
+
+    .get-in-touch-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(9, 11, 20, 0.55);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .get-in-touch-form h5 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      color: #ffd54f;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #181d36;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--crimson-bright);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-submit-chat {
+      background: var(--crimson);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-submit-chat:hover {
+      background: var(--crimson-bright);
+    }
+
+    .chat-feedback {
+      font-size: 0.82rem;
+      color: #86efac;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    /* ================= MODAL OVERLAY & GALLERY LIGHTBOX ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.86);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #141930;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-box h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .lightbox-modal-box {
+      background: #141930;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-modal-box img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 10px;
+      margin: 10px 0;
+      background: #090b14;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1180px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        background: #1b1647;
+        padding: 16px 24px 24px;
+        gap: 6px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        background: rgba(0, 0, 0, 0.25);
+        box-shadow: none;
+        margin-top: 4px;
+      }
+
+      .nav-item.open .dropdown {
+        display: block;
+      }
+
+      .btn-signin {
+        margin-top: 10px;
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .newsletter-box,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-strip {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+      .newsletter-box {
+        padding: 28px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Official Strip -->
+  <div class="top-strip">
+    <span>Affiliated to <strong>Indian Weightlifting Federation (IWLF)</strong> &amp; Chhattisgarh Olympic Association</span>
+    <div class="top-links">
+      <a href="CPWA-Certificate.html">Verify Certificate</a>
+      <a href="registration.html">Athlete ID</a>
+      <a href="login.html" style="display: none;">Official / Admin Login</a>
+    </div>
+  </div>
+
+  <!-- Main Header with Logo & Dropdown Menu -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="Chhattisgarh Pradesh Weightlifting Association Logo" class="brand-logo logo-crisp" />
+        <div class="brand-text">
+          <h1>Chhattisgarh Pradesh Weightlifting Association</h1>
+          <p>छत्तीसगढ़ प्रदेश भारोत्तोलन संघ • Official Portal</p>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">
+            About us
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="about.html">Association Profile</a>
+            <a href="committee.html">Executive Committee</a>
+            <a href="districts.html">Affiliated District Units</a>
+            <a href="technical-officials.html">Technical Officials &amp; Referees</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="results.html" class="nav-link">
+            Result
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="results.html">State Championship Results</a>
+            <a href="records.html">Chhattisgarh State Records</a>
+            <a href="CPWA-Certificate.html">Certificate Verification</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="camps.html" class="nav-link">
+            National Camps
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="camps.html">State Coaching Camps</a>
+            <a href="national-campers.html">Selected National Campers</a>
+            <a href="khelo-india.html">Khelo India Centres (CG)</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="awardees.html" class="nav-link">
+            Awardees
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="awardees.html">Shaheed Rajeev Pandey Awardees</a>
+            <a href="national-medalists.html">National &amp; Khelo India Medalists</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="documents.html" class="nav-link">
+            Documents
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="documents.html">Circulars &amp; Notices</a>
+            <a href="rules.html">IWLF / IWF Technical Rules</a>
+            <a href="anti-doping.html">NADA Anti-Doping Guidelines</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="news.html" class="nav-link">News</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="competitions.html" class="nav-link">Competitions</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="registration.html" class="nav-link">
+            Registration
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="registration.html">New Athlete Registration</a>
+            <a href="tournament-entry.html">Tournament Entry Form</a>
+            <a href="coach-registration.html">Coach &amp; Referee Registration</a>
+          </div>
+        </li>
+
+        <li>
+          <a href="login.html" class="btn-signin">SIGN IN</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="badge">● Official Governing Body for Weightlifting in Chhattisgarh</div>
+        <h2>Strength, Discipline &amp; <span>Olympic Glory</span> for Chhattisgarh</h2>
+        <p class="lead">
+          Welcome to the official digital platform of Chhattisgarh Pradesh Weightlifting Association. Access state tournament schedules, online athlete registration, live competition results, and verified digital certificates.
+        </p>
+        <div class="hero-actions">
+          <a href="registration.html" class="btn-primary">Athlete Registration</a>
+          <a href="CPWA-Certificate.html" class="btn-outline">Verify Certificate</a>
+          <a href="competitions.html" class="btn-outline">Upcoming Competitions</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Official Emblem" class="logo-crisp" />
+        <h3>छत्तीसगढ़ प्रदेश भारोत्तोलन संघ</h3>
+        <p>Recognized by Indian Weightlifting Federation (IWLF) &amp; Dept. of Sports and Youth Welfare, Govt. of Chhattisgarh</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Portals & Upcoming Events -->
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <h3>Quick Services &amp; Announcements</h3>
+        <p class="sub">Direct digital access for athletes, coaches, and district secretaries</p>
+      </div>
+      <a href="news.html" class="view-all">View All Updates &rarr;</a>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-tag">Upcoming Tournament</span>
+        <h4>Asmita Khelo India West Zone Weightlifting</h4>
+        <p>18–22 December 2026 • Raipur, Chhattisgarh. Check session timings, weight categories, and entry guidelines.</p>
+        <a href="competitions.html" class="card-link">View Schedule &amp; Circular &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Digital Verification</span>
+        <h4>Athlete Certificate Portal</h4>
+        <p>Search and download verified state championship participation and merit certificates using Registration ID.</p>
+        <a href="CPWA-Certificate.html" class="card-link">Open Verification Portal &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">2026–27 Season</span>
+        <h4>Online Athlete &amp; District Entry</h4>
+        <p>Register players for Youth, Junior, and Senior State Weightlifting Championships across all districts.</p>
+        <a href="registration.html" class="card-link">Register Now &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Results &amp; Records</span>
+        <h4>State Results &amp; Lifting Records</h4>
+        <p>Browse official Snatch, Clean &amp; Jerk, and Total records across Men &amp; Women bodyweight categories.</p>
+        <a href="results.html" class="card-link">Explore Results &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHOTO GALLERY ================= -->
+  <section class="gallery-wrapper" id="gallerySection">
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <h3>Championship Photo Gallery</h3>
+          <p class="sub">Highlights from State Championships, Khelo India Leagues &amp; Technical Workshops</p>
+        </div>
+        <div class="gallery-controls">
+          <span class="sync-pill" id="gallerySyncStatus">● Live Gallery Feed</span>
+          <button type="button" class="btn-admin-gallery" id="openAdminGalleryBtn" style="display: none;">+ Admin Add Photo</button>
+          <a href="login.html" class="view-all" style="display: none;">Admin Panel &rarr;</a>
+        </div>
+      </div>
+
+      <div class="gallery-filter-bar" id="galleryFilterBar">
+        <button type="button" class="filter-chip active" data-filter="ALL">All Highlights</button>
+        <button type="button" class="filter-chip" data-filter="STATE">State Meet</button>
+        <button type="button" class="filter-chip" data-filter="KHELO">Khelo India</button>
+        <button type="button" class="filter-chip" data-filter="AWARDEES">Awardees</button>
+        <button type="button" class="filter-chip" data-filter="TECHNICAL">Technical Panel</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Dynamically rendered from storage / default official gallery -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OUR SPONSORS & INSTITUTIONAL PARTNERS (CPWLA ONLY) ================= -->
+  <section class="sponsors-section" id="sponsorsSection">
+    <div class="section">
+      <div class="sponsors-header-center">
+        <span class="sponsors-kicker">Official Backing &amp; Affiliation</span>
+        <h3>Our Sponsors &amp; Institutional Partners</h3>
+        <p>Chhattisgarh Pradesh Weightlifting Association (CPWLA)</p>
+      </div>
+
+      <div class="sponsors-grid">
+        <div class="sponsor-card">
+          <div class="sponsor-badge">
+            <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA" class="logo-crisp" />
+          </div>
+          <div class="sponsor-info">
+            <h5>CPWLA</h5>
+            <span>Chhattisgarh Pradesh Weightlifting Association</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUBSCRIBE TO NEWSLETTER ================= -->
+  <section class="newsletter-section">
+    <div class="newsletter-box">
+      <div>
+        <h3>Subscribe to Official Newsletter</h3>
+        <p>Get instant email alerts for State Championship circulars, selection trials, weigh-in schedules, and official results.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required />
+        <button type="submit">SUBSCRIBE</button>
+        <div class="newsletter-status" id="newsletterStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FULL OFFICIAL FOOTER ================= -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+          <div>
+            <h4 style="margin-bottom: 2px;">CPWLA Chhattisgarh</h4>
+            <span style="font-size: 0.78rem; color: #94a3b8;">छत्तीसगढ़ प्रदेश भारोत्तोलन संघ</span>
+          </div>
+        </div>
+        <p>Official state governing body promoting Olympic Weightlifting across all districts of Chhattisgarh and nurturing national and international medalists.</p>
+        <div class="social-row">
+          <a href="news.html" class="social-pill">Instagram</a>
+          <a href="news.html" class="social-pill">YouTube</a>
+          <a href="news.html" class="social-pill">Facebook</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="about.html">About Association</a></li>
+          <li><a href="committee.html">Executive Committee</a></li>
+          <li><a href="competitions.html">Competition Calendar</a></li>
+          <li><a href="documents.html">Circulars &amp; Rules</a></li>
+          <li><a href="awardees.html">State Awardees</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Athlete &amp; Official Portals</h4>
+        <ul>
+          <li><a href="registration.html">New Athlete Registration</a></li>
+          <li><a href="CPWA-Certificate.html">Certificate Verification</a></li>
+          <li><a href="results.html">Championship Results</a></li>
+          <li><a href="camps.html">National Coaching Camps</a></li>
+          <li style="display: none;"><a href="login.html">Admin / TSR Sign In</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Secretariat &amp; Contact</h4>
+        <p><strong>Headquarters:</strong> Raipur, Chhattisgarh, India</p>
+        <p><strong>Affiliated To:</strong> Indian Weightlifting Federation (IWLF)</p>
+        <p><strong>Helpdesk:</strong> Use the bottom-right <em>Get In Touch</em> assistant for direct district or athlete queries.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chhattisgarh Pradesh Weightlifting Association (CPWLA). All Rights Reserved.</span>
+      <span><a href="documents.html">Anti-Doping Policy</a> &bull; <a href="login.html" style="display: none;">Admin Portal</a></span>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING CHATBOT BUTTON (BOTTOM RIGHT) ================= -->
+  <button type="button" class="chatbot-launcher" id="chatLauncher" aria-label="Open Get In Touch Chat">
+    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+    <span>Get In Touch</span>
+  </button>
+
+  <!-- ================= CHATBOT POPUP WINDOW WITH QUICK STATUS & GET IN TOUCH FORM ================= -->
+  <div class="chatbot-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Support" class="logo-crisp" />
+        <div>
+          <h4>CPWLA Helpdesk Assistant</h4>
+          <small>● Online • Chhattisgarh Weightlifting</small>
+        </div>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close Chat">&times;</button>
+    </div>
+
+    <div class="chat-body">
+      <div class="bot-bubble">
+        Namaste! Welcome to <strong>Chhattisgarh Pradesh Weightlifting Association</strong>. Check your ID/Card status below or send a <strong>Get In Touch</strong> message.
+      </div>
+
+      <div class="quick-lookup-box">
+        <h5>Quick Athlete / Card Status Check</h5>
+        <div class="quick-lookup-row">
+          <input type="text" id="quickStatusInput" placeholder="Card No. / Reg ID / Email" />
+          <button type="button" id="quickStatusCheckBtn">Check</button>
+        </div>
+        <div class="quick-lookup-result" id="quickStatusResult"></div>
+      </div>
+
+      <form class="get-in-touch-form" id="getInTouchForm">
+        <h5>Get In Touch</h5>
+
+        <div class="form-field">
+          <label for="gitName">Your name *</label>
+          <input type="text" id="gitName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-field">
+          <label for="gitAddress">Address *</label>
+          <input type="text" id="gitAddress" placeholder="Street / Area / Club" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="gitCity">City *</label>
+            <input type="text" id="gitCity" placeholder="e.g. Raipur" required />
+          </div>
+          <div class="form-field">
+            <label for="gitPhone">Phone/Mobile *</label>
+            <input type="tel" id="gitPhone" placeholder="10-digit mobile" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="gitEmail">Your Email *</label>
+          <input type="email" id="gitEmail" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-field">
+          <label for="gitSubject">Subject *</label>
+          <input type="text" id="gitSubject" placeholder="Registration / Tournament / Certificate" required />
+        </div>
+
+        <div class="form-field">
+          <label for="gitMessage">Your message (optional)</label>
+          <textarea id="gitMessage" rows="3" placeholder="Write your message here..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-chat">SEND MESSAGE</button>
+        <div class="chat-feedback" id="chatFeedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= GALLERY LIGHTBOX VIEWER MODAL ================= -->
+  <div class="modal-overlay" id="galleryLightboxModal">
+    <div class="lightbox-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.76rem; color:#ffd54f; font-weight:700; text-transform:uppercase;" id="lbTag">Gallery</span>
+        <button type="button" class="chat-close" id="closeGalleryLightboxBtn">&times;</button>
+      </div>
+      <img id="lbImg" src="" alt="Gallery Photo" />
+      <h4 id="lbTitle" style="font-family:'Oswald',sans-serif; font-size:1.25rem; color:#ffffff;"></h4>
+    </div>
+  </div>
+
+  <!-- ================= QUICK GALLERY UPLOAD MODAL (HIDDEN) ================= -->
+  <div class="modal-overlay" id="adminGalleryModal" style="display: none;">
+    <div class="modal-box">
+      <h4>Gallery Sync</h4>
+      <p>Photos added here sync with <code>cpwla_admin_gallery</code> in localStorage.</p>
+      <form id="quickGalleryForm" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="form-field">
+          <label>Passcode</label>
+          <input type="password" id="galPass" placeholder="Enter passcode" required />
+        </div>
+        <div class="form-field">
+          <label>Event Title</label>
+          <input type="text" id="galTitle" placeholder="e.g. State Youth Championship 2026" required />
+        </div>
+        <div class="form-field">
+          <label>Category / Tag</label>
+          <input type="text" id="galTag" placeholder="e.g. Raipur • Khelo India" required />
+        </div>
+        <div class="form-field">
+          <label>Image URL</label>
+          <input type="url" id="galUrl" placeholder="https://..." required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" style="padding: 8px 16px;" id="closeAdminGalleryBtn">Cancel</button>
+          <button type="submit" class="btn-primary" style="padding: 8px 18px;">Publish to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    navItems.forEach((item) => {
+      const link = item.querySelector('.nav-link');
+      const dropdown = item.querySelector('.dropdown');
+      if (dropdown) {
+        link.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1180) {
+            e.preventDefault();
+            item.classList.toggle('open');
+          }
+        });
+      }
+    });
+
+    // 2. Photo Gallery + Filter + Lightbox
+    const GALLERY_STORAGE_KEY = 'cpwla_admin_gallery';
+    let activeGalleryFilter = 'ALL';
+
+    const defaultGalleryPhotos = [
+      {
+        title: 'Chhattisgarh State Weightlifting Championship',
+        tag: 'State Meet • Raipur',
+        url: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Asmita Khelo India West Zone Preparation',
+        tag: 'Khelo India • 2026',
+        url: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Clean & Jerk Medalists Felicitation',
+        tag: 'Awardees • CPWLA',
+        url: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Technical Officials & TSR Referee Briefing',
+        tag: 'Technical Panel',
+        url: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    window.openGalleryLightbox = function (imgSrc, titleText, tagText) {
+      document.getElementById('lbImg').src = imgSrc;
+      document.getElementById('lbTitle').textContent = titleText || '';
+      document.getElementById('lbTag').textContent = tagText || 'Gallery';
+      document.getElementById('galleryLightboxModal').classList.add('active');
+    };
+
+    document.getElementById('closeGalleryLightboxBtn').addEventListener('click', () => {
+      document.getElementById('galleryLightboxModal').classList.remove('active');
+    });
+
+    function renderGallery() {
+      const galleryGrid = document.getElementById('galleryGrid');
+      const saved = JSON.parse(localStorage.getItem(GALLERY_STORAGE_KEY) || 'null');
+      const photos = (saved && saved.length > 0) ? saved : defaultGalleryPhotos;
+
+      const filtered = photos.filter((item) => {
+        if (activeGalleryFilter === 'ALL') return true;
+        const hay = `${item.title || ''} ${item.tag || ''}`.toUpperCase();
+        return hay.includes(activeGalleryFilter);
+      });
+
+      const listToShow = filtered.length > 0 ? filtered : photos;
+      galleryGrid.innerHTML = listToShow.map((item) => {
+        const src = item.url || item.imageUrl || '';
+        return `
+          <div class="gallery-item" onclick="openGalleryLightbox('${src}','${(item.title || '').replace(/'/g, '')}','${(item.tag || '').replace(/'/g, '')}')">
+            <img src="${src}" alt="${item.title || 'Gallery'}" loading="lazy" />
+            <div class="gallery-caption">
+              <span>${item.tag || 'CPWLA'}</span>
+              <h5>${item.title || ''}</h5>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#galleryFilterBar .filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#galleryFilterBar .filter-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeGalleryFilter = chip.getAttribute('data-filter');
+        renderGallery();
+      });
+    });
+
+    renderGallery();
+    window.addEventListener('storage', (e) => {
+      if (e.key === GALLERY_STORAGE_KEY) renderGallery();
+    });
+
+    // Quick Gallery Modal Controls
+    const adminGalleryModal = document.getElementById('adminGalleryModal');
+    document.getElementById('openAdminGalleryBtn').addEventListener('click', () => {
+      adminGalleryModal.style.display = 'flex';
+      adminGalleryModal.classList.add('active');
+    });
+    document.getElementById('closeAdminGalleryBtn').addEventListener('click', () => {
+      adminGalleryModal.classList.remove('active');
+      adminGalleryModal.style.display = 'none';
+    });
+
+    document.getElementById('quickGalleryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('galPass').value.trim();
+      if (pass !== 'cpwla2026' && pass !== 'saket@') {
+        alert('Invalid Passcode!');
+        return;
+      }
+      const existing = JSON.parse(localStorage.getItem(GALLERY_STORAGE_KEY) || 'null') || [...defaultGalleryPhotos];
+      existing.unshift({
+        title: document.getElementById('galTitle').value.trim(),
+        tag: document.getElementById('galTag').value.trim(),
+        url: document.getElementById('galUrl').value.trim()
+      });
+      localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(existing));
+      renderGallery();
+      e.target.reset();
+      adminGalleryModal.classList.remove('active');
+      adminGalleryModal.style.display = 'none';
+    });
+
+    // 3. Newsletter Subscription Handler
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      const statusEl = document.getElementById('newsletterStatus');
+      const subscribers = JSON.parse(localStorage.getItem('cpwla_subscribers') || '[]');
+      subscribers.push({ email: emailInput.value.trim(), subscribedAt: new Date().toISOString() });
+      localStorage.setItem('cpwla_subscribers', JSON.stringify(subscribers));
+      statusEl.textContent = `✓ Thank you! ${emailInput.value.trim()} is now subscribed to CPWLA official updates.`;
+      emailInput.value = '';
+    });
+
+    // 4. Floating Chatbot, Quick Status Lookup & "Get In Touch" Form
+    const chatLauncher = document.getElementById('chatLauncher');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatClose = document.getElementById('chatClose');
+
+    chatLauncher.addEventListener('click', () => {
+      chatWindow.classList.toggle('active');
+    });
+
+    chatClose.addEventListener('click', () => {
+      chatWindow.classList.remove('active');
+    });
+
+    document.getElementById('quickStatusCheckBtn').addEventListener('click', () => {
+      const q = document.getElementById('quickStatusInput').value.trim().toLowerCase();
+      const resEl = document.getElementById('quickStatusResult');
+      if (!q) {
+        resEl.textContent = 'Enter Card No., Reg ID, or Email.';
+        return;
+      }
+      const regs = JSON.parse(localStorage.getItem('cpwla_admin_registrations') || '[]');
+      const found = regs.find(
+        (r) =>
+          (r.cardNumber && r.cardNumber.toLowerCase() === q) ||
+          (r.regId && r.regId.toLowerCase() === q) ||
+          (r.email && r.email.toLowerCase() === q)
+      );
+      if (found) {
+        resEl.innerHTML = `<strong>${found.fullName}</strong> • Card: <strong>${found.cardNumber || 'Pending'}</strong> • Payment: <strong>${found.paymentStatus || 'Pending'}</strong>`;
+      } else {
+        resEl.textContent = 'No matching registration found in local records.';
+      }
+    });
+
+    document.getElementById('getInTouchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inquiry = {
+        id: 'INQ-' + Date.now(),
+        name: document.getElementById('gitName').value.trim(),
+        address: document.getElementById('gitAddress').value.trim(),
+        city: document.getElementById('gitCity').value.trim(),
+        email: document.getElementById('gitEmail').value.trim(),
+        phone: document.getElementById('gitPhone').value.trim(),
+        subject: document.getElementById('gitSubject').value.trim(),
+        message: document.getElementById('gitMessage').value.trim(),
+        submittedAt: new Date().toLocaleString()
+      };
+
+      const inquiries = JSON.parse(localStorage.getItem('cpwla_inquiries') || '[]');
+      inquiries.unshift(inquiry);
+      localStorage.setItem('cpwla_inquiries', JSON.stringify(inquiries));
+
+      const feedback = document.getElementById('chatFeedback');
+      feedback.style.display = 'block';
+      feedback.textContent = `✓ Thank you, ${inquiry.name}! Your inquiry (${inquiry.id}) has been sent.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

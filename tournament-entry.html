@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tournament Entry Form | Chhattisgarh Pradesh Weightlifting Association (CPWLA)</title>
+
+  <!-- Official Logo Favicon -->
+  <link rel="icon" type="image/jpeg" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #090b14;
+      --surface: #111526;
+      --surface-elevated: #171c33;
+      --surface-glass: rgba(25, 29, 58, 0.72);
+      --nav-gradient: linear-gradient(90deg, #6e6c96 0%, #3a3276 48%, #241b5e 100%);
+      --crimson: #c62828;
+      --crimson-bright: #ef4444;
+      --paddy-green: #2e7d32;
+      --gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-crisp {
+      background: #ffffff;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* ================= TOP AFFILIATION BAR ================= */
+    .top-strip {
+      background: #06080f;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .top-strip span strong {
+      color: #ffffff;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .top-links a:hover {
+      color: var(--crimson-bright);
+    }
+
+    /* ================= MAIN HEADER & NAVIGATION ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-gradient);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .navbar {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2px solid #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.03rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      padding: 10px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active-page {
+      color: #ffd54f;
+    }
+
+    .chevron {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      fill: none;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover .chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: #17143b;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 3px solid var(--crimson-bright);
+      border-radius: 10px;
+      padding: 8px 0;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 1100;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: background 0.2s, padding-left 0.2s, color 0.2s;
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding-left: 24px;
+    }
+
+    .btn-signin {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      background: rgba(20, 16, 60, 0.55);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 8px 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-signin:hover {
+      background: #ffffff;
+      color: #241b5e;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* ================= PAGE BANNER ================= */
+    .page-banner {
+      padding: 48px 5% 40px;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(198, 40, 40, 0.24), transparent 45%),
+        radial-gradient(circle at 15% 70%, rgba(58, 50, 118, 0.35), transparent 50%),
+        linear-gradient(180deg, #121731 0%, #090b14 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .page-banner-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .breadcrumb a {
+      color: #ffd54f;
+    }
+
+    .page-banner h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .page-banner p {
+      color: var(--text-muted);
+      max-width: 780px;
+      font-size: 0.96rem;
+    }
+
+    /* ================= FORM CONTAINER ================= */
+    .section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px 5% 68px;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lookup-bar {
+      background: linear-gradient(135deg, rgba(36, 27, 94, 0.7) 0%, rgba(17, 21, 38, 0.95) 100%);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .lookup-bar h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      color: #ffd54f;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .lookup-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .btn-scan-now {
+      background: #f59e0b;
+      color: #090b14;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      border: 1px solid #fde68a;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-scan-now:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* ================= BACK-ID QR SCANNER MODAL ================= */
+    .scanner-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.88);
+      backdrop-filter: blur(5px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .scanner-modal-backdrop.active {
+      display: flex;
+    }
+
+    .scanner-modal-card {
+      background: #141930;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 213, 79, 0.4);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .scanner-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .scanner-modal-head h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      color: #ffd54f;
+      text-transform: uppercase;
+    }
+
+    .camera-preview-frame {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: #06080f;
+      border: 2px solid #ffd54f;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .camera-preview-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scan-reticle-box {
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      border: 2.5px solid #22c55e;
+      border-radius: 10px;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .scanner-status-line {
+      font-size: 0.8rem;
+      color: #bae6fd;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+
+    .sec-title-bar {
+      background: linear-gradient(90deg, rgba(36, 27, 94, 0.85) 0%, rgba(23, 28, 51, 0.95) 100%);
+      border-left: 4px solid #ffd54f;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 26px 0 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.18rem;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0b0e1a;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #ffd54f;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.6px;
+      border: 1px solid var(--crimson-bright);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-success {
+      background: var(--paddy-green);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.6px;
+      border: 1px solid #86efac;
+      cursor: pointer;
+    }
+
+    /* ================= ENTRY RECEIPT / ACKNOWLEDGEMENT ================= */
+    .receipt-box {
+      display: none;
+      margin-top: 26px;
+      background: #0d1122;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .receipt-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 3px solid #0f172a;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 720px;
+      margin: 16px auto;
+    }
+
+    .receipt-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .receipt-header img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid #c62828;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .receipt-table td {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .receipt-table td.k {
+      font-weight: 600;
+      background: #f8fafc;
+      width: 38%;
+    }
+
+    .receipt-table td.v {
+      font-weight: 700;
+    }
+
+    /* ================= NEWSLETTER & FOOTER ================= */
+    .newsletter-section {
+      padding: 16px 5% 64px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .newsletter-box {
+      background: linear-gradient(135deg, #241b5e 0%, #3a3276 55%, #7f1d1d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .newsletter-box h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.85rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(9, 11, 20, 0.65);
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      padding: 14px 26px;
+      border-radius: 10px;
+      border: none;
+      background: #ffffff;
+      color: #1e1654;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .newsletter-status {
+      width: 100%;
+      font-size: 0.85rem;
+      color: #86efac;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    footer {
+      background: #06080f;
+      border-top: 1px solid var(--border-subtle);
+      padding: 44px 5% 22px;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableEntrySlip, #printableEntrySlip * {
+        visibility: visible;
+      }
+      #printableEntrySlip {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        background: #1b1647;
+        padding: 16px 24px 24px;
+        gap: 6px;
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        background: rgba(0, 0, 0, 0.25);
+        box-shadow: none;
+      }
+      .nav-item.open .dropdown {
+        display: block;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .form-grid-3,
+      .form-grid-2,
+      .lookup-row,
+      .newsletter-box {
+        grid-template-columns: 1fr;
+      }
+      .entry-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Official Strip -->
+  <div class="top-strip">
+    <span>Affiliated to <strong>Indian Weightlifting Federation (IWLF)</strong> &amp; Chhattisgarh Olympic Association</span>
+    <div class="top-links">
+      <a href="CPWA-Certificate.html">Verify Certificate</a>
+      <a href="registration.html">Athlete ID</a>
+    </div>
+  </div>
+
+  <!-- Main Header with Logo & Dropdown Menu -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="Chhattisgarh Pradesh Weightlifting Association Logo" class="brand-logo logo-crisp" />
+        <div class="brand-text">
+          <h1>Chhattisgarh Pradesh Weightlifting Association</h1>
+          <p>छत्तीसगढ़ प्रदेश भारोत्तोलन संघ • Official Portal</p>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="mobileToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">
+            About us
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="about.html">Association Profile</a>
+            <a href="committee.html">Executive Committee</a>
+            <a href="districts.html">Affiliated District Units</a>
+            <a href="technical-officials.html">Technical Officials &amp; Referees</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="results.html" class="nav-link">
+            Result
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="results.html">State Championship Results</a>
+            <a href="records.html">Chhattisgarh State Records</a>
+            <a href="CPWA-Certificate.html">Certificate Verification</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="camps.html" class="nav-link">
+            National Camps
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="camps.html">State Coaching Camps</a>
+            <a href="national-campers.html">Selected National Campers</a>
+            <a href="khelo-india.html">Khelo India Centres (CG)</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="awardees.html" class="nav-link">
+            Awardees
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="awardees.html">Shaheed Rajeev Pandey Awardees</a>
+            <a href="national-medalists.html">National &amp; Khelo India Medalists</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="documents.html" class="nav-link">
+            Documents
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="documents.html">Circulars &amp; Notices</a>
+            <a href="rules.html">IWLF / IWF Technical Rules</a>
+            <a href="anti-doping.html">NADA Anti-Doping Guidelines</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="news.html" class="nav-link">News</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="competitions.html" class="nav-link">Competitions</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="registration.html" class="nav-link active-page">
+            Registration
+            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown">
+            <a href="registration.html">New Athlete Registration</a>
+            <a href="tournament-entry.html">Tournament Entry Form</a>
+            <a href="coach-registration.html">Coach &amp; Referee Registration</a>
+          </div>
+        </li>
+
+        <li>
+          <a href="login.html" class="btn-signin">SIGN IN</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="registration.html">Registration</a>
+        <span>/</span>
+        <span>Tournament Entry Form</span>
+      </div>
+      <h2>Official Tournament Entry Form</h2>
+      <p>Submit championship entries with IWLF/IWF bodyweight category &amp; Entry Total. Synced directly with Admin Panel (<code>cpwla_admin_tournament_entries</code>).</p>
+    </div>
+  </section>
+
+  <!-- Main Entry Section -->
+  <section class="section">
+    <div class="entry-card">
+
+      <!-- Quick Auto-Fill from Registered Athletes -->
+      <div class="lookup-bar">
+        <h4>Quick Auto-Fill from Registered Athlete ID</h4>
+        <p style="font-size: 0.84rem; color: var(--text-muted);">Already registered on CPWLA? Enter your Registration ID (<code>CPWLA-xxxxxx</code>), Card Number (<code>ST-xxxxx</code> / <code>NT-xxxxx</code>), or Email — or click <strong>Scan Now</strong> to scan the ID card back-side QR code and auto-fill immediately.</p>
+        <div class="lookup-row">
+          <input type="text" id="athleteLookupInput" placeholder="Enter Registration ID, Card Number (ST-/NT-), or Email..." style="padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); background: #0b0e1a; color: #fff;" />
+          <button type="button" class="btn-secondary" id="fetchAthleteBtn">Fetch Athlete Details</button>
+          <button type="button" class="btn-scan-now" id="scanNowBtn">📷 Scan Now</button>
+        </div>
+        <div id="lookupFeedback" style="font-size: 0.82rem; margin-top: 8px; color: #86efac;"></div>
+      </div>
+
+      <!-- Tournament Entry Form -->
+      <form id="tournamentEntryForm">
+        <div class="sec-title-bar">1. Select Championship &amp; Division</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="entryTournament">Select Championship / Tournament *</label>
+            <select id="entryTournament" required>
+              <option value="">-- Select Championship --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="entryDistrict">District / Affiliated Unit *</label>
+            <input type="text" id="entryDistrict" placeholder="e.g. Raipur / Durg / Bilaspur" required />
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="entryAgeCat">Age Category *</label>
+            <select id="entryAgeCat" required>
+              <option value="Senior">Senior (15+ years)</option>
+              <option value="Junior">Junior (15-20 years)</option>
+              <option value="Youth">Youth (8-18 years)</option>
+              <option value="Sub-Junior">Sub-Junior</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="entryGender">Gender *</label>
+            <select id="entryGender" required>
+              <option value="Men">Men / Boys</option>
+              <option value="Women">Women / Girls</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="entryWeightClass">Bodyweight Category *</label>
+            <select id="entryWeightClass" required></select>
+          </div>
+        </div>
+
+        <div class="sec-title-bar">2. Athlete &amp; Lifting Entry Details</div>
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="entryAthleteName">Athlete Full Name *</label>
+            <input type="text" id="entryAthleteName" placeholder="Full Name" required />
+          </div>
+          <div class="field">
+            <label for="entryFatherName">Father's Name *</label>
+            <input type="text" id="entryFatherName" placeholder="Father's Name" required />
+          </div>
+          <div class="field">
+            <label for="entryDob">Date of Birth *</label>
+            <input type="date" id="entryDob" required />
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="entryRegCardNo">CPWLA ID / Card No. (ST-/NT-)</label>
+            <input type="text" id="entryRegCardNo" placeholder="e.g. ST-48291 or CPWLA-123456" />
+          </div>
+          <div class="field">
+            <label for="entryPhone">Mobile Number *</label>
+            <input type="tel" id="entryPhone" placeholder="10-digit mobile" required />
+          </div>
+          <div class="field">
+            <label for="entryEmail">Email Address *</label>
+            <input type="email" id="entryEmail" placeholder="athlete@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="entryBestSnatch">Best Snatch (kg)</label>
+            <input type="number" id="entryBestSnatch" min="15" max="250" placeholder="e.g. 95" />
+          </div>
+          <div class="field">
+            <label for="entryBestCnj">Best Clean &amp; Jerk (kg)</label>
+            <input type="number" id="entryBestCnj" min="20" max="300" placeholder="e.g. 120" />
+          </div>
+          <div class="field">
+            <label for="entryTotalKg">Declared Entry Total (kg) *</label>
+            <input type="number" id="entryTotalKg" min="35" max="500" placeholder="e.g. 215" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="entryCoachName">Coach / Team Manager Name *</label>
+            <input type="text" id="entryCoachName" placeholder="Coach or District Secretary Name" required />
+          </div>
+          <div class="field">
+            <label for="entryCoachPhone">Coach / Manager Mobile *</label>
+            <input type="tel" id="entryCoachPhone" placeholder="10-digit mobile" required />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 8px;">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <input type="checkbox" required style="width: auto;" />
+            <span>I confirm that the athlete is medically fit and abides by NADA Anti-Doping &amp; IWLF technical rules *</span>
+          </label>
+        </div>
+
+        <div style="margin-top: 22px; display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn-primary">Submit Tournament Entry &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Entry Confirmation & Printable Acknowledgement Slip -->
+      <div class="receipt-box" id="entryReceiptBox">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 style="font-family: 'Oswald', sans-serif; font-size: 1.5rem; color: #86efac;">✓ Tournament Entry Submitted &amp; Synced with Admin</h3>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">Your entry has been recorded in <code>cpwla_admin_tournament_entries</code> for weigh-in &amp; lot verification.</p>
+          </div>
+          <button type="button" class="btn-success" onclick="window.print()">Print Entry Slip</button>
+        </div>
+
+        <div class="receipt-sheet" id="printableEntrySlip">
+          <div class="receipt-header">
+            <img src="https://cdn.phototourl.com/anon/2026-11-28-3c871904-cdfc-47b5-8673-9b2146b9207b.jpg" alt="CPWLA Logo" class="logo-crisp" />
+            <div>
+              <h4 style="font-family: 'Oswald', sans-serif; font-size: 1.3rem; color: #991b1b; text-transform: uppercase;">Chhattisgarh Pradesh Weightlifting Association</h4>
+              <p style="font-size: 0.8rem; color: #334155; font-weight: 600;">Official Tournament Entry Acknowledgement Slip</p>
+            </div>
+          </div>
+          <table class="receipt-table" id="entrySlipTable"></table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ID Card Back-Side QR Scanner Modal -->
+  <div class="scanner-modal-backdrop" id="qrScannerModal">
+    <div class="scanner-modal-card">
+      <div class="scanner-modal-head">
+        <h4>Scan ID Card Back-Side QR</h4>
+        <button type="button" class="btn-secondary" style="padding: 5px 12px; font-size: 0.78rem;" id="closeQrScannerModalBtn">✕ Close</button>
+      </div>
+
+      <div class="camera-preview-frame">
+        <video id="qrCameraVideo" playsinline autoplay muted></video>
+        <div class="scan-reticle-box" id="scanReticleBox"></div>
+        <div id="cameraFallbackNotice" style="font-size: 0.82rem; color: #94a3b8; padding: 14px; text-align: center; display: none;">
+          Camera preview inactive. Upload QR image or paste QR data below to auto-fill immediately.
+        </div>
+      </div>
+
+      <div class="scanner-status-line" id="qrScannerStatus">Point camera at the back-side QR code of the Athlete ID Card...</div>
+
+      <div class="field" style="margin-bottom: 10px;">
+        <label for="qrImageUploadInput">Or Upload Back-Side QR Image</label>
+        <input type="file" id="qrImageUploadInput" accept="image/*" style="padding: 8px;" />
+      </div>
+
+      <div class="field" style="margin-bottom: 12px;">
+        <label for="manualQrPayloadInput">Or Paste Scanned QR Text / Card No.</label>
+        <input type="text" id="manualQrPayloadInput" placeholder='e.g. {"cardNo":"NT-12345","name":"..."} or ST-12345' />
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn-secondary" id="cancelQrScanBtn">Cancel</button>
+        <button type="button" class="btn-scan-now" id="applyManualQrBtn">✓ Auto-Fill From QR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subscribe to Newsletter -->
+  <section class="newsletter-section">
+    <div class="newsletter-box">
+      <div>
+        <h3>Subscribe to Official Newsletter</h3>
+        <p>Get instant email alerts for State Championship circulars, selection trials, weigh-in schedules, and official results.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required />
+        <button type="submit">SUBSCRIBE</button>
+        <div class="newsletter-status" id="newsletterStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Chhattisgarh Pradesh Weightlifting Association (CPWLA). All Rights Reserved.</span>
+      <span><a href="index.html">Home</a> &bull; <a href="competitions.html">Competitions</a> &bull; <a href="registration.html">Registration</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    navItems.forEach((item) => {
+      const link = item.querySelector('.nav-link');
+      const dropdown = item.querySelector('.dropdown');
+      if (dropdown) {
+        link.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1180) {
+            e.preventDefault();
+            item.classList.toggle('open');
+          }
+        });
+      }
+    });
+
+    const ENTRIES_STORAGE_KEY = 'cpwla_admin_tournament_entries';
+    const ENTRIES_CHANNEL_NAME = 'cpwla_tournament_entries_sync_channel';
+    const COMP_STORAGE_KEY = 'cpwla_admin_competitions';
+    const REG_STORAGE_KEY = 'cpwla_admin_registrations';
+
+    if (localStorage.getItem(ENTRIES_STORAGE_KEY) === null) {
+      localStorage.setItem(ENTRIES_STORAGE_KEY, JSON.stringify([]));
+    }
+
+    function loadTournamentOptions() {
+      const select = document.getElementById('entryTournament');
+      let comps = [];
+      try {
+        comps = JSON.parse(localStorage.getItem(COMP_STORAGE_KEY) || '[]');
+      } catch (_) {
+        comps = [];
+      }
+
+      const fallbackEvents = [
+        'Asmita Khelo India West Zone Weightlifting Tournament (18–22 Dec 2026, Raipur)',
+        'Chhattisgarh State Senior, Junior & Youth Weightlifting Championship 2026–27'
+      ];
+
+      const titles = comps.length > 0
+        ? comps.map((c) => `${c.title || c.name} (${c.dates || '2026'} • ${c.venue || 'CG'})`)
+        : fallbackEvents;
+
+      select.innerHTML = `<option value="">-- Select Championship --</option>` +
+        titles.map((t) => `<option value="${t}">${t}</option>`).join('');
+    }
+
+    loadTournamentOptions();
+    window.addEventListener('storage', (e) => {
+      if (e.key === COMP_STORAGE_KEY) loadTournamentOptions();
+    });
+
+    const weightCategories = {
+      Men: {
+        Senior: ['55 kg', '61 kg', '67 kg', '73 kg', '81 kg', '89 kg', '96 kg', '102 kg', '109 kg', '+109 kg'],
+        Junior: ['55 kg', '61 kg', '67 kg', '73 kg', '81 kg', '89 kg', '96 kg', '102 kg', '109 kg', '+109 kg'],
+        Youth: ['49 kg', '55 kg', '61 kg', '67 kg', '73 kg', '81 kg', '89 kg', '96 kg', '102 kg', '+102 kg'],
+        'Sub-Junior': ['45 kg', '49 kg', '55 kg', '61 kg', '67 kg', '73 kg', '81 kg', '+81 kg']
+      },
+      Women: {
+        Senior: ['45 kg', '49 kg', '55 kg', '59 kg', '64 kg', '71 kg', '76 kg', '81 kg', '87 kg', '+87 kg'],
+        Junior: ['45 kg', '49 kg', '55 kg', '59 kg', '64 kg', '71 kg', '76 kg', '81 kg', '87 kg', '+87 kg'],
+        Youth: ['40 kg', '45 kg', '49 kg', '55 kg', '59 kg', '64 kg', '71 kg', '76 kg', '81 kg', '+81 kg'],
+        'Sub-Junior': ['40 kg', '45 kg', '49 kg', '55 kg', '59 kg', '64 kg', '71 kg', '+71 kg']
+      }
+    };
+
+    function updateWeightOptions() {
+      const gender = document.getElementById('entryGender').value || 'Men';
+      const ageCat = document.getElementById('entryAgeCat').value || 'Senior';
+      const list = (weightCategories[gender] && weightCategories[gender][ageCat]) || weightCategories.Men.Senior;
+      const select = document.getElementById('entryWeightClass');
+      select.innerHTML = list.map((w) => `<option value="${w}">${w}</option>`).join('');
+    }
+
+    updateWeightOptions();
+    document.getElementById('entryGender').addEventListener('change', updateWeightOptions);
+    document.getElementById('entryAgeCat').addEventListener('change', updateWeightOptions);
+
+    function autoSumEntryTotal() {
+      const s = Number(document.getElementById('entryBestSnatch').value) || 0;
+      const c = Number(document.getElementById('entryBestCnj').value) || 0;
+      if (s > 0 && c > 0) {
+        document.getElementById('entryTotalKg').value = s + c;
+      }
+    }
+    document.getElementById('entryBestSnatch').addEventListener('input', autoSumEntryTotal);
+    document.getElementById('entryBestCnj').addEventListener('input', autoSumEntryTotal);
+
+    function normalizeIsoDateForInput(rawDob) {
+      if (!rawDob) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(rawDob)) return rawDob;
+      if (/^\d{2}\/\d{2}\/\d{4}$/.test(rawDob)) {
+        const [dd, mm, yyyy] = rawDob.split('/');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return '';
+    }
+
+    function fillFormFromAthleteData(found, parsedQrObj = null) {
+      const nameVal = (parsedQrObj && parsedQrObj.name) || (found && found.fullName) || '';
+      const fatherVal = (parsedQrObj && parsedQrObj.father) || (found && found.fatherName) || '';
+      const rawDob = (parsedQrObj && parsedQrObj.dob) || (found && (found.dob || found.dobFormatted)) || '';
+      const districtVal = (parsedQrObj && parsedQrObj.district) || (found && (found.district || found.city)) || '';
+      const phoneVal = (parsedQrObj && parsedQrObj.phone) || (found && found.phone) || '';
+      const emailVal = (parsedQrObj && parsedQrObj.email) || (found && found.email) || '';
+      const cardVal = (parsedQrObj && (parsedQrObj.cardNo || parsedQrObj.regId)) || (found && (found.cardNumber || found.regId)) || '';
+      const genderRaw = (parsedQrObj && parsedQrObj.gender) || (found && found.gender) || '';
+      const catRaw = (parsedQrObj && parsedQrObj.category) || (found && found.category) || '';
+
+      document.getElementById('entryAthleteName').value = nameVal;
+      document.getElementById('entryFatherName').value = fatherVal;
+      const isoDob = normalizeIsoDateForInput(rawDob);
+      if (isoDob) document.getElementById('entryDob').value = isoDob;
+      document.getElementById('entryDistrict').value = districtVal;
+      document.getElementById('entryPhone').value = phoneVal;
+      document.getElementById('entryEmail').value = emailVal;
+      document.getElementById('entryRegCardNo').value = cardVal;
+      document.getElementById('athleteLookupInput').value = cardVal || emailVal;
+
+      if (String(genderRaw).toLowerCase() === 'female' || String(genderRaw).toLowerCase() === 'women') {
+        document.getElementById('entryGender').value = 'Women';
+      } else if (String(genderRaw).toLowerCase() === 'male' || String(genderRaw).toLowerCase() === 'men') {
+        document.getElementById('entryGender').value = 'Men';
+      }
+
+      if (catRaw) {
+        const matchedOpt = Array.from(document.getElementById('entryAgeCat').options).find(
+          (o) => o.value.toLowerCase() === String(catRaw).toLowerCase()
+        );
+        if (matchedOpt) document.getElementById('entryAgeCat').value = matchedOpt.value;
+      }
+      updateWeightOptions();
+    }
+
+    document.getElementById('fetchAthleteBtn').addEventListener('click', () => {
+      const q = document.getElementById('athleteLookupInput').value.trim().toLowerCase();
+      const fb = document.getElementById('lookupFeedback');
+      if (!q) {
+        fb.style.color = '#fca5a5';
+        fb.textContent = 'Please enter Registration ID, Card Number, or Email.';
+        return;
+      }
+
+      const regs = JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || '[]');
+      const found = regs.find(
+        (r) =>
+          (r.regId && r.regId.toLowerCase() === q) ||
+          (r.cardNumber && r.cardNumber.toLowerCase() === q) ||
+          (r.email && r.email.toLowerCase() === q)
+      );
+
+      if (!found) {
+        fb.style.color = '#fca5a5';
+        fb.textContent = 'No registered athlete found with that ID/Email. You can fill the form manually or use Scan Now.';
+        return;
+      }
+
+      fillFormFromAthleteData(found, null);
+      fb.style.color = '#86efac';
+      fb.textContent = `✓ Athlete profile loaded: ${found.fullName} (${found.cardNumber || found.regId})`;
+    });
+
+    /* ================= BACK-SIDE QR SCANNER MODAL LOGIC ================= */
+    const scannerModal = document.getElementById('qrScannerModal');
+    const videoEl = document.getElementById('qrCameraVideo');
+    const reticleEl = document.getElementById('scanReticleBox');
+    const camNoticeEl = document.getElementById('cameraFallbackNotice');
+    const statusLineEl = document.getElementById('qrScannerStatus');
+    let cameraStream = null;
+    let scanLoopTimer = null;
+
+    function stopQrCameraScanner() {
+      if (scanLoopTimer) {
+        clearInterval(scanLoopTimer);
+        scanLoopTimer = null;
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      videoEl.srcObject = null;
+    }
+
+    function closeQrScannerModal() {
+      stopQrCameraScanner();
+      scannerModal.classList.remove('active');
+    }
+
+    function consumeScannedQrValue(rawText) {
+      const trimmed = String(rawText || '').trim();
+      if (!trimmed) return false;
+
+      let parsedObj = null;
+      try {
+        const obj = JSON.parse(trimmed);
+        if (obj && typeof obj === 'object') parsedObj = obj;
+      } catch (_) {}
+
+      const lookupKey = String(
+        (parsedObj && (parsedObj.cardNo || parsedObj.regId || parsedObj.email)) || trimmed
+      ).toLowerCase();
+
+      const regs = JSON.parse(localStorage.getItem(REG_STORAGE_KEY) || '[]');
+      const found = regs.find(
+        (r) =>
+          (r.cardNumber && r.cardNumber.toLowerCase() === lookupKey) ||
+          (r.regId && r.regId.toLowerCase() === lookupKey) ||
+          (r.email && r.email.toLowerCase() === lookupKey)
+      );
+
+      if (!found && !parsedObj) return false;
+
+      fillFormFromAthleteData(found, parsedObj);
+      const fb = document.getElementById('lookupFeedback');
+      const displayName = (parsedObj && parsedObj.name) || (found && found.fullName) || 'Athlete';
+      const displayId = (parsedObj && (parsedObj.cardNo || parsedObj.regId)) || (found && (found.cardNumber || found.regId)) || '';
+      fb.style.color = '#86efac';
+      fb.textContent = `✓ Back QR Scanned & Auto-Filled: ${displayName} (${displayId}) — Review & click Submit Tournament Entry.`;
+      closeQrScannerModal();
+      return true;
+    }
+
+    async function startLiveQrCamera() {
+      camNoticeEl.style.display = 'none';
+      videoEl.style.display = 'block';
+      reticleEl.style.display = 'block';
+      statusLineEl.textContent = 'Starting camera for back-side QR scan...';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        videoEl.style.display = 'none';
+        reticleEl.style.display = 'none';
+        camNoticeEl.style.display = 'block';
+        statusLineEl.textContent = 'Camera API not supported on this browser. Upload QR image or enter code below.';
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' }
+        });
+        videoEl.srcObject = cameraStream;
+        await videoEl.play();
+
+        if ('BarcodeDetector' in window) {
+          const detector = new BarcodeDetector({ formats: ['qr_code'] });
+          statusLineEl.textContent = 'Scanning back-side QR code... hold card steady inside frame.';
+          scanLoopTimer = setInterval(async () => {
+            if (!videoEl.readyState || videoEl.readyState < 2) return;
+            try {
+              const barcodes = await detector.detect(videoEl);
+              if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+                consumeScannedQrValue(barcodes[0].rawValue);
+              }
+            } catch (_) {}
+          }, 350);
+        } else {
+          statusLineEl.textContent = 'Camera active. Upload QR screenshot/photo or paste QR data below to auto-fill.';
+        }
+      } catch (_) {
+        videoEl.style.display = 'none';
+        reticleEl.style.display = 'none';
+        camNoticeEl.style.display = 'block';
+        statusLineEl.textContent = 'Camera access denied or unavailable. Upload QR image or paste code below.';
+      }
+    }
+
+    document.getElementById('scanNowBtn').addEventListener('click', () => {
+      document.getElementById('manualQrPayloadInput').value = '';
+      scannerModal.classList.add('active');
+      startLiveQrCamera();
+    });
+
+    document.getElementById('closeQrScannerModalBtn').addEventListener('click', closeQrScannerModal);
+    document.getElementById('cancelQrScanBtn').addEventListener('click', closeQrScannerModal);
+
+    document.getElementById('qrImageUploadInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if ('BarcodeDetector' in window) {
+        try {
+          const bmp = await createImageBitmap(file);
+          const detector = new BarcodeDetector({ formats: ['qr_code'] });
+          const results = await detector.detect(bmp);
+          if (results && results.length > 0 && results[0].rawValue) {
+            consumeScannedQrValue(results[0].rawValue);
+            e.target.value = '';
+            return;
+          }
+        } catch (_) {}
+      }
+      statusLineEl.textContent = 'Could not read QR from image automatically. Paste QR text or Card/Reg ID below and click Auto-Fill From QR.';
+      e.target.value = '';
+    });
+
+    document.getElementById('applyManualQrBtn').addEventListener('click', () => {
+      const val = document.getElementById('manualQrPayloadInput').value.trim();
+      const ok = consumeScannedQrValue(val);
+      if (!ok) {
+        statusLineEl.textContent = 'Enter a valid scanned QR payload or registered Card No. / Reg ID.';
+      }
+    });
+
+    // Submit Tournament Entry
+    document.getElementById('tournamentEntryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entryRecord = {
+        entryId: 'ENT-' + Math.floor(100000 + Math.random() * 900000),
+        submittedAt: new Date().toLocaleString(),
+        tournament: document.getElementById('entryTournament').value,
+        district: document.getElementById('entryDistrict').value.trim(),
+        ageCategory: document.getElementById('entryAgeCat').value,
+        gender: document.getElementById('entryGender').value,
+        weightClass: document.getElementById('entryWeightClass').value,
+        athleteName: document.getElementById('entryAthleteName').value.trim(),
+        fatherName: document.getElementById('entryFatherName').value.trim(),
+        dob: document.getElementById('entryDob').value,
+        regCardNo: document.getElementById('entryRegCardNo').value.trim() || '-',
+        phone: document.getElementById('entryPhone').value.trim(),
+        email: document.getElementById('entryEmail').value.trim(),
+        bestSnatch: document.getElementById('entryBestSnatch').value || '-',
+        bestCnj: document.getElementById('entryBestCnj').value || '-',
+        entryTotal: document.getElementById('entryTotalKg').value + ' kg',
+        coachName: document.getElementById('entryCoachName').value.trim(),
+        coachPhone: document.getElementById('entryCoachPhone').value.trim(),
+        status: 'Submitted'
+      };
+
+      const existing = JSON.parse(localStorage.getItem(ENTRIES_STORAGE_KEY) || '[]');
+      existing.unshift(entryRecord);
+      localStorage.setItem(ENTRIES_STORAGE_KEY, JSON.stringify(existing));
+
+      if ('BroadcastChannel' in window) {
+        const bc = new BroadcastChannel(ENTRIES_CHANNEL_NAME);
+        bc.postMessage({ type: 'entry_added', entryId: entryRecord.entryId });
+      }
+
+      document.getElementById('entrySlipTable').innerHTML = `
+        <tr><td class="k">Entry Reference ID</td><td class="v">${entryRecord.entryId}</td></tr>
+        <tr><td class="k">Championship</td><td class="v">${entryRecord.tournament}</td></tr>
+        <tr><td class="k">Athlete Name</td><td class="v">${entryRecord.athleteName}</td></tr>
+        <tr><td class="k">Father's Name</td><td class="v">${entryRecord.fatherName}</td></tr>
+        <tr><td class="k">District / Unit</td><td class="v">${entryRecord.district}</td></tr>
+        <tr><td class="k">Category &amp; Bodyweight</td><td class="v">${entryRecord.ageCategory} • ${entryRecord.gender} • ${entryRecord.weightClass}</td></tr>
+        <tr><td class="k">CPWLA ID / Card No.</td><td class="v">${entryRecord.regCardNo}</td></tr>
+        <tr><td class="k">Declared Entry Total</td><td class="v">${entryRecord.entryTotal} (Snatch: ${entryRecord.bestSnatch} kg | C&amp;J: ${entryRecord.bestCnj} kg)</td></tr>
+        <tr><td class="k">Coach / Manager</td><td class="v">${entryRecord.coachName} (${entryRecord.coachPhone})</td></tr>
+        <tr><td class="k">Submitted On</td><td class="v">${entryRecord.submittedAt}</td></tr>
+      `;
+
+      const receiptBox = document.getElementById('entryReceiptBox');
+      receiptBox.style.display = 'block';
+      receiptBox.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Newsletter
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      const statusEl = document.getElementById('newsletterStatus');
+      const subscribers = JSON.parse(localStorage.getItem('cpwla_subscribers') || '[]');
+      subscribers.push({ email: emailInput.value.trim(), subscribedAt: new Date().toISOString() });
+      localStorage.setItem('cpwla_subscribers', JSON.stringify(subscribers));
+      statusEl.textContent = `✓ Thank you! ${emailInput.value.trim()} is now subscribed to CPWLA official updates.`;
+      emailInput.value = '';
+    });
+  </script>
+</body>
+</html>
